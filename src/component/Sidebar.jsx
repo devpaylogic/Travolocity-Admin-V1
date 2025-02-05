@@ -1,0 +1,101 @@
+"use client";
+import Link from "next/link.js";
+import { usePathname, useRouter } from "next/navigation.js";
+import { useEffect, useState } from "react";
+import { useUser } from "../context/UserContext";
+import { APITemplate } from "./API/Template.js";
+
+function Sidebar() {
+  const { user } = useUser();
+  const [adminData, setAdminData] = useState(null);
+  useEffect(() => {
+    if (user) {
+      setAdminData(user);
+    }
+  }, [user]);
+
+  const pathname = usePathname();
+  useEffect(() => {
+    import("./main.js");
+    import("bootstrap/js/src/collapse.js");
+  }, []);
+
+  const isActive = (url) => pathname === url;
+
+  return (
+    <div className="sidebar" data-background-color="dark">
+      <div className="sidebar-logo">
+        <div className="logo-header" data-background-color="dark">
+          <a href="/" className="logo">
+            <img
+              src="/img/logo.png"
+              alt="navbar brand"
+              className="navbar-brand"
+              height="35"
+            />
+          </a>
+          <button
+            className="navbar-toggler sidenav-toggler ms-auto"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="collapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon">
+              <i className="gg-menu-right"></i>
+            </span>
+          </button>
+          <button className="topbar-toggler more">
+            <i className="icon-options-vertical"></i>
+          </button>
+          <div className="nav-toggle">
+            <button className="btn btn-toggle toggle-sidebar">
+              <i className="gg-menu-right"></i>
+            </button>
+            <button className="btn btn-toggle sidenav-toggler">
+              <i className="gg-menu-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="sidebar-wrapper ">
+        <div className="sidebar-content">
+          <ul className="nav nav-secondary mt-0">
+            {/* {checkpermission(adminData?.access, "blog", "list") && ( */}
+            <>
+              <li
+                className={`nav-item ${isActive("/dashboard") ? "active" : ""}`}
+              >
+                <Link href="/dashboard">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Dashboard</p>
+                </Link>
+              </li>
+              <li
+                className={`nav-item ${
+                  isActive("/destination") ? "active" : ""
+                }`}
+              >
+                <Link href="/destination">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Destinations</p>
+                </Link>
+              </li>{" "}
+              <li
+                className={`nav-item ${isActive("/package") ? "active" : ""}`}
+              >
+                <Link href="/package">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Packages</p>
+                </Link>
+              </li>
+            </>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Sidebar;
