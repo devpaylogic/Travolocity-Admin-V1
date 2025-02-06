@@ -4,7 +4,7 @@ const FileUpload = ({ label, fieldName, setFieldValue }) => {
   const [filePreview, setFilePreview] = useState("");
 
   return (
-    <div className="form-group">
+    <div className="form-group pt-0">
       <label htmlFor={fieldName} className="">
         {label}
       </label>

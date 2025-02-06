@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { SnackbarProvider } from "notistack";
+import { enqueueSnackbar, SnackbarProvider } from "notistack";
 import { useState } from "react";
 import FileUpload from "../../../../component/FileUpload";
 
 const Page = () => {
-  const [formData, setFormData] = useState({
+  const [destinationData, setDestinationData] = useState({
     slug: "",
     name: "",
     region: "",
@@ -23,26 +23,40 @@ const Page = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
+    setDestinationData({
+      ...destinationData,
       [name]: value,
     });
   };
 
   const handleHeroSectionChange = (index, e) => {
     const { name, value } = e.target;
-    const updatedHeroSection = [...formData.heroSection];
+    const updatedHeroSection = [...destinationData.heroSection];
     updatedHeroSection[index][name] = value;
-    setFormData({ ...formData, heroSection: updatedHeroSection });
+    setDestinationData({ ...destinationData, heroSection: updatedHeroSection });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Form submitted:", formData);
+    console.log("Form submitted:", destinationData);
+    const formData = new FormData();
 
-    // Redirect to a success page (optional)
-    // router.push("/success");
+    const response = await APITemplate("destination/create", "POST", formData);
+    console.log(response);
+    if (response.success == true) {
+      enqueueSnackbar(
+        "Login Successful",
+        { variant: "success" },
+        { autoHideDuration: 500 }
+      );
+    } else {
+      enqueueSnackbar(
+        response.message,
+        { variant: "error" },
+        { autoHideDuration: 500 }
+      );
+    }
   };
 
   return (
@@ -67,7 +81,7 @@ const Page = () => {
             className="card shadow-lg p-5"
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
-            <form>
+            <form onSubmit={handleSubmit}>
               <div class="row mb-4">
                 <div class="col-md-4">
                   <label htmlFor="name" className="form-label text-light">
@@ -81,8 +95,8 @@ const Page = () => {
                     placeholder="Enter Destination Name"
                     required
                     onChange={(e) =>
-                      setFormData({
-                        ...formData,
+                      setDestinationData({
+                        ...destinationData,
                         name: e.target.value,
                       })
                     }
@@ -101,8 +115,8 @@ const Page = () => {
                     placeholder="Enter Destination Slug"
                     required
                     onChange={(e) =>
-                      setFormData({
-                        ...formData,
+                      setDestinationData({
+                        ...destinationData,
                         slug: e.target.value,
                       })
                     }
@@ -119,8 +133,8 @@ const Page = () => {
                     name="region"
                     required
                     onChange={(e) =>
-                      setFormData({
-                        ...formData,
+                      setDestinationData({
+                        ...destinationData,
                         region: e.target.value,
                       })
                     }
@@ -136,7 +150,7 @@ const Page = () => {
               {/* Hero Section */}
               <div className="my-5">
                 <h4 className="text-light">Hero Section</h4>
-                {formData?.heroSection.map((item, index) => (
+                {destinationData?.heroSection.map((item, index) => (
                   <div key={index} className="row mb-4">
                     <div className="col-md-4">
                       <label className="form-label text-light">Title</label>
@@ -148,12 +162,14 @@ const Page = () => {
                         required
                         value={item.title}
                         onChange={(e) => {
-                          const updatedHeroSection = [...formData.heroSection]; // Copy the current heroSection array
+                          const updatedHeroSection = [
+                            ...destinationData.heroSection,
+                          ]; // Copy the current heroSection array
                           updatedHeroSection[index].title = e.target.value; // Update the title at the specific index
 
-                          setFormData({
-                            ...formData,
-                            heroSection: updatedHeroSection, // Update the heroSection in the formData
+                          setDestinationData({
+                            ...destinationData,
+                            heroSection: updatedHeroSection, // Update the heroSection in the destinationData
                           });
                         }}
                       />
@@ -170,13 +186,15 @@ const Page = () => {
                         required
                         value={item.description}
                         onChange={(e) => {
-                          const updatedHeroSection = [...formData.heroSection]; // Copy the current heroSection array
+                          const updatedHeroSection = [
+                            ...destinationData.heroSection,
+                          ]; // Copy the current heroSection array
                           updatedHeroSection[index].description =
                             e.target.value; // Update the title at the specific index
 
-                          setFormData({
-                            ...formData,
-                            heroSection: updatedHeroSection, // Update the heroSection in the formData
+                          setDestinationData({
+                            ...destinationData,
+                            heroSection: updatedHeroSection, // Update the heroSection in the destinationData
                           });
                         }}
                       ></textarea>
@@ -186,10 +204,12 @@ const Page = () => {
                         label="Hero image"
                         fieldName={`Hero image ${index + 1}`}
                         setFieldValue={(fieldName, value) => {
-                          const updatedHeroSection = [...formData.heroSection];
+                          const updatedHeroSection = [
+                            ...destinationData.heroSection,
+                          ];
                           updatedHeroSection[index].image = value;
-                          setFormData({
-                            ...formData,
+                          setDestinationData({
+                            ...destinationData,
                             heroSection: updatedHeroSection,
                           });
                         }}
@@ -232,12 +252,12 @@ const Page = () => {
                     name="title"
                     placeholder="Enter title"
                     required
-                    value={formData?.aboutSection?.title}
+                    value={destinationData?.aboutSection?.title}
                     onChange={(e) => {
-                      setFormData({
-                        ...formData,
+                      setDestinationData({
+                        ...destinationData,
                         aboutSection: {
-                          ...formData.aboutSection,
+                          ...destinationData.aboutSection,
                           title: e.target.value, // Directly update the 'title' field
                         },
                       });
@@ -258,12 +278,12 @@ const Page = () => {
                     placeholder="Enter About Description"
                     rows="3"
                     required
-                    value={formData?.aboutSection?.description}
+                    value={destinationData?.aboutSection?.description}
                     onChange={(e) => {
-                      setFormData({
-                        ...formData,
+                      setDestinationData({
+                        ...destinationData,
                         aboutSection: {
-                          ...formData.aboutSection,
+                          ...destinationData.aboutSection,
                           description: e.target.value,
                         },
                       });
@@ -273,27 +293,29 @@ const Page = () => {
                 <div className="mb-3">
                   <h6 className="text-light">Sub Images</h6>
                   <div className="row gy-3">
-                    {formData?.aboutSection?.subImages.map((item, index) => (
-                      <div className="col-md-4">
-                        <FileUpload
-                          label={`SubImage ${index + 1}`}
-                          fieldName={`SubImage ${index + 1}`}
-                          setFieldValue={(fieldName, value) => {
-                            const updatedSubImages = [
-                              ...formData.aboutSection.subImages,
-                            ];
-                            updatedSubImages[index] = value;
-                            setFormData({
-                              ...formData,
-                              aboutSection: {
-                                ...formData.aboutSection,
-                                subImages: updatedSubImages,
-                              },
-                            });
-                          }}
-                        />
-                      </div>
-                    ))}
+                    {destinationData?.aboutSection?.subImages.map(
+                      (item, index) => (
+                        <div className="col-md-4">
+                          <FileUpload
+                            label={`SubImage ${index + 1}`}
+                            fieldName={`SubImage ${index + 1}`}
+                            setFieldValue={(fieldName, value) => {
+                              const updatedSubImages = [
+                                ...destinationData.aboutSection.subImages,
+                              ];
+                              updatedSubImages[index] = value;
+                              setDestinationData({
+                                ...destinationData,
+                                aboutSection: {
+                                  ...destinationData.aboutSection,
+                                  subImages: updatedSubImages,
+                                },
+                              });
+                            }}
+                          />
+                        </div>
+                      )
+                    )}
                   </div>
                 </div>
               </div>
@@ -301,8 +323,7 @@ const Page = () => {
               <div className="text-end">
                 <button
                   type="submit"
-                  onClick={handleSubmit}
-                  on
+                  // onClick={handleSubmit}
                   className="btn btn-primary btn-lg"
                 >
                   Create Destination
