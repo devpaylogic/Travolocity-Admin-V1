@@ -13,6 +13,7 @@ const Page = () => {
 
   const [generalFields, setGeneralFields] = useState({
     title: "Andaman",
+    slug: "andaman",
     highlightedTitle: "Tour",
     destination: "",
     location: "India",
@@ -74,12 +75,14 @@ const Page = () => {
 
   const [flights, setFlights] = useState([
     {
+      icon: "",
       name: "Air Inida",
       from: "Mumbai",
       to: "Andaman",
       route: "Banglore-Chennai",
     },
     {
+      icon: "",
       name: "SpiceJEt",
       from: "Mumbai",
       to: "portblair",
@@ -113,10 +116,10 @@ const Page = () => {
   });
   const [highlights, setHighlights] = useState({
     title: "Highlights",
-    details: ["04 Nights' Accommodation in Andaman", "Daily Breakfast"],
+    details: "04 Nights' Accommodation in Andaman",
   });
-  const [notes, setNotes] = useState({ title: "", details: ["", ""] });
-  const [terms, setTerms] = useState({ title: "", details: ["", ""] });
+  const [notes, setNotes] = useState({ title: "", details: "" });
+  const [terms, setTerms] = useState({ title: "", details: "" });
 
   const handlegeneralFieldsChange = (fieldName, value) => {
     setGeneralFields({
@@ -127,7 +130,7 @@ const Page = () => {
 
   const getAllDestinations = async (req, res) => {
     try {
-      const response = await APITemplate("destination/getAll", "POST");
+      const response = await APITemplate("destination/all", "POST");
       if (response.success == true) {
         console.log(response.data);
         setDestinations(response.data);
@@ -137,18 +140,26 @@ const Page = () => {
     }
   };
 
+  useEffect(() => {
+    const createSlug = generalFields?.title.replace(/\s+/g, "-").toLowerCase();
+    setGeneralFields((prev) => ({ ...prev, slug: createSlug }));
+  }, [generalFields.title]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log(
-      generalFields,
-      heroSection,
-      hotels,
-      flights,
-      daysSection,
-      notes,
-      terms
+      // generalFields,
+      // heroSection,
+      // hotels,
+      flights
+      // daysSection,
+      // notes,
+      // terms,
+      // inclusionSection,
+      // glance,
+      // highlights
     );
-    return;
+    // return;
     const formData = new FormData();
 
     formData.append("generalFields", JSON.stringify(generalFields));
@@ -161,16 +172,22 @@ const Page = () => {
     formData.append("daysSection", JSON.stringify(daysSection));
 
     formData.append("inclusion", JSON.stringify(inclusionSection));
+    formData.append("highlights", JSON.stringify(highlights));
     formData.append("glance", JSON.stringify(glance));
     formData.append("notes", JSON.stringify(notes));
     formData.append("terms", JSON.stringify(terms));
 
     // generalFields.map((item, index) => {
     formData.append("generalFieldsImage", generalFields.image);
+    formData.append("glanceImage", glance.image);
     // });
 
     heroSection.map((item, index) => {
       formData.append("heroSectionImage" + index, item.image);
+    });
+
+    flights.map((item, index) => {
+      formData.append("flightImage" + index, item.icon);
     });
 
     hotels.map((item, index) => {
@@ -266,7 +283,7 @@ const Page = () => {
             <form onSubmit={handleSubmit}>
               {/* General Fields */}
               <div class="row mb-4">
-                <div class="col-md-3">
+                <div class="col-md-6">
                   <div className="mb-4">
                     <label className="form-label text-light">Title</label>
                     <input
@@ -281,7 +298,21 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-md-6">
+                  <label htmlFor="slug" className="form-label text-light">
+                    Package Slug
+                  </label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="slug"
+                    name="slug"
+                    placeholder="Enter Package Slug"
+                    required
+                    value={generalFields?.slug}
+                  />
+                </div>
+                <div class="col-md-6">
                   <div className="mb-4">
                     <label className="form-label text-light">
                       Highlighted Title
@@ -414,7 +445,6 @@ const Page = () => {
                       onChange={(e) =>
                         handlegeneralFieldsChange("flight", e.target.value)
                       }
-                      required
                     />
                   </div>
                 </div>
@@ -586,7 +616,6 @@ const Page = () => {
                             e.target.value
                           )
                         }
-                        required
                       />
                     </div>
                     <div className="col-md-4">
@@ -605,7 +634,6 @@ const Page = () => {
                             e.target.value
                           )
                         }
-                        required
                       ></textarea>
                     </div>
                     <div className="col-md-4">
@@ -662,7 +690,6 @@ const Page = () => {
                       type="text"
                       className="form-control"
                       placeholder="Enter Hero Title"
-                      required
                       value={details?.title}
                       onChange={(e) =>
                         setDetails((prev) => ({
@@ -688,8 +715,11 @@ const Page = () => {
 
                 <h4 className="text-light">Flights</h4>
                 {flights.map((flight, index) => (
-                  <div key={index} className="row align-items-end mb-4 pe-3">
-                    <div className="col-md-3">
+                  <div
+                    key={index}
+                    className="row gy-3 align-items-end mb-4 pe-3"
+                  >
+                    <div className="col-md-4">
                       <label className="form-label text-light">
                         Flight Name
                       </label>
@@ -700,10 +730,9 @@ const Page = () => {
                         onChange={(e) =>
                           handleFlightsChange(index, "name", e.target.value)
                         }
-                        required
                       />
                     </div>
-                    <div className="col-md-3">
+                    <div className="col-md-4">
                       <label className="form-label text-light">From</label>
                       <input
                         type="text"
@@ -712,10 +741,9 @@ const Page = () => {
                         onChange={(e) =>
                           handleFlightsChange(index, "from", e.target.value)
                         }
-                        required
                       />
                     </div>
-                    <div className="col-md-3">
+                    <div className="col-md-4">
                       <label className="form-label text-light">To</label>
                       <input
                         type="text"
@@ -724,10 +752,9 @@ const Page = () => {
                         onChange={(e) =>
                           handleFlightsChange(index, "to", e.target.value)
                         }
-                        required
                       />
                     </div>
-                    <div className="col-md-2">
+                    <div className="col-md-4">
                       <label className="form-label text-light">Route</label>
                       <input
                         type="text"
@@ -736,7 +763,15 @@ const Page = () => {
                         onChange={(e) =>
                           handleFlightsChange(index, "route", e.target.value)
                         }
-                        required
+                      />
+                    </div>
+                    <div className="col-md-4">
+                      <FileUpload
+                        label="Flight icon"
+                        fieldName={`Flight Icon ${index + 1}`}
+                        setFieldValue={(fieldName, value) =>
+                          handleFlightsChange(index, "icon", value)
+                        }
                       />
                     </div>
                     <div className="col-md-1">
@@ -765,7 +800,7 @@ const Page = () => {
                   onClick={() =>
                     setFlights((prevState) => [
                       ...prevState,
-                      { name: "", from: "", to: "", route: "" },
+                      { name: "", from: "", to: "", route: "", icon: "" },
                     ])
                   }
                 >
@@ -790,7 +825,6 @@ const Page = () => {
                           title: e.target.value,
                         }))
                       }
-                      required
                     />
                   </div>
                   <div className="col-md-4">
@@ -806,7 +840,6 @@ const Page = () => {
                           description: e.target.value,
                         }))
                       }
-                      required
                     ></textarea>
                   </div>
                   <div className="col-md-4">
@@ -843,7 +876,6 @@ const Page = () => {
                         onChange={(e) =>
                           handleHotelsChange(hotelIndex, "name", e.target.value)
                         }
-                        required
                       />
                     </div>
                     <div className="col-md-4">
@@ -861,7 +893,6 @@ const Page = () => {
                             e.target.value
                           )
                         }
-                        required
                       />
                     </div>
                     <div className="col-md-4">
@@ -878,7 +909,6 @@ const Page = () => {
                             return updatedHotels;
                           });
                         }}
-                        required
                       />
                     </div>
 
@@ -1033,7 +1063,6 @@ const Page = () => {
                         onChange={(e) =>
                           handleDaysChange(dayIndex, "title", e.target.value)
                         }
-                        required
                       />
                     </div>
                     <div className="col-md-8">
@@ -1051,7 +1080,6 @@ const Page = () => {
                             e.target.value
                           )
                         }
-                        required
                       ></textarea>
                     </div>
                     <div class="col-md-4">
@@ -1157,7 +1185,6 @@ const Page = () => {
                               <select
                                 className="form-control"
                                 name="type"
-                                required
                                 onChange={(e) =>
                                   setDaysSection((prevState) => {
                                     const updatedDaysSection = [...prevState];
@@ -1191,7 +1218,6 @@ const Page = () => {
                                     return updatedDaysSection;
                                   })
                                 }
-                                required
                               ></textarea>
                             </div>
                             <div className="col-md-3 text-center">
@@ -1276,9 +1302,14 @@ const Page = () => {
                         className="form-control"
                         value={inc.title}
                         onChange={(e) =>
-                          handleDaysChange(incIndex, "title", e.target.value)
+                          setInclusionSection((prevState) =>
+                            prevState.map((item, index) =>
+                              index === incIndex
+                                ? { ...item, title: e.target.value } // Update the title of the current section
+                                : item
+                            )
+                          )
                         }
-                        required
                       />
                     </div>
 
@@ -1291,11 +1322,10 @@ const Page = () => {
                           onClick={() =>
                             setInclusionSection((prevState) => {
                               const updatedInclusionSection = [...prevState];
-                              updatedInclusionSection[incIndex].details = [
-                                ...updatedInclusionSection[incIndex].details,
-                                { type: "", description: "" },
-                              ];
-
+                              updatedInclusionSection[incIndex].details.push({
+                                type: "",
+                                description: "",
+                              });
                               return updatedInclusionSection;
                             })
                           }
@@ -1305,9 +1335,9 @@ const Page = () => {
                       </div>
 
                       {inc.details.map((detail, detailIndex) => (
-                        <div className=" " key={detailIndex}>
+                        <div key={detailIndex}>
                           <div className="row">
-                            <div class="col-md-3">
+                            <div className="col-md-3">
                               <label
                                 htmlFor="region"
                                 className="form-label text-light"
@@ -1317,7 +1347,7 @@ const Page = () => {
                               <select
                                 className="form-control"
                                 name="type"
-                                required
+                                value={detail.type}
                                 onChange={(e) =>
                                   setInclusionSection((prevState) => {
                                     const updatedInclusionSection = [
@@ -1345,15 +1375,16 @@ const Page = () => {
                                 rows="1"
                                 value={detail.description}
                                 onChange={(e) =>
-                                  setDaysSection((prevState) => {
-                                    const updatedDaysSection = [...prevState];
-                                    updatedDaysSection[incIndex].details[
+                                  setInclusionSection((prevState) => {
+                                    const updatedInclusionSection = [
+                                      ...prevState,
+                                    ];
+                                    updatedInclusionSection[incIndex].details[
                                       detailIndex
                                     ].description = e.target.value;
-                                    return updatedDaysSection;
+                                    return updatedInclusionSection;
                                   })
                                 }
-                                required
                               ></textarea>
                             </div>
                             <div className="col-md-3 text-center">
@@ -1369,7 +1400,6 @@ const Page = () => {
                                       updatedInclusionSection[
                                         incIndex
                                       ].details.splice(detailIndex, 1);
-
                                       return updatedInclusionSection;
                                     })
                                   }
@@ -1382,18 +1412,16 @@ const Page = () => {
                         </div>
                       ))}
                     </div>
+
                     <div className="col-md-1">
-                      {incIndex > 0 && (
+                      {inclusionSection.length > 1 && (
                         <button
                           type="button"
                           className="btn btn-danger"
                           onClick={() =>
-                            setInclusionSection((prevState) => {
-                              const updatedIncs = prevState.filter(
-                                (_, i) => i !== incIndex
-                              );
-                              return updatedIncs;
-                            })
+                            setInclusionSection((prevState) =>
+                              prevState.filter((_, index) => index !== incIndex)
+                            )
                           }
                         >
                           Remove
@@ -1402,6 +1430,7 @@ const Page = () => {
                     </div>
                   </div>
                 ))}
+
                 <button
                   type="button"
                   className="btn btn-outline-light"
@@ -1419,10 +1448,74 @@ const Page = () => {
                 </button>
               </div>
 
+              {/* Highlights */}
+              <div className="my-5">
+                <h4 className="text-light fs-3 fw-semibold">Add Highlights</h4>
+                <div className="mb-4">
+                  <label className="form-label text-light">Title</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter highlight title"
+                    value={highlights.title}
+                    onChange={(e) =>
+                      setHighlights((prev) => ({
+                        ...prev,
+                        title: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+                <div className="row align-items-end mb-4">
+                  <div className="col-md-10">
+                    <label className="form-label text-light">Description</label>
+
+                    <CustomEditor
+                      value={details}
+                      onChange={(e) =>
+                        setHighlights((prev) => {
+                          return { ...prev, details: e };
+                        })
+                      }
+                    />
+                  </div>
+
+                  {/* <div className="col-md-2">
+                    {index > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn-danger w-100"
+                        onClick={() =>
+                          setHighlights((prevState) => {
+                            const updatedDetails = prevState.details.filter(
+                              (_, i) => i !== index
+                            );
+                            return { ...prevState, details: updatedDetails };
+                          })
+                        }
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div> */}
+                </div>
+                {/* <button
+                  type="button"
+                  className="btn btn-outline-light"
+                  onClick={() =>
+                    setHighlights((prevState) => ({
+                      ...prevState,
+                      details: [...prevState.details, ""],
+                    }))
+                  }
+                >
+                  Add new highlight
+                </button> */}
+              </div>
+
               {/* Notes */}
               <div className="my-5">
                 <h4 className="text-light fs-3 fw-semibold">Add Notes</h4>
-
                 <div className="mb-4">
                   <label className="form-label text-light">Title</label>
                   <input
@@ -1436,27 +1529,22 @@ const Page = () => {
                         title: e.target.value,
                       }))
                     }
-                    required
                   />
                 </div>
-                {notes?.details.map((detail, index) => (
-                  <div key={index} className="row align-items-end mb-4">
-                    <div className="col-md-10">
-                      <label className="form-label text-light">
-                        Description
-                      </label>
+                {/* {notes?.details.map((detail, index) => ( */}
+                <div className="row align-items-end mb-4">
+                  <div className="col-md-10">
+                    <label className="form-label text-light">Description</label>
 
-                      <CustomEditor
-                        value={detail}
-                        onChange={(e) =>
-                          setNotes((prev) => {
-                            const updatedDetails = [...prev.details];
-                            updatedDetails[index] = e;
-                            return { ...prev, details: updatedDetails };
-                          })
-                        }
-                      />
-                      {/* <textarea
+                    <CustomEditor
+                      value={details}
+                      onChange={(e) =>
+                        setNotes((prev) => {
+                          return { ...prev, details: e };
+                        })
+                      }
+                    />
+                    {/* <textarea
                         className="form-control"
                         placeholder="Enter Notes"
                         rows="1"
@@ -1468,30 +1556,29 @@ const Page = () => {
                             return { ...prev, details: updatedDetails };
                           })
                         }
-                        required
+                        
                       ></textarea> */}
-                    </div>
-                    <div className="col-md-2">
-                      {index > 0 && (
-                        <button
-                          type="button"
-                          className="btn btn-danger w-100"
-                          onClick={() =>
-                            setNotes((prevState) => {
-                              const updatedDetails = prevState.details.filter(
-                                (_, i) => i !== index
-                              );
-                              return { ...prevState, details: updatedDetails };
-                            })
-                          }
-                        >
-                          Remove
-                        </button>
-                      )}
-                    </div>
                   </div>
-                ))}
-                <button
+                  {/* <div className="col-md-2">
+                    {index > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn-danger w-100"
+                        onClick={() =>
+                          setNotes((prevState) => {
+                            const updatedDetails = prevState.details.filter(
+                              (_, i) => i !== index
+                            );
+                            return { ...prevState, details: updatedDetails };
+                          })
+                        }
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div> */}
+                </div>
+                {/* <button
                   type="button"
                   className="btn btn-outline-light"
                   onClick={() =>
@@ -1502,13 +1589,12 @@ const Page = () => {
                   }
                 >
                   Add new note
-                </button>
+                </button> */}
               </div>
 
               {/* terms */}
               <div className="my-5">
                 <h4 className="text-light fs-3 fw-semibold">Add Terms</h4>
-
                 <div className="mb-4">
                   <label className="form-label text-light">Title</label>
                   <input
@@ -1522,28 +1608,23 @@ const Page = () => {
                         title: e.target.value,
                       }))
                     }
-                    required
                   />
                 </div>
-                {terms?.details.map((detail, index) => (
-                  <div key={index} className="row align-items-end mb-4">
-                    <div className="col-md-10">
-                      <label className="form-label text-light">
-                        Description
-                      </label>
+                {/* {terms?.details.map((detail, index) => ( */}
+                <div className="row align-items-end mb-4">
+                  <div className="col-md-10">
+                    <label className="form-label text-light">Description</label>
 
-                      <CustomEditor
-                        value={detail}
-                        onChange={(e) =>
-                          setTerms((prev) => {
-                            const updatedDetails = [...prev.details];
-                            updatedDetails[index] = e;
-                            return { ...prev, details: updatedDetails };
-                          })
-                        }
-                      />
+                    <CustomEditor
+                      value={details}
+                      onChange={(e) =>
+                        setTerms((prev) => {
+                          return { ...prev, details: e };
+                        })
+                      }
+                    />
 
-                      {/* <textarea
+                    {/* <textarea
                         className="form-control"
                         placeholder="Enter term"
                         rows="1"
@@ -1555,10 +1636,10 @@ const Page = () => {
                             return { ...prev, details: updatedDetails };
                           })
                         }
-                        required
+                        
                       ></textarea> */}
-                    </div>
-                    <div className="col-md-2">
+                  </div>
+                  {/* <div className="col-md-2">
                       {index > 0 && (
                         <button
                           type="button"
@@ -1575,10 +1656,9 @@ const Page = () => {
                           Remove
                         </button>
                       )}
-                    </div>
-                  </div>
-                ))}
-                <button
+                    </div> */}
+                </div>
+                {/* <button
                   type="button"
                   className="btn btn-outline-light"
                   onClick={() =>
@@ -1589,8 +1669,9 @@ const Page = () => {
                   }
                 >
                   Add new term
-                </button>
+                </button> */}
               </div>
+
               {/* Submit Button */}
               <div className="mb-4 text-end">
                 <button type="submit" className="btn btn-primary ">

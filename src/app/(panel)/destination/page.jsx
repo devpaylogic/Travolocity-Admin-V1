@@ -6,7 +6,7 @@ import { DateFormate } from "../../../component/global";
 import { useState } from "react";
 
 const Page = () => {
-  const [apiUrl, setApiUrl] = useState(`destination/getAll`);
+  const [apiUrl, setApiUrl] = useState(`destination/all`);
   const [destinations, setDestinations] = useState([]);
   const [series, setSeries] = useState({
     currentPageNumber: 1,

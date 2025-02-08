@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import FileUpload from "../../../../component/FileUpload.jsx";
 import { APITemplate } from "../../../../component/API/Template.js";
 import { AllRegions } from "../../../../component/global.js";
+import CustomEditor from "../../../../component/Editor.jsx";
 
 const Page = () => {
   const [destinationData, setDestinationData] = useState({
@@ -248,12 +249,22 @@ const Page = () => {
                       />
                     </div>
                     <div className="col-md-1">
-                      {index > 3 && (
+                      {index > 0 && (
                         <button
                           type="button"
                           className="btn btn-danger"
-                          onClick={() => removePayinServerIpField(index)}
-                          style={{ whiteSpace: "nowrap" }}
+                          onClick={() =>
+                            setDestinationData((prevState) => {
+                              const updatedHeroSection =
+                                prevState.heroSection.filter(
+                                  (_, i) => i !== index
+                                );
+                              return {
+                                ...prevState,
+                                heroSection: updatedHeroSection,
+                              };
+                            })
+                          }
                         >
                           Remove
                         </button>
@@ -262,13 +273,21 @@ const Page = () => {
                   </div>
                 ))}
 
-                {/* <button
+                <button
                   type="button"
                   className="btn btn-outline-light"
-                  style={{ width: "100%" }}
+                  onClick={() =>
+                    setDestinationData((prevState) => {
+                      const updatedHeroSection = [
+                        ...prevState.heroSection,
+                        { title: "", description: "", image: "" },
+                      ];
+                      return { ...prevState, heroSection: updatedHeroSection };
+                    })
+                  }
                 >
                   Add Hero Section
-                </button> */}
+                </button>
               </div>
 
               <div className="mb-4">
@@ -304,7 +323,20 @@ const Page = () => {
                   >
                     Description
                   </label>
-                  <textarea
+
+                  <CustomEditor
+                    value={destinationData?.aboutSection?.description}
+                    onChange={(e) =>
+                      setDestinationData({
+                        ...destinationData,
+                        aboutSection: {
+                          ...destinationData.aboutSection,
+                          description: e,
+                        },
+                      })
+                    }
+                  />
+                  {/* <textarea
                     className="form-control"
                     name="description"
                     placeholder="Enter About Description"
@@ -320,7 +352,7 @@ const Page = () => {
                         },
                       });
                     }}
-                  ></textarea>
+                  ></textarea> */}
                 </div>
                 <div className="mb-3">
                   <h6 className="text-light">Sub Images</h6>

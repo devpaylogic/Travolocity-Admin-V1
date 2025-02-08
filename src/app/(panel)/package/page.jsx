@@ -6,7 +6,7 @@ import CommonTable from "../../../component/CommonTable.jsx";
 import { DateFormate } from "../../../component/global";
 
 const Page = () => {
-  const [apiUrl, setApiUrl] = useState(`package/getAll`);
+  const [apiUrl, setApiUrl] = useState(`package/all`);
   const [packages, setPackages] = useState([]);
   const [series, setSeries] = useState({
     currentPageNumber: 1,
