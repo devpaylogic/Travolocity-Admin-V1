@@ -21,7 +21,7 @@ export default function CustomEditor({ value, onChange }) {
         onInit={(_evt, editor) => (editorRef.current = editor)}
         initialValue="<p>This is the initial content of the editor.</p>"
         init={{
-          height: 700,
+          height: 200,
           menubar: true,
           plugins: [
             "advlist",

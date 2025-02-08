@@ -1,9 +1,33 @@
 "use client";
 import Link from "next/link";
-import { SnackbarProvider } from "notistack";
 import React, { useState } from "react";
+import { SnackbarProvider } from "notistack";
+import CommonTable from "../../../component/CommonTable.jsx";
+import { DateFormate } from "../../../component/global";
 
 const Page = () => {
+  const [apiUrl, setApiUrl] = useState(`package/getAll`);
+  const [packages, setPackages] = useState([]);
+  const [series, setSeries] = useState({
+    currentPageNumber: 1,
+    currentPageSize: 0,
+  });
+
+  const headers = [
+    { key: "createdAt", label: "Date" },
+    { key: "title", label: "Title" },
+    { key: "highlightedTitle", label: "Highlighted" },
+    { key: "location", label: "Location" },
+    { key: "pricing", label: "Pricing" },
+    { key: "flight", label: "Flight" },
+    { key: "leavingFrom", label: "Leaving from" },
+    { key: "leavingOn", label: "Leaving On" },
+    { key: "roomDetails.totalRoms", label: "Rooms details" },
+    { key: "status", label: "Status" },
+  ];
+
+  console.log(packages);
+
   return (
     <div className="container ">
       <SnackbarProvider />
@@ -31,7 +55,76 @@ const Page = () => {
           <div
             className="card-body p-4 rounded-4"
             style={{ backgroundColor: "#212a3b" }}
-          ></div>
+          >
+            <CommonTable
+              apiUrl={apiUrl}
+              headers={headers}
+              setData={setPackages}
+              // customQuery={`type=${type}&typeValue=${typeValue}&client=${client}`}
+              setSeries={setSeries}
+            >
+              {packages?.length > 0 ? (
+                packages.map((pkg, index) => {
+                  const serialNumber =
+                    (series.currentPageNumber - 1) * series.currentPageSize +
+                    index +
+                    1;
+                  return (
+                    <tr
+                      key={index}
+                      // onClick={() => setSelectedPayin(payin)}
+                    >
+                      <td>{serialNumber}</td>
+                      <td className="text-nowrap">
+                        {DateFormate(pkg.createdAt)}
+                      </td>
+                      <td>{pkg.title}</td>
+                      <td>{pkg.highlightedTitle}</td>
+                      <td className="text-uppercase">{pkg?.location}</td>
+                      <td className="text-nowrap">
+                        {pkg?.pricing} {" / "}
+                        {pkg?.unit}
+                      </td>
+                      <td>{pkg?.flight}</td>
+                      <td>{pkg?.leavingFrom}</td>
+                      <td className="text-nowrap">
+                        {DateFormate(pkg.leavingOn)}
+                      </td>
+                      <td>
+                        {pkg?.roomDetails.totalRooms}
+                        {" / "}
+                        {pkg?.roomDetails.guestLimits}
+                      </td>
+
+                      <td>
+                        <div
+                          className={`badge border-0 text-uppercase ${
+                            pkg.status === "completed"
+                              ? "bg-success"
+                              : pkg.status === "cancelled"
+                              ? "bg-danger"
+                              : pkg.status === "failed"
+                              ? "bg-danger"
+                              : pkg.status === "reversed"
+                              ? "bg-secondary"
+                              : "bg-secondary"
+                          } `}
+                        >
+                          {pkg.status}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan="12" className="text-center">
+                    No Data Found
+                  </td>
+                </tr>
+              )}
+            </CommonTable>
+          </div>
         </div>
       </div>
     </div>

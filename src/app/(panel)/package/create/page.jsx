@@ -1,46 +1,66 @@
 "use client";
 import Link from "next/link";
-import { SnackbarProvider } from "notistack";
-import { useState } from "react";
-import FileUpload from "../../../../component/FileUpload";
+import { enqueueSnackbar, SnackbarProvider } from "notistack";
+import { useEffect, useState } from "react";
+import FileUpload from "../../../../component/FileUpload.jsx";
+import { APITemplate } from "../../../../component/API/Template.js";
+import { AllRegions } from "../../../../component/global.js";
+import CustomEditor from "../../../../component/Editor.jsx";
 
 const Page = () => {
+  const [region, setRegion] = useState("");
+  const [destinations, setDestinations] = useState([]);
+
   const [generalFields, setGeneralFields] = useState({
-    title: "",
-    highlightedTitle: "",
+    title: "Andaman",
+    highlightedTitle: "Tour",
     destination: "",
-    location: "",
-    currency: "",
+    location: "India",
+    currency: "$",
     href: "",
     isBest: false,
-    isFeatured: false,
+    isFeatured: true,
     isFriendly: false,
     isFamily: false,
     image: "",
-    pricing: "",
-    unit: "",
+    pricing: "25000",
+    unit: "per person",
     rating: 0,
     review: "",
     availabilityLink: "",
     enquiryLink: "",
-    flight: "",
-    leavingFrom: "",
+    flight: "air India",
+    leavingFrom: "Mumbai",
     leavingOn: "",
     roomDetails: {
-      totalRooms: 0,
-      guestLimits: 0,
+      totalRooms: 2,
+      guestLimits: 4,
     },
   });
 
+  const [details, setDetails] = useState({
+    title: "Best Deal ever",
+    description: "Spend your quality time with your loved once",
+  });
+
   const [heroSection, setHeroSection] = useState([
-    { title: "", description: "", image: "" },
+    {
+      title: "Best trip experience",
+      description: "Come and give us a chance to serve our services",
+      image: "",
+    },
+    {
+      title: "you have check once",
+      description: "This will be the last moment",
+      image: "",
+    },
   ]);
 
   const [hotels, setHotels] = useState([
     {
       include: false,
-      name: "",
-      address: "",
+      name: "Redison blue",
+      address: "nashik",
       images: ["", "", "", "", ""],
       rooms: {
         type: "",
@@ -53,14 +73,25 @@ const Page = () => {
   ]);
 
   const [flights, setFlights] = useState([
-    { name: "", from: "", to: "", route: "" },
+    {
+      name: "Air Inida",
+      from: "Mumbai",
+      to: "Andaman",
+      route: "Banglore-Chennai",
+    },
+    {
+      name: "SpiceJEt",
+      from: "Mumbai",
+      to: "portblair",
+      route: "Banglore-Chennai-Haydrabad",
+    },
   ]);
 
   const [daysSection, setDaysSection] = useState([
     {
       image: "",
-      title: "",
-      description: "",
+      title: "Day 1",
+      description: "Day1 descripitopin",
       details: [{ type: "", description: "" }],
       lunch: false,
       dinner: false,
@@ -68,6 +99,22 @@ const Page = () => {
     },
   ]);
 
+  const [inclusionSection, setInclusionSection] = useState([
+    {
+      title: "Day 1",
+      details: [{ type: "", description: "Description 1" }],
+    },
+  ]);
+  const [glance, setGlance] = useState({
+    title: "At a Glance",
+    description:
+      "Sound and Light Show at the Pyramids, Egyptian Museum, Pyramids & Sphinx Tour, 5 Star Nile Cruise with 3 nights full board covering major sightseeing, Hurghada Super Safari Tour and Paradise Island Tour. This tour will be your lifetime memories to explore Egypt.",
+    image: "",
+  });
+  const [highlights, setHighlights] = useState({
+    title: "Highlights",
+    details: ["04 Nights' Accommodation in Andaman", "Daily Breakfast"],
+  });
   const [notes, setNotes] = useState({ title: "", details: ["", ""] });
   const [terms, setTerms] = useState({ title: "", details: ["", ""] });
 
@@ -78,23 +125,86 @@ const Page = () => {
     });
   };
 
-  const handleMapChange = (section, index, name, value) => {
-    let kb = {
-      ...formData,
-      [section]: [
-        ...formData[section],
-        {
-          ...formData[section][index],
-          [name]: value,
-        },
-      ],
-    };
-    console.log(kb);
+  const getAllDestinations = async (req, res) => {
+    try {
+      const response = await APITemplate("destination/getAll", "POST");
+      if (response.success == true) {
+        console.log(response.data);
+        setDestinations(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
+    console.log(
+      generalFields,
+      heroSection,
+      hotels,
+      flights,
+      daysSection,
+      notes,
+      terms
+    );
+    return;
+    const formData = new FormData();
+
+    formData.append("generalFields", JSON.stringify(generalFields));
+    formData.append("heroSection", JSON.stringify(heroSection));
+    formData.append("details", JSON.stringify(details));
+    formData.append("hotels", JSON.stringify(hotels));
+
+    formData.append("flights", JSON.stringify(flights));
+
+    formData.append("daysSection", JSON.stringify(daysSection));
+
+    formData.append("inclusion", JSON.stringify(inclusionSection));
+    formData.append("glance", JSON.stringify(glance));
+    formData.append("notes", JSON.stringify(notes));
+    formData.append("terms", JSON.stringify(terms));
+
+    // generalFields.map((item, index) => {
+    formData.append("generalFieldsImage", generalFields.image);
+    // });
+
+    heroSection.map((item, index) => {
+      formData.append("heroSectionImage" + index, item.image);
+    });
+
+    hotels.map((item, index) => {
+      item.images.map((image, imgIndex) => {
+        if (image && image !== "") {
+          formData.append(`hotelsImage${index}_${imgIndex}`, image);
+        }
+      });
+    });
+
+    daysSection.map((item, index) => {
+      formData.append("daysSectionImage" + index, item.image);
+    });
+
+    try {
+      const response = await APITemplate("package/create", "POST", formData, {
+        "content-type": "multipart/form-data",
+      });
+      if (response.success == true) {
+        // setLoading(false);
+        enqueueSnackbar(
+          "Added successfully",
+          { variant: "success" },
+          { autoHideDuration: 500 }
+        );
+      }
+    } catch (error) {
+      console.log(error);
+      enqueueSnackbar(
+        error.response?.data?.message || error.message,
+        { variant: "error" },
+        { autoHideDuration: 500 }
+      );
+    }
   };
 
   const handleHeroSectionChange = (index, field, value) => {
@@ -129,52 +239,9 @@ const Page = () => {
     });
   };
 
-  const handleDaysSectionChange = (index, field, value) => {
-    const updatedDaysSection = [...formData.daysSection];
-    updatedDaysSection[index][field] = value;
-    setFormData({
-      ...formData,
-      daysSection: updatedDaysSection,
-    });
-  };
-
-  const handleInclusionSectionChange = (index, field, value) => {
-    const updatedInclusionSection = [...formData.inclusionSection];
-    updatedInclusionSection[index][field] = value;
-    setFormData({
-      ...formData,
-      inclusionSection: updatedInclusionSection,
-    });
-  };
-
-  const handleHotelSectionChange = (hotelIndex, field, value) => {
-    const updatedHotels = [...formData.packageDetails.hotels];
-    updatedHotels[hotelIndex][field] = value;
-    setFormData({
-      ...formData,
-      packageDetails: {
-        ...formData.packageDetails,
-        hotels: updatedHotels,
-      },
-    });
-  };
-
-  const handleFlightSectionChange = (index, field, value) => {
-    const updatedFlights = [...formData.flights];
-    updatedFlights[index][field] = value;
-    setFormData({
-      ...formData,
-      flights: updatedFlights,
-    });
-  };
-
-  const handleRemoveSection = (section, index) => {
-    const updatedSection = formData[section].filter((_, i) => i !== index);
-    setFormData({
-      ...formData,
-      [section]: updatedSection,
-    });
-  };
+  useEffect(() => {
+    getAllDestinations();
+  }, []);
 
   return (
     <div className="container">
@@ -199,7 +266,7 @@ const Page = () => {
             <form onSubmit={handleSubmit}>
               {/* General Fields */}
               <div class="row mb-4">
-                <div class="col-md-4">
+                <div class="col-md-3">
                   <div className="mb-4">
                     <label className="form-label text-light">Title</label>
                     <input
@@ -214,7 +281,7 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                   <div className="mb-4">
                     <label className="form-label text-light">
                       Highlighted Title
@@ -234,7 +301,26 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
+                  <label htmlFor="region" className="form-label text-light">
+                    Region
+                  </label>
+                  <select
+                    className="form-control"
+                    name="region"
+                    required
+                    onChange={(e) => setRegion(e.target.value)}
+                  >
+                    <option value="">Select Destination</option>
+
+                    {AllRegions.map((region, index) => (
+                      <option key={index} value={region}>
+                        {region}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div class="col-md-3">
                   <label htmlFor="region" className="form-label text-light">
                     Destination
                   </label>
@@ -247,9 +333,18 @@ const Page = () => {
                     }
                   >
                     <option value="">Select Destination</option>
-                    <option value="africa">Africa</option>
-                    <option value="asia">Asia</option>
-                    <option value="europe">Europe</option>
+
+                    {destinations &&
+                      destinations.length > 0 &&
+                      destinations.map((item, index) => {
+                        if (item.region == region) {
+                          return (
+                            <option key={index} value={item._id}>
+                              {item.name}
+                            </option>
+                          );
+                        }
+                      })}
                   </select>
                 </div>
 
@@ -301,7 +396,7 @@ const Page = () => {
                     <input
                       type="text"
                       className="form-control"
-                      value={generalFields.title}
+                      value={generalFields.location}
                       onChange={(e) =>
                         handlegeneralFieldsChange("location", e.target.value)
                       }
@@ -333,7 +428,7 @@ const Page = () => {
                       className="form-control"
                       value={generalFields.leavingFrom}
                       onChange={(e) =>
-                        generalFields("leavingFrom", e.target.value)
+                        handlegeneralFieldsChange("leavingFrom", e.target.value)
                       }
                       required
                     />
@@ -343,7 +438,7 @@ const Page = () => {
                   <div className="mb-4">
                     <label className="form-label text-light">Leaving On</label>
                     <input
-                      type="text"
+                      type="date"
                       className="form-control"
                       value={generalFields.leavingOn}
                       onChange={(e) =>
@@ -369,7 +464,7 @@ const Page = () => {
                             ...prevState,
                             roomDetails: {
                               ...prevState.roomDetails,
-                              [totalRooms]: value,
+                              totalRooms: e.target.value,
                             },
                           }))
                         }
@@ -385,7 +480,7 @@ const Page = () => {
                             ...prevState,
                             roomDetails: {
                               ...prevState.roomDetails,
-                              [guestLimits]: value,
+                              guestLimits: e.target.value,
                             },
                           }))
                         }
@@ -465,7 +560,7 @@ const Page = () => {
                   <FileUpload
                     label="Featured image"
                     fieldName="image"
-                    setFieldValue={(value) =>
+                    setFieldValue={(fieldName, value) =>
                       handlegeneralFieldsChange("image", value)
                     }
                   />
@@ -485,7 +580,11 @@ const Page = () => {
                         placeholder="Enter Hero Title"
                         value={item.title}
                         onChange={(e) =>
-                          handleHeroSectionChange(index, "title", value)
+                          handleHeroSectionChange(
+                            index,
+                            "title",
+                            e.target.value
+                          )
                         }
                         required
                       />
@@ -500,7 +599,11 @@ const Page = () => {
                         rows="2"
                         value={item.description}
                         onChange={(e) =>
-                          handleHeroSectionChange(index, "description", value)
+                          handleHeroSectionChange(
+                            index,
+                            "description",
+                            e.target.value
+                          )
                         }
                         required
                       ></textarea>
@@ -509,7 +612,7 @@ const Page = () => {
                       <FileUpload
                         label="Hero Image"
                         fieldName={`Hero Image ${index + 1}`}
-                        setFieldValue={(value) =>
+                        setFieldValue={(fieldName, value) =>
                           handleHeroSectionChange(index, "image", value)
                         }
                       />
@@ -560,16 +663,26 @@ const Page = () => {
                       className="form-control"
                       placeholder="Enter Hero Title"
                       required
+                      value={details?.title}
+                      onChange={(e) =>
+                        setDetails((prev) => ({
+                          ...prev,
+                          title: e.target.value,
+                        }))
+                      }
                     />
                   </div>
                   <div className="col-md-8">
                     <label className="form-label text-light">Description</label>
-                    <textarea
-                      className="form-control"
-                      placeholder="Enter Hero Description"
-                      rows="1"
-                      required
-                    ></textarea>
+                    <CustomEditor
+                      value={details?.description}
+                      onChange={(e) =>
+                        setDetails((prev) => ({
+                          ...prev,
+                          description: e,
+                        }))
+                      }
+                    />
                   </div>
                 </div>
 
@@ -660,9 +773,60 @@ const Page = () => {
                 </button>
               </div>
 
+              {/* Glance */}
+              <div className="my-5">
+                <h4 className="text-light fs-3 fw-semibold">Glance Section</h4>
+                <div className="row mb-4">
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter Glance Title"
+                      value={glance.title}
+                      onChange={(e) =>
+                        setGlance((prev) => ({
+                          ...prev,
+                          title: e.target.value,
+                        }))
+                      }
+                      required
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Description</label>
+                    <textarea
+                      className="form-control"
+                      placeholder="Enter Glance Description"
+                      rows="2"
+                      value={glance.description}
+                      onChange={(e) =>
+                        setGlance((prev) => ({
+                          ...prev,
+                          description: e.target.value,
+                        }))
+                      }
+                      required
+                    ></textarea>
+                  </div>
+                  <div className="col-md-4">
+                    <FileUpload
+                      label="Glance Image"
+                      fieldName={`image`}
+                      setFieldValue={(fieldName, value) =>
+                        setGlance((prev) => ({
+                          ...prev,
+                          image: value,
+                        }))
+                      }
+                    />
+                  </div>
+                </div>
+              </div>
+
               {/* Hotel Section */}
               <div className="my-5">
-                <h4 className="text-light">Hotel Section</h4>
+                <h4 className="text-light fs-3 fw-semibold">Hotel Section</h4>
                 {hotels.map((hotel, hotelIndex) => (
                   <div
                     key={hotelIndex}
@@ -682,7 +846,7 @@ const Page = () => {
                         required
                       />
                     </div>
-                    <div className="col-md-8">
+                    <div className="col-md-4">
                       <label className="form-label text-light">
                         Hotel Address
                       </label>
@@ -700,6 +864,23 @@ const Page = () => {
                         required
                       />
                     </div>
+                    <div className="col-md-4">
+                      <label className="form-label text-light">Room Type</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={hotel?.rooms?.type}
+                        onChange={(e) => {
+                          setHotels((prevState) => {
+                            const updatedHotels = [...prevState];
+                            updatedHotels[hotelIndex].rooms.type =
+                              e.target.value;
+                            return updatedHotels;
+                          });
+                        }}
+                        required
+                      />
+                    </div>
 
                     {/* Map through the hotel images and render FileUpload */}
                     {hotel?.images.map((img, imgIndex) => {
@@ -713,16 +894,85 @@ const Page = () => {
                               updatedImages[imgIndex] = value;
                               const updatedHotels = [...hotels];
                               updatedHotels[hotelIndex].images = updatedImages;
-
-                              setHotels({
-                                ...hotels,
-                                hotels: updatedHotels,
-                              });
+                              setHotels(updatedHotels);
                             }}
                           />
                         </div>
                       );
                     })}
+                    {/* <div class="col-md-4">
+                      <div className="container-fluid mb-4">
+                        <label className="form-label text-light">
+                          Room Types
+                        </label>
+                        <div className="row justify-content-between align-items-center">
+                          <div className="col-md-6 d-flex gap-2">
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              checked={hotel?.rooms.refundable}
+                              onChange={(e) =>
+                                handlegeneralFieldsChange(
+                                  "refundable",
+                                  e.target.checked
+                                )
+                              }
+                            />
+                            <label className="form-label text-light">
+                              Best
+                            </label>
+                          </div>
+                          <div className="col-md-6 d-flex gap-2">
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              checked={generalFields.isFeatured}
+                              onChange={(e) =>
+                                handlegeneralFieldsChange(
+                                  "isFeatured",
+                                  e.target.checked
+                                )
+                              }
+                            />
+                            <label className="form-label text-light">
+                              Featured
+                            </label>
+                          </div>
+                          <div className="col-md-6 d-flex gap-2">
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              checked={generalFields.isFriends}
+                              onChange={(e) =>
+                                handlegeneralFieldsChange(
+                                  "isFriends",
+                                  e.target.checked
+                                )
+                              }
+                            />
+                            <label className="form-label text-light">
+                              Friends
+                            </label>
+                          </div>
+                          <div className="col-md-6 d-flex gap-2">
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              checked={generalFields.isFamily}
+                              onChange={(e) =>
+                                handlegeneralFieldsChange(
+                                  "isFamily",
+                                  e.target.checked
+                                )
+                              }
+                            />
+                            <label className="form-label text-light">
+                              Family
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div> */}
                     <div className="col-md-4 text-center">
                       {hotelIndex > 0 && (
                         <button
@@ -771,7 +1021,7 @@ const Page = () => {
 
               {/* Days Section */}
               <div className="my-5">
-                <h4 className="text-light">Days Section</h4>
+                <h4 className="text-light fs-3 fw-semibold">Days Section</h4>
                 {daysSection.map((day, dayIndex) => (
                   <div key={dayIndex} className="row gy-4 mb-4">
                     <div className="col-md-4">
@@ -868,7 +1118,7 @@ const Page = () => {
                       <FileUpload
                         label="Featured image"
                         fieldName="image"
-                        setFieldValue={(value) =>
+                        setFieldValue={(fieldName, value) =>
                           handleDaysChange(dayIndex, "image", value)
                         }
                       />
@@ -1010,6 +1260,165 @@ const Page = () => {
                 </button>
               </div>
 
+              {/* Inclusion */}
+              <div className="my-5">
+                <h4 className="text-light fs-3 fw-semibold">
+                  Inclusion Section
+                </h4>
+                {inclusionSection.map((inc, incIndex) => (
+                  <div key={incIndex} className="row gy-4 mb-4">
+                    <div className="col-md-4">
+                      <label className="form-label text-light">
+                        Inclusion Title
+                      </label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={inc.title}
+                        onChange={(e) =>
+                          handleDaysChange(incIndex, "title", e.target.value)
+                        }
+                        required
+                      />
+                    </div>
+
+                    <div className="col-md-12 mt-4 px-5">
+                      <div className="d-flex gap-4 align-items-start">
+                        <h5>Sections</h5>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-outline-light"
+                          onClick={() =>
+                            setInclusionSection((prevState) => {
+                              const updatedInclusionSection = [...prevState];
+                              updatedInclusionSection[incIndex].details = [
+                                ...updatedInclusionSection[incIndex].details,
+                                { type: "", description: "" },
+                              ];
+
+                              return updatedInclusionSection;
+                            })
+                          }
+                        >
+                          Add section
+                        </button>
+                      </div>
+
+                      {inc.details.map((detail, detailIndex) => (
+                        <div className=" " key={detailIndex}>
+                          <div className="row">
+                            <div class="col-md-3">
+                              <label
+                                htmlFor="region"
+                                className="form-label text-light"
+                              >
+                                Type
+                              </label>
+                              <select
+                                className="form-control"
+                                name="type"
+                                required
+                                onChange={(e) =>
+                                  setInclusionSection((prevState) => {
+                                    const updatedInclusionSection = [
+                                      ...prevState,
+                                    ];
+                                    updatedInclusionSection[incIndex].details[
+                                      detailIndex
+                                    ].type = e.target.value;
+                                    return updatedInclusionSection;
+                                  })
+                                }
+                              >
+                                <option value="">Select Type</option>
+                                <option value="transport">Transport</option>
+                                <option value="stay">Stay</option>
+                                <option value="daySpent">Day spent</option>
+                              </select>
+                            </div>
+                            <div className="col-md-6">
+                              <label className="form-label text-light">
+                                Description
+                              </label>
+                              <textarea
+                                className="form-control"
+                                rows="1"
+                                value={detail.description}
+                                onChange={(e) =>
+                                  setDaysSection((prevState) => {
+                                    const updatedDaysSection = [...prevState];
+                                    updatedDaysSection[incIndex].details[
+                                      detailIndex
+                                    ].description = e.target.value;
+                                    return updatedDaysSection;
+                                  })
+                                }
+                                required
+                              ></textarea>
+                            </div>
+                            <div className="col-md-3 text-center">
+                              {detailIndex > 0 && (
+                                <button
+                                  type="button"
+                                  className="btn btn-lg mt-4 btn-danger w-100 px-4"
+                                  onClick={() =>
+                                    setInclusionSection((prevState) => {
+                                      const updatedInclusionSection = [
+                                        ...prevState,
+                                      ];
+                                      updatedInclusionSection[
+                                        incIndex
+                                      ].details.splice(detailIndex, 1);
+
+                                      return updatedInclusionSection;
+                                    })
+                                  }
+                                >
+                                  Remove
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="col-md-1">
+                      {incIndex > 0 && (
+                        <button
+                          type="button"
+                          className="btn btn-danger"
+                          onClick={() =>
+                            setInclusionSection((prevState) => {
+                              const updatedIncs = prevState.filter(
+                                (_, i) => i !== incIndex
+                              );
+                              return updatedIncs;
+                            })
+                          }
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="btn btn-outline-light"
+                  onClick={() =>
+                    setInclusionSection((prevState) => [
+                      ...prevState,
+                      {
+                        title: "",
+                        details: [{ type: "", description: "" }],
+                      },
+                    ])
+                  }
+                >
+                  Add Inclusion
+                </button>
+              </div>
+
               {/* Notes */}
               <div className="my-5">
                 <h4 className="text-light fs-3 fw-semibold">Add Notes</h4>
@@ -1036,9 +1445,20 @@ const Page = () => {
                       <label className="form-label text-light">
                         Description
                       </label>
-                      <textarea
+
+                      <CustomEditor
+                        value={detail}
+                        onChange={(e) =>
+                          setNotes((prev) => {
+                            const updatedDetails = [...prev.details];
+                            updatedDetails[index] = e;
+                            return { ...prev, details: updatedDetails };
+                          })
+                        }
+                      />
+                      {/* <textarea
                         className="form-control"
-                        placeholder="Enter term"
+                        placeholder="Enter Notes"
                         rows="1"
                         value={detail}
                         onChange={(e) =>
@@ -1049,7 +1469,7 @@ const Page = () => {
                           })
                         }
                         required
-                      ></textarea>
+                      ></textarea> */}
                     </div>
                     <div className="col-md-2">
                       {index > 0 && (
@@ -1095,7 +1515,7 @@ const Page = () => {
                     type="text"
                     className="form-control"
                     placeholder="Enter Term title"
-                    value={notes.title}
+                    value={terms.title}
                     onChange={(e) =>
                       setTerms((prev) => ({
                         ...prev,
@@ -1111,7 +1531,19 @@ const Page = () => {
                       <label className="form-label text-light">
                         Description
                       </label>
-                      <textarea
+
+                      <CustomEditor
+                        value={detail}
+                        onChange={(e) =>
+                          setTerms((prev) => {
+                            const updatedDetails = [...prev.details];
+                            updatedDetails[index] = e;
+                            return { ...prev, details: updatedDetails };
+                          })
+                        }
+                      />
+
+                      {/* <textarea
                         className="form-control"
                         placeholder="Enter term"
                         rows="1"
@@ -1124,7 +1556,7 @@ const Page = () => {
                           })
                         }
                         required
-                      ></textarea>
+                      ></textarea> */}
                     </div>
                     <div className="col-md-2">
                       {index > 0 && (

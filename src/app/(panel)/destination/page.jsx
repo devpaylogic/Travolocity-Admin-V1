@@ -1,8 +1,30 @@
 "use client";
 import Link from "next/link";
 import { SnackbarProvider } from "notistack";
+import CommonTable from "../../../component/CommonTable.jsx";
+import { DateFormate } from "../../../component/global";
+import { useState } from "react";
 
 const Page = () => {
+  const [apiUrl, setApiUrl] = useState(`destination/getAll`);
+  const [destinations, setDestinations] = useState([]);
+  const [series, setSeries] = useState({
+    currentPageNumber: 1,
+    currentPageSize: 0,
+  });
+
+  const headers = [
+    { key: "createdAt", label: "Date" },
+    { key: "name", label: "Name" },
+    { key: "slug", label: "slug" },
+    { key: "region", label: "Region" },
+    { key: "heroSection.title", label: "Hero1 title" },
+    { key: "heroSection.description", label: "Hero1 Description" },
+    { key: "aboutSection.title", label: "About title" },
+    { key: "aboutSection.description", label: "About Description" },
+    { key: "status", label: "Status" },
+  ];
+
   return (
     <div className="container ">
       <SnackbarProvider />
@@ -31,7 +53,67 @@ const Page = () => {
             className="card-body p-4 rounded-4"
             style={{ backgroundColor: "#212a3b" }}
           >
-            <div className="table-responsive"></div>
+            <CommonTable
+              apiUrl={apiUrl}
+              headers={headers}
+              setData={setDestinations}
+              // customQuery={`type=${type}&typeValue=${typeValue}&client=${client}`}
+              setSeries={setSeries}
+            >
+              {destinations?.length > 0 ? (
+                destinations.map((dest, index) => {
+                  const serialNumber =
+                    (series.currentPageNumber - 1) * series.currentPageSize +
+                    index +
+                    1;
+                  return (
+                    <tr
+                      key={index}
+                      // onClick={() => setSelectedPayin(payin)}
+                    >
+                      <td>{serialNumber}</td>
+                      <td className="text-nowrap">
+                        {DateFormate(dest.createdAt)}
+                      </td>
+                      <td>{dest.name}</td>
+                      <td>{dest.slug}</td>
+                      <td className="text-uppercase">{dest?.region}</td>
+                      <td className="text-nowrap">
+                        {dest?.heroSection[0].title}
+                      </td>
+                      <td className="text-nowrap">
+                        {dest?.heroSection[0].description}
+                      </td>
+                      <td>{dest?.aboutSection.title}</td>
+                      <td>{dest?.aboutSection.description.slice(0, 40)}</td>
+                      <td>
+                        <div
+                          className={`badge border-0 text-uppercase ${
+                            dest.status === "completed"
+                              ? "bg-success"
+                              : dest.status === "cancelled"
+                              ? "bg-danger"
+                              : dest.status === "failed"
+                              ? "bg-danger"
+                              : dest.status === "reversed"
+                              ? "bg-secondary"
+                              : "bg-secondary"
+                          } `}
+                        >
+                          {dest.status}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan="12" className="text-center">
+                    No Data Found
+                  </td>
+                </tr>
+              )}
+            </CommonTable>
           </div>
         </div>
       </div>

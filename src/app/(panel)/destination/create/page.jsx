@@ -1,17 +1,27 @@
 "use client";
 import Link from "next/link";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
-import { useState } from "react";
-import FileUpload from "../../../../component/FileUpload";
+import { useEffect, useState } from "react";
+import FileUpload from "../../../../component/FileUpload.jsx";
+import { APITemplate } from "../../../../component/API/Template.js";
+import { AllRegions } from "../../../../component/global.js";
 
 const Page = () => {
   const [destinationData, setDestinationData] = useState({
-    slug: "",
-    name: "",
-    region: "",
+    slug: "andaman",
+    name: "Andaman",
+    region: "India",
     heroSection: [
-      { image: "", title: "", description: "" },
-      { image: "", title: "", description: "" },
+      {
+        image: "",
+        title: "Its the new hero",
+        description: "What you wanna tell you ? is there any msg?",
+      },
+      {
+        image: "",
+        title: "Natujre is calling to you",
+        description: "Be the one of the gratest one whos gonna ",
+      },
       { image: "", title: "", description: "" },
     ],
     aboutSection: {
@@ -21,43 +31,62 @@ const Page = () => {
     },
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setDestinationData({
-      ...destinationData,
-      [name]: value,
-    });
-  };
-
-  const handleHeroSectionChange = (index, e) => {
-    const { name, value } = e.target;
-    const updatedHeroSection = [...destinationData.heroSection];
-    updatedHeroSection[index][name] = value;
-    setDestinationData({ ...destinationData, heroSection: updatedHeroSection });
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     console.log("Form submitted:", destinationData);
     const formData = new FormData();
 
-    const response = await APITemplate("destination/create", "POST", formData);
-    console.log(response);
-    if (response.success == true) {
-      enqueueSnackbar(
-        "Login Successful",
-        { variant: "success" },
-        { autoHideDuration: 500 }
+    formData.append("destinationData", JSON.stringify(destinationData));
+
+    destinationData?.heroSection.map((item, index) => {
+      if (item.image) {
+        formData.append(`heroSectionImage${index}`, item.image);
+      }
+    });
+
+    destinationData?.aboutSection?.subImages.map((item, index) => {
+      if (item && item !== "") {
+        formData.append(`aboutSectionImage${index}`, item);
+      }
+    });
+
+    try {
+      const response = await APITemplate(
+        "destination/create",
+        "POST",
+        formData,
+        {
+          "content-type": "multipart/form-data",
+        }
       );
-    } else {
+      if (response.success == true) {
+        // setLoading(false);
+        enqueueSnackbar(
+          "Added successfully",
+          { variant: "success" },
+          { autoHideDuration: 500 }
+        );
+      } else {
+        enqueueSnackbar(
+          response.message,
+          { variant: "error" },
+          { autoHideDuration: 500 }
+        );
+      }
+    } catch (error) {
+      console.log(error);
       enqueueSnackbar(
-        response.message,
+        error.response?.data?.message || error.message,
         { variant: "error" },
         { autoHideDuration: 500 }
       );
     }
   };
+
+  useEffect(() => {
+    const createSlug = destinationData?.name.replace(/\s+/g, "-").toLowerCase();
+    setDestinationData((prev) => ({ ...prev, slug: createSlug }));
+  }, [destinationData.name]);
 
   return (
     <div className="container ">
@@ -114,12 +143,13 @@ const Page = () => {
                     name="slug"
                     placeholder="Enter Destination Slug"
                     required
-                    onChange={(e) =>
-                      setDestinationData({
-                        ...destinationData,
-                        slug: e.target.value,
-                      })
-                    }
+                    value={destinationData?.slug}
+                    // onChange={(e) =>
+                    //   setDestinationData({
+                    //     ...destinationData,
+                    //     slug: e.target.value,
+                    //   })
+                    // }
                   />
                 </div>
 
@@ -140,9 +170,11 @@ const Page = () => {
                     }
                   >
                     <option value="">Select Region</option>
-                    <option value="Africa">Africa</option>
-                    <option value="Asia">Asia</option>
-                    <option value="Europe">Europe</option>
+                    {AllRegions.map((region) => (
+                      <option key={region} value={region}>
+                        {region}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
