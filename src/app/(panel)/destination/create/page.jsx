@@ -6,8 +6,11 @@ import FileUpload from "../../../../component/FileUpload.jsx";
 import { APITemplate } from "../../../../component/API/Template.js";
 import { AllRegions } from "../../../../component/global.js";
 import CustomEditor from "../../../../component/Editor.jsx";
+import { useRouter } from "next/navigation.js";
 
 const Page = () => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const [destinationData, setDestinationData] = useState({
     slug: "andaman",
     name: "Andaman",
@@ -34,9 +37,10 @@ const Page = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted:", destinationData);
-    const formData = new FormData();
+    setLoading(true);
+    // console.log("Form submitted:", destinationData);
 
+    const formData = new FormData();
     formData.append("destinationData", JSON.stringify(destinationData));
 
     destinationData?.heroSection.map((item, index) => {
@@ -61,20 +65,25 @@ const Page = () => {
         }
       );
       if (response.success == true) {
-        // setLoading(false);
+        setLoading(false);
         enqueueSnackbar(
           "Added successfully",
           { variant: "success" },
           { autoHideDuration: 500 }
         );
+        setTimeout(() => {
+          router.push("/destination");
+        }, 500);
       } else {
         enqueueSnackbar(
           response.message,
           { variant: "error" },
           { autoHideDuration: 500 }
         );
+        setLoading(false);
       }
     } catch (error) {
+      setLoading(false);
       console.log(error);
       enqueueSnackbar(
         error.response?.data?.message || error.message,
@@ -82,6 +91,7 @@ const Page = () => {
         { autoHideDuration: 500 }
       );
     }
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -387,10 +397,17 @@ const Page = () => {
               <div className="text-end">
                 <button
                   type="submit"
-                  // onClick={handleSubmit}
                   className="btn btn-primary btn-lg"
+                  disabled={loading}
                 >
-                  Create Destination
+                  {loading && (
+                    <div
+                      className="spinner-border spinner-border-sm ms-2 "
+                      role="status"
+                      aria-hidden="true"
+                    ></div>
+                  )}
+                  Save Destination
                 </button>
               </div>
             </form>

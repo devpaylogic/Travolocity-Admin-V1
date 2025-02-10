@@ -6,8 +6,11 @@ import FileUpload from "../../../../component/FileUpload.jsx";
 import { APITemplate } from "../../../../component/API/Template.js";
 import { AllRegions } from "../../../../component/global.js";
 import CustomEditor from "../../../../component/Editor.jsx";
+import { useRouter } from "next/navigation.js";
 
 const Page = () => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const [region, setRegion] = useState("");
   const [destinations, setDestinations] = useState([]);
 
@@ -108,16 +111,19 @@ const Page = () => {
       details: [{ type: "", description: "Description 1" }],
     },
   ]);
+
   const [glance, setGlance] = useState({
     title: "At a Glance",
     description:
       "Sound and Light Show at the Pyramids, Egyptian Museum, Pyramids & Sphinx Tour, 5 Star Nile Cruise with 3 nights full board covering major sightseeing, Hurghada Super Safari Tour and Paradise Island Tour. This tour will be your lifetime memories to explore Egypt.",
     image: "",
   });
+
   const [highlights, setHighlights] = useState({
     title: "Highlights",
     details: "04 Nights' Accommodation in Andaman",
   });
+
   const [notes, setNotes] = useState({ title: "", details: "" });
   const [terms, setTerms] = useState({ title: "", details: "" });
 
@@ -137,90 +143,6 @@ const Page = () => {
       }
     } catch (error) {
       console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    const createSlug = generalFields?.title.replace(/\s+/g, "-").toLowerCase();
-    setGeneralFields((prev) => ({ ...prev, slug: createSlug }));
-  }, [generalFields.title]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    console.log(
-      // generalFields,
-      // heroSection,
-      // hotels,
-      flights
-      // daysSection,
-      // notes,
-      // terms,
-      // inclusionSection,
-      // glance,
-      // highlights
-    );
-    // return;
-    const formData = new FormData();
-
-    formData.append("generalFields", JSON.stringify(generalFields));
-    formData.append("heroSection", JSON.stringify(heroSection));
-    formData.append("details", JSON.stringify(details));
-    formData.append("hotels", JSON.stringify(hotels));
-
-    formData.append("flights", JSON.stringify(flights));
-
-    formData.append("daysSection", JSON.stringify(daysSection));
-
-    formData.append("inclusion", JSON.stringify(inclusionSection));
-    formData.append("highlights", JSON.stringify(highlights));
-    formData.append("glance", JSON.stringify(glance));
-    formData.append("notes", JSON.stringify(notes));
-    formData.append("terms", JSON.stringify(terms));
-
-    // generalFields.map((item, index) => {
-    formData.append("generalFieldsImage", generalFields.image);
-    formData.append("glanceImage", glance.image);
-    // });
-
-    heroSection.map((item, index) => {
-      formData.append("heroSectionImage" + index, item.image);
-    });
-
-    flights.map((item, index) => {
-      formData.append("flightImage" + index, item.icon);
-    });
-
-    hotels.map((item, index) => {
-      item.images.map((image, imgIndex) => {
-        if (image && image !== "") {
-          formData.append(`hotelsImage${index}_${imgIndex}`, image);
-        }
-      });
-    });
-
-    daysSection.map((item, index) => {
-      formData.append("daysSectionImage" + index, item.image);
-    });
-
-    try {
-      const response = await APITemplate("package/create", "POST", formData, {
-        "content-type": "multipart/form-data",
-      });
-      if (response.success == true) {
-        // setLoading(false);
-        enqueueSnackbar(
-          "Added successfully",
-          { variant: "success" },
-          { autoHideDuration: 500 }
-        );
-      }
-    } catch (error) {
-      console.log(error);
-      enqueueSnackbar(
-        error.response?.data?.message || error.message,
-        { variant: "error" },
-        { autoHideDuration: 500 }
-      );
     }
   };
 
@@ -255,6 +177,92 @@ const Page = () => {
       return updateDays;
     });
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    console.log(
+      // generalFields,
+      // heroSection,
+      // hotels,
+      flights
+      // daysSection,
+      // notes,
+      // terms,
+      // inclusionSection,
+      // glance,
+      // highlights
+    );
+    // return;
+
+    const formData = new FormData();
+    formData.append("generalFields", JSON.stringify(generalFields));
+    formData.append("heroSection", JSON.stringify(heroSection));
+    formData.append("details", JSON.stringify(details));
+    formData.append("hotels", JSON.stringify(hotels));
+    formData.append("flights", JSON.stringify(flights));
+    formData.append("daysSection", JSON.stringify(daysSection));
+    formData.append("inclusion", JSON.stringify(inclusionSection));
+    formData.append("highlights", JSON.stringify(highlights));
+    formData.append("glance", JSON.stringify(glance));
+    formData.append("notes", JSON.stringify(notes));
+    formData.append("terms", JSON.stringify(terms));
+
+    formData.append("generalFieldsImage", generalFields.image);
+    formData.append("glanceImage", glance.image);
+
+    heroSection.map((item, index) => {
+      formData.append("heroSectionImage" + index, item.image);
+    });
+
+    flights.map((item, index) => {
+      formData.append("flightImage" + index, item.icon);
+    });
+
+    hotels.map((item, index) => {
+      item.images.map((image, imgIndex) => {
+        if (image && image !== "") {
+          formData.append(`hotelsImage${index}_${imgIndex}`, image);
+        }
+      });
+    });
+
+    daysSection.map((item, index) => {
+      formData.append("daysSectionImage" + index, item.image);
+    });
+
+    try {
+      const response = await APITemplate("package/create", "POST", formData, {
+        "content-type": "multipart/form-data",
+      });
+      if (response.success == true) {
+        setLoading(false);
+        enqueueSnackbar(
+          "Package added successfully!",
+          { variant: "success" },
+          { autoHideDuration: 500 }
+        );
+        // setTimeout(() => {
+        //   router.push("package");
+        // }, 500);
+      }
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+      enqueueSnackbar(
+        error.response?.data?.message || error.message,
+        { variant: "error" },
+        { autoHideDuration: 500 }
+      );
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    const createSlug = generalFields?.title.replace(/\s+/g, "-").toLowerCase();
+    setGeneralFields((prev) => ({ ...prev, slug: createSlug }));
+  }, [generalFields.title]);
 
   useEffect(() => {
     getAllDestinations();
@@ -1674,7 +1682,18 @@ const Page = () => {
 
               {/* Submit Button */}
               <div className="mb-4 text-end">
-                <button type="submit" className="btn btn-primary ">
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={loading}
+                >
+                  {loading && (
+                    <div
+                      className="spinner-border spinner-border-sm ms-2 "
+                      role="status"
+                      aria-hidden="true"
+                    ></div>
+                  )}
                   Save Package
                 </button>
               </div>
