@@ -883,6 +883,71 @@ const Page = () => {
                 </div>
               </div>
 
+              {/* Highlights */}
+              <div className="my-5">
+                <h4 className="text-light fs-3 fw-semibold">Add Highlights</h4>
+                <div className="mb-4">
+                  <label className="form-label text-light">Title</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter highlight title"
+                    value={highlights.title}
+                    onChange={(e) =>
+                      setHighlights((prev) => ({
+                        ...prev,
+                        title: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+                <div className="row align-items-end mb-4">
+                  <div className="col-md-10">
+                    <label className="form-label text-light">Description</label>
+
+                    <CustomEditor
+                      value={details}
+                      onChange={(e) =>
+                        setHighlights((prev) => {
+                          return { ...prev, details: e };
+                        })
+                      }
+                    />
+                  </div>
+
+                  {/* <div className="col-md-2">
+                    {index > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn-danger w-100"
+                        onClick={() =>
+                          setHighlights((prevState) => {
+                            const updatedDetails = prevState.details.filter(
+                              (_, i) => i !== index
+                            );
+                            return { ...prevState, details: updatedDetails };
+                          })
+                        }
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div> */}
+                </div>
+                {/* <button
+                  type="button"
+                  className="btn btn-outline-light"
+                  onClick={() =>
+                    setHighlights((prevState) => ({
+                      ...prevState,
+                      details: [...prevState.details, ""],
+                    }))
+                  }
+                >
+                  Add new highlight
+                </button> */}
+              </div>
+
               {/* Hotel Section */}
               <div className="my-5">
                 <h4 className="text-light fs-3 fw-semibold">Hotel Section</h4>
@@ -1472,71 +1537,6 @@ const Page = () => {
                 >
                   Add Inclusion
                 </button>
-              </div>
-
-              {/* Highlights */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Add Highlights</h4>
-                <div className="mb-4">
-                  <label className="form-label text-light">Title</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter highlight title"
-                    value={highlights.title}
-                    onChange={(e) =>
-                      setHighlights((prev) => ({
-                        ...prev,
-                        title: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                <div className="row align-items-end mb-4">
-                  <div className="col-md-10">
-                    <label className="form-label text-light">Description</label>
-
-                    <CustomEditor
-                      value={details}
-                      onChange={(e) =>
-                        setHighlights((prev) => {
-                          return { ...prev, details: e };
-                        })
-                      }
-                    />
-                  </div>
-
-                  {/* <div className="col-md-2">
-                    {index > 0 && (
-                      <button
-                        type="button"
-                        className="btn btn-danger w-100"
-                        onClick={() =>
-                          setHighlights((prevState) => {
-                            const updatedDetails = prevState.details.filter(
-                              (_, i) => i !== index
-                            );
-                            return { ...prevState, details: updatedDetails };
-                          })
-                        }
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div> */}
-                </div>
-                {/* <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setHighlights((prevState) => ({
-                      ...prevState,
-                      details: [...prevState.details, ""],
-                    }))
-                  }
-                >
-                  Add new highlight
-                </button> */}
               </div>
 
               {/* Notes */}
