@@ -42,7 +42,7 @@ function Login() {
             { autoHideDuration: 500 }
           );
           setTimeout(() => {
-            router.push("/");
+            router.push("/destination");
           }, 500);
         } else {
           setLoading(false);

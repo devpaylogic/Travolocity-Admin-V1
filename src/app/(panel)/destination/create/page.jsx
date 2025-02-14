@@ -15,6 +15,11 @@ const Page = () => {
     slug: "andaman",
     name: "Andaman",
     region: "India",
+    image: "",
+    pricing: "",
+    currency: "₹",
+    unit: "per person",
+    rating: "",
     heroSection: [
       {
         image: "",
@@ -29,7 +34,7 @@ const Page = () => {
       { image: "", title: "", description: "" },
     ],
     aboutSection: {
-      title: "",
+      title: "About the trip",
       subImages: ["", "", "", "", "", "", ""],
       description: "",
     },
@@ -42,6 +47,7 @@ const Page = () => {
 
     const formData = new FormData();
     formData.append("destinationData", JSON.stringify(destinationData));
+    formData.append("destinationImage", destinationData.image);
 
     destinationData?.heroSection.map((item, index) => {
       if (item.image) {
@@ -122,7 +128,7 @@ const Page = () => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
-              <div class="row mb-4">
+              <div class="row gy-4 mb-4">
                 <div class="col-md-4">
                   <label htmlFor="name" className="form-label text-light">
                     Destination Name
@@ -187,6 +193,64 @@ const Page = () => {
                       </option>
                     ))}
                   </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label className="form-label text-light">Pricing</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={destinationData.pricing}
+                    onChange={(e) =>
+                      setDestinationData({
+                        ...destinationData,
+                        pricing: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label className="form-label text-light">Currency</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={destinationData.currency}
+                    onChange={(e) =>
+                      setDestinationData({
+                        ...destinationData,
+                        currency: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label className="form-label text-light">Unit</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={destinationData.unit}
+                    onChange={(e) =>
+                      setDestinationData({
+                        ...destinationData,
+                        unit: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+                <div className="col-md-4">
+                  <FileUpload
+                    label="image"
+                    fieldName={`image`}
+                    setFieldValue={(fieldName, value) => {
+                      setDestinationData({
+                        ...destinationData,
+                        image: value,
+                      });
+                    }}
+                  />
                 </div>
               </div>
 

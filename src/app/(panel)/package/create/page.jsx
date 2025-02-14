@@ -20,7 +20,7 @@ const Page = () => {
     highlightedTitle: "Tour",
     destination: "",
     location: "India",
-    currency: "$",
+    currency: "₹",
     href: "",
     isBest: false,
     isFeatured: true,
@@ -182,19 +182,37 @@ const Page = () => {
     e.preventDefault();
     setLoading(true);
 
-    console.log(
-      // generalFields,
-      // heroSection,
-      // hotels,
-      flights
-      // daysSection,
-      // notes,
-      // terms,
-      // inclusionSection,
-      // glance,
-      // highlights
-    );
+    // console.log(
+    //   // generalFields,
+    //   // heroSection,
+    //   // hotels,
+    //   flights
+    //   // daysSection,
+    //   // notes,
+    //   // terms,
+    //   // inclusionSection,
+    //   // glance,
+    //   // highlights
+    // );
     // return;
+
+    if (
+      !generalFields?.title ||
+      !generalFields?.highlightedTitle ||
+      !generalFields?.location ||
+      !generalFields?.currency ||
+      !generalFields?.pricing ||
+      !generalFields?.leavingFrom ||
+      !generalFields?.leavingOn ||
+      !details?.title ||
+      !details?.description
+    ) {
+      enqueueSnackbar(
+        "Fill all fields.",
+        { variant: "error" },
+        { autoHideDuration: 500 }
+      );
+    }
 
     const formData = new FormData();
     formData.append("generalFields", JSON.stringify(generalFields));
@@ -243,9 +261,9 @@ const Page = () => {
           { variant: "success" },
           { autoHideDuration: 500 }
         );
-        // setTimeout(() => {
-        //   router.push("package");
-        // }, 500);
+        setTimeout(() => {
+          router.push("/package");
+        }, 500);
       }
     } catch (error) {
       setLoading(false);
