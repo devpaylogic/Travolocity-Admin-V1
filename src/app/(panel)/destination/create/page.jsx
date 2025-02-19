@@ -11,6 +11,10 @@ import { useRouter } from "next/navigation.js";
 const Page = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [experiences, setExperiences] = useState([]);
+  const [selectedExperiences, setSelectedExperiences] = useState([]);
+  const [selectedTemplate, setSelectedTemplate] = useState("");
+
   const [destinationData, setDestinationData] = useState({
     slug: "andaman",
     name: "Andaman",
@@ -40,13 +44,25 @@ const Page = () => {
     },
   });
 
+  const getAllExperiences = async () => {
+    try {
+      const response = await APITemplate("experience/all", "POST");
+      if (response.success == true) {
+        console.log(response.data);
+        setExperiences(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // console.log("Form submitted:", destinationData);
-
     const formData = new FormData();
+    formData.append("template", selectedTemplate);
     formData.append("destinationData", JSON.stringify(destinationData));
+    formData.append("selectedExperiences", JSON.stringify(selectedExperiences));
     formData.append("destinationImage", destinationData.image);
 
     destinationData?.heroSection.map((item, index) => {
@@ -103,6 +119,7 @@ const Page = () => {
   useEffect(() => {
     const createSlug = destinationData?.name.replace(/\s+/g, "-").toLowerCase();
     setDestinationData((prev) => ({ ...prev, slug: createSlug }));
+    getAllExperiences();
   }, [destinationData.name]);
 
   return (
@@ -251,6 +268,56 @@ const Page = () => {
                       });
                     }}
                   />
+                </div>
+                <div class="col-md-4">
+                  <div className="container-fluid mb-4">
+                    <label className="form-label text-light">Experiences</label>
+                    <div className="row justify-content-center align-items-start">
+                      {experiences &&
+                        experiences.length > 0 &&
+                        experiences.map((exp, index) => (
+                          <div key={index} className="col-auto d-flex gap-2">
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              // Make sure you are checking exp._id or exp.id
+                              checked={selectedExperiences.includes(exp._id)}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  // Add exp._id to selected experiences when checked
+                                  setSelectedExperiences((prev) => [
+                                    ...prev,
+                                    exp._id,
+                                  ]);
+                                } else {
+                                  // Remove exp._id from selected experiences when unchecked
+                                  setSelectedExperiences((prev) =>
+                                    prev.filter((id) => id !== exp._id)
+                                  );
+                                }
+                              }}
+                            />
+                            <label className="form-label text-light">
+                              {exp.title}
+                            </label>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div className="mb-1">
+                    <label className="form-label">Select Template</label>
+                    <select
+                      className="form-select "
+                      onChange={(e) => setSelectedTemplate(e.target.value)}
+                      value={setSelectedTemplate}
+                    >
+                      <option value={""}>Select Template</option>
+                      <option value={"template_1"}>Template 1</option>
+                      <option value={"template_2"}>Template 2</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
@@ -458,15 +525,15 @@ const Page = () => {
                 </div>
               </div>
 
-              <div className="text-end">
+              <div className="d-flex justify-content-end">
                 <button
                   type="submit"
-                  className="btn btn-primary btn-lg"
+                  className="btn btn-primary btn-lg d-flex align-items-center gap-2"
                   disabled={loading}
                 >
                   {loading && (
                     <div
-                      className="spinner-border spinner-border-sm ms-2 "
+                      className="spinner-border spinner-border-sm"
                       role="status"
                       aria-hidden="true"
                     ></div>

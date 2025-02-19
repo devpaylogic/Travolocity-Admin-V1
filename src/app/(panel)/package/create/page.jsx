@@ -2,17 +2,19 @@
 import Link from "next/link";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation.js";
 import FileUpload from "../../../../component/FileUpload.jsx";
 import { APITemplate } from "../../../../component/API/Template.js";
 import { AllRegions } from "../../../../component/global.js";
 import CustomEditor from "../../../../component/Editor.jsx";
-import { useRouter } from "next/navigation.js";
 
 const Page = () => {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
   const [region, setRegion] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [experiences, setExperiences] = useState([]);
   const [destinations, setDestinations] = useState([]);
+  const [selectedExperiences, setSelectedExperiences] = useState([]);
 
   const [generalFields, setGeneralFields] = useState({
     title: "Andaman",
@@ -134,6 +136,18 @@ const Page = () => {
     });
   };
 
+  const getAllExperiences = async () => {
+    try {
+      const response = await APITemplate("experience/all", "POST");
+      if (response.success == true) {
+        console.log(response.data);
+        setExperiences(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const getAllDestinations = async (req, res) => {
     try {
       const response = await APITemplate("destination/all", "POST");
@@ -182,20 +196,6 @@ const Page = () => {
     e.preventDefault();
     setLoading(true);
 
-    // console.log(
-    //   // generalFields,
-    //   // heroSection,
-    //   // hotels,
-    //   flights
-    //   // daysSection,
-    //   // notes,
-    //   // terms,
-    //   // inclusionSection,
-    //   // glance,
-    //   // highlights
-    // );
-    // return;
-
     if (
       !generalFields?.title ||
       !generalFields?.highlightedTitle ||
@@ -216,6 +216,7 @@ const Page = () => {
 
     const formData = new FormData();
     formData.append("generalFields", JSON.stringify(generalFields));
+    formData.append("selectedExperiences", JSON.stringify(selectedExperiences));
     formData.append("heroSection", JSON.stringify(heroSection));
     formData.append("details", JSON.stringify(details));
     formData.append("hotels", JSON.stringify(hotels));
@@ -226,7 +227,6 @@ const Page = () => {
     formData.append("glance", JSON.stringify(glance));
     formData.append("notes", JSON.stringify(notes));
     formData.append("terms", JSON.stringify(terms));
-
     formData.append("generalFieldsImage", generalFields.image);
     formData.append("glanceImage", glance.image);
 
@@ -284,6 +284,7 @@ const Page = () => {
 
   useEffect(() => {
     getAllDestinations();
+    getAllExperiences();
   }, []);
 
   return (
@@ -548,7 +549,7 @@ const Page = () => {
 
                 <div class="col-md-4">
                   <div className="container-fluid mb-4">
-                    <label className="form-label text-light">Categories</label>
+                    <label className="form-label text-light">Experience</label>
                     <div className="row justify-content-between align-items-center">
                       <div className="col-md-6 d-flex gap-2">
                         <input
@@ -584,10 +585,10 @@ const Page = () => {
                         <input
                           type="checkbox"
                           className="form-check-input"
-                          checked={generalFields.isFriends}
+                          checked={generalFields.isFriendly}
                           onChange={(e) =>
                             handlegeneralFieldsChange(
-                              "isFriends",
+                              "isFriendly",
                               e.target.checked
                             )
                           }
@@ -608,6 +609,43 @@ const Page = () => {
                         />
                         <label className="form-label text-light">Family</label>
                       </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div className="container-fluid mb-4">
+                    <label className="form-label text-light">Experiences</label>
+                    <div className="row justify-content-center align-items-start">
+                      {experiences &&
+                        experiences.length > 0 &&
+                        experiences.map((experience, index) => (
+                          <div key={index} className="col-auto d-flex gap-2">
+                            <input
+                              type="checkbox"
+                              className="form-check-input"
+                              // Make sure you are checking experience._id or experience.id
+                              checked={selectedExperiences.includes(
+                                experience._id
+                              )}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  setSelectedExperiences((prev) => [
+                                    ...prev,
+                                    experience._id,
+                                  ]);
+                                } else {
+                                  setSelectedExperiences((prev) =>
+                                    prev.filter((id) => id !== experience._id)
+                                  );
+                                }
+                              }}
+                            />
+                            <label className="form-label text-light">
+                              {experience.title}
+                            </label>
+                          </div>
+                        ))}
                     </div>
                   </div>
                 </div>
@@ -914,38 +952,7 @@ const Page = () => {
                       }
                     />
                   </div>
-
-                  {/* <div className="col-md-2">
-                    {index > 0 && (
-                      <button
-                        type="button"
-                        className="btn btn-danger w-100"
-                        onClick={() =>
-                          setHighlights((prevState) => {
-                            const updatedDetails = prevState.details.filter(
-                              (_, i) => i !== index
-                            );
-                            return { ...prevState, details: updatedDetails };
-                          })
-                        }
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div> */}
                 </div>
-                {/* <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setHighlights((prevState) => ({
-                      ...prevState,
-                      details: [...prevState.details, ""],
-                    }))
-                  }
-                >
-                  Add new highlight
-                </button> */}
               </div>
 
               {/* Hotel Section */}
@@ -1021,79 +1028,7 @@ const Page = () => {
                         </div>
                       );
                     })}
-                    {/* <div class="col-md-4">
-                      <div className="container-fluid mb-4">
-                        <label className="form-label text-light">
-                          Room Types
-                        </label>
-                        <div className="row justify-content-between align-items-center">
-                          <div className="col-md-6 d-flex gap-2">
-                            <input
-                              type="checkbox"
-                              className="form-check-input"
-                              checked={hotel?.rooms.refundable}
-                              onChange={(e) =>
-                                handlegeneralFieldsChange(
-                                  "refundable",
-                                  e.target.checked
-                                )
-                              }
-                            />
-                            <label className="form-label text-light">
-                              Best
-                            </label>
-                          </div>
-                          <div className="col-md-6 d-flex gap-2">
-                            <input
-                              type="checkbox"
-                              className="form-check-input"
-                              checked={generalFields.isFeatured}
-                              onChange={(e) =>
-                                handlegeneralFieldsChange(
-                                  "isFeatured",
-                                  e.target.checked
-                                )
-                              }
-                            />
-                            <label className="form-label text-light">
-                              Featured
-                            </label>
-                          </div>
-                          <div className="col-md-6 d-flex gap-2">
-                            <input
-                              type="checkbox"
-                              className="form-check-input"
-                              checked={generalFields.isFriends}
-                              onChange={(e) =>
-                                handlegeneralFieldsChange(
-                                  "isFriends",
-                                  e.target.checked
-                                )
-                              }
-                            />
-                            <label className="form-label text-light">
-                              Friends
-                            </label>
-                          </div>
-                          <div className="col-md-6 d-flex gap-2">
-                            <input
-                              type="checkbox"
-                              className="form-check-input"
-                              checked={generalFields.isFamily}
-                              onChange={(e) =>
-                                handlegeneralFieldsChange(
-                                  "isFamily",
-                                  e.target.checked
-                                )
-                              }
-                            />
-                            <label className="form-label text-light">
-                              Family
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                    </div> */}
+
                     <div className="col-md-4 text-center">
                       {hotelIndex > 0 && (
                         <button
@@ -1557,7 +1492,6 @@ const Page = () => {
                     }
                   />
                 </div>
-                {/* {notes?.details.map((detail, index) => ( */}
                 <div className="row align-items-end mb-4">
                   <div className="col-md-10">
                     <label className="form-label text-light">Description</label>
@@ -1570,52 +1504,8 @@ const Page = () => {
                         })
                       }
                     />
-                    {/* <textarea
-                        className="form-control"
-                        placeholder="Enter Notes"
-                        rows="1"
-                        value={detail}
-                        onChange={(e) =>
-                          setNotes((prev) => {
-                            const updatedDetails = [...prev.details];
-                            updatedDetails[index] = e.target.value;
-                            return { ...prev, details: updatedDetails };
-                          })
-                        }
-                        
-                      ></textarea> */}
                   </div>
-                  {/* <div className="col-md-2">
-                    {index > 0 && (
-                      <button
-                        type="button"
-                        className="btn btn-danger w-100"
-                        onClick={() =>
-                          setNotes((prevState) => {
-                            const updatedDetails = prevState.details.filter(
-                              (_, i) => i !== index
-                            );
-                            return { ...prevState, details: updatedDetails };
-                          })
-                        }
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div> */}
                 </div>
-                {/* <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setNotes((prevState) => ({
-                      ...prevState,
-                      details: [...prevState.details, ""],
-                    }))
-                  }
-                >
-                  Add new note
-                </button> */}
               </div>
 
               {/* terms */}

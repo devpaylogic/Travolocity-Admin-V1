@@ -90,6 +90,16 @@ function Sidebar() {
                   <p>Packages</p>
                 </Link>
               </li>
+              <li
+                className={`nav-item ${
+                  isActive("/experiences") ? "active" : ""
+                }`}
+              >
+                <Link href="/experiences">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Experiences</p>
+                </Link>
+              </li>
             </>
           </ul>
         </div>
