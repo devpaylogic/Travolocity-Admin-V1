@@ -4,8 +4,10 @@ import React, { useState } from "react";
 import { SnackbarProvider } from "notistack";
 import CommonTable from "../../../component/CommonTable.jsx";
 import { DateFormate } from "../../../component/global";
+import { useRouter } from "next/navigation.js";
 
 const Page = () => {
+  const router = useRouter();
   const [apiUrl, setApiUrl] = useState(`experience/all`);
   const [experiences, setExperiences] = useState([]);
   const [series, setSeries] = useState({
@@ -25,9 +27,8 @@ const Page = () => {
     { key: "packageSection.title", label: "Package Title" },
     { key: "packageSection.highlightedTitle", label: "Highlighted title" },
     { key: "status", label: "Status" },
+    { key: "actions", label: "Actions" },
   ];
-
-  console.log("===experiences==", experiences);
 
   return (
     <div className="container ">
@@ -108,6 +109,17 @@ const Page = () => {
                         {exp.packageSection.highlightedTitle}
                       </td>
                       <td className="text-nowrap">{exp.status}</td>
+                      <td className="text-nowrap">
+                        <button
+                          type="button"
+                          className="btn btn-label-info"
+                          onClick={async () => {
+                            router.push(`/experiences/edit/${exp._id}`);
+                          }}
+                        >
+                          <i className="fa-solid fa-pen"></i>{" "}
+                        </button>
+                      </td>
                     </tr>
                   );
                 })

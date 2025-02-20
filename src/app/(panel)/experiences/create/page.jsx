@@ -205,8 +205,8 @@ const Page = () => {
                 </div>
               </div>
 
+              {/* Hero Section */}
               <div className="">
-                {/* Hero Section */}
                 <h4 className="text-light fs-2 fw-semibold mb-2">
                   Hero Section
                 </h4>
@@ -357,6 +357,22 @@ const Page = () => {
                       </div>
                     );
                   })}
+                  <div className="ms-3">
+                    <button
+                      type="button"
+                      className="btn btn-outline-light "
+                      onClick={() =>
+                        setGallerySection((prevState) => {
+                          return {
+                            ...prevState,
+                            images: [...prevState.images, ""],
+                          };
+                        })
+                      }
+                    >
+                      Add one more image
+                    </button>
+                  </div>
                 </div>
               </div>
 

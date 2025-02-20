@@ -309,8 +309,8 @@ const Page = () => {
           >
             <form onSubmit={handleSubmit}>
               {/* General Fields */}
-              <div class="row mb-4">
-                <div class="col-md-6">
+              <div className="row mb-4">
+                <div className="col-md-6">
                   <div className="mb-4">
                     <label className="form-label text-light">Title</label>
                     <input
@@ -325,7 +325,7 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-6">
+                <div className="col-md-6">
                   <label htmlFor="slug" className="form-label text-light">
                     Package Slug
                   </label>
@@ -339,7 +339,7 @@ const Page = () => {
                     value={generalFields?.slug}
                   />
                 </div>
-                <div class="col-md-6">
+                <div className="col-md-6">
                   <div className="mb-4">
                     <label className="form-label text-light">
                       Highlighted Title
@@ -359,7 +359,7 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-3">
+                <div className="col-md-3">
                   <label htmlFor="region" className="form-label text-light">
                     Region
                   </label>
@@ -369,7 +369,7 @@ const Page = () => {
                     required
                     onChange={(e) => setRegion(e.target.value)}
                   >
-                    <option value="">Select Destination</option>
+                    <option value="none">Select Destination</option>
 
                     {AllRegions.map((region, index) => (
                       <option key={index} value={region}>
@@ -378,7 +378,7 @@ const Page = () => {
                     ))}
                   </select>
                 </div>
-                <div class="col-md-3">
+                <div className="col-md-3">
                   <label htmlFor="region" className="form-label text-light">
                     Destination
                   </label>
@@ -390,7 +390,7 @@ const Page = () => {
                       handlegeneralFieldsChange("destination", e.target.value)
                     }
                   >
-                    <option value="">Select Destination</option>
+                    <option value="none">Select Destination</option>
 
                     {destinations &&
                       destinations.length > 0 &&
@@ -406,7 +406,7 @@ const Page = () => {
                   </select>
                 </div>
 
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Pricing</label>
                     <input
@@ -420,7 +420,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Currency</label>
                     <input
@@ -434,7 +434,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Unit</label>
                     <input
@@ -448,7 +448,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Location</label>
                     <input
@@ -462,7 +462,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-8">
+                <div className="col-md-8">
                   <div className="mb-4">
                     <label className="form-label text-light">Flight</label>
                     <input
@@ -475,7 +475,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">
                       Leaving From
@@ -491,7 +491,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Leaving On</label>
                     <input
@@ -505,7 +505,7 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">
                       Room Details
@@ -547,7 +547,7 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="container-fluid mb-4">
                     <label className="form-label text-light">Experience</label>
                     <div className="row justify-content-between align-items-center">
@@ -613,7 +613,7 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="container-fluid mb-4">
                     <label className="form-label text-light">Experiences</label>
                     <div className="row justify-content-center align-items-start">
@@ -1108,7 +1108,7 @@ const Page = () => {
                         }
                       ></textarea>
                     </div>
-                    <div class="col-md-4">
+                    <div className="col-md-4">
                       <div className="container-fluid mb-4">
                         <label className="form-label text-light">
                           Availbale Meals
@@ -1201,7 +1201,7 @@ const Page = () => {
                       {day.details.map((detail, detailIndex) => (
                         <div className=" " key={detailIndex}>
                           <div className="row">
-                            <div class="col-md-3">
+                            <div className="col-md-3">
                               <label
                                 htmlFor="region"
                                 className="form-label text-light"
@@ -1221,7 +1221,7 @@ const Page = () => {
                                   })
                                 }
                               >
-                                <option value="">Select Type</option>
+                                <option value="none">Select Type</option>
                                 <option value="transport">Transport</option>
                                 <option value="stay">Stay</option>
                                 <option value="daySpent">Day spent</option>
@@ -1386,7 +1386,7 @@ const Page = () => {
                                   })
                                 }
                               >
-                                <option value="">Select Type</option>
+                                <option value="none">Select Type</option>
                                 <option value="transport">Transport</option>
                                 <option value="stay">Stay</option>
                                 <option value="daySpent">Day spent</option>

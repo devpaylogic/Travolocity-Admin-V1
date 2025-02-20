@@ -4,8 +4,10 @@ import { SnackbarProvider } from "notistack";
 import CommonTable from "../../../component/CommonTable.jsx";
 import { DateFormate } from "../../../component/global";
 import { useState } from "react";
+import { useRouter } from "next/navigation.js";
 
 const Page = () => {
+  const router = useRouter();
   const [apiUrl, setApiUrl] = useState(`destination/all`);
   const [destinations, setDestinations] = useState([]);
   const [series, setSeries] = useState({
@@ -23,6 +25,7 @@ const Page = () => {
     { key: "aboutSection.title", label: "About title" },
     { key: "aboutSection.description", label: "About Description" },
     { key: "status", label: "Status" },
+    { key: "actions", label: "Actions" },
   ];
 
   return (
@@ -102,6 +105,17 @@ const Page = () => {
                         >
                           {dest.status}
                         </div>
+                      </td>
+                      <td className="text-nowrap">
+                        <button
+                          type="button"
+                          className="btn btn-label-info"
+                          onClick={async () => {
+                            router.push(`/destination/edit/${dest._id}`);
+                          }}
+                        >
+                          <i className="fa-solid fa-pen"></i>{" "}
+                        </button>
                       </td>
                     </tr>
                   );

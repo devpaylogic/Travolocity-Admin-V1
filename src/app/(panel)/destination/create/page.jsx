@@ -145,8 +145,8 @@ const Page = () => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
-              <div class="row gy-4 mb-4">
-                <div class="col-md-4">
+              <div className="row gy-4 mb-4">
+                <div className="col-md-4">
                   <label htmlFor="name" className="form-label text-light">
                     Destination Name
                   </label>
@@ -166,7 +166,7 @@ const Page = () => {
                   />
                 </div>
 
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <label htmlFor="slug" className="form-label text-light">
                     Destination Slug
                   </label>
@@ -187,7 +187,7 @@ const Page = () => {
                   />
                 </div>
 
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <label htmlFor="region" className="form-label text-light">
                     Region
                   </label>
@@ -203,7 +203,7 @@ const Page = () => {
                       })
                     }
                   >
-                    <option value="">Select Region</option>
+                    <option value="none">Select Region</option>
                     {AllRegions.map((region) => (
                       <option key={region} value={region}>
                         {region}
@@ -212,7 +212,7 @@ const Page = () => {
                   </select>
                 </div>
 
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <label className="form-label text-light">Pricing</label>
                   <input
                     type="text"
@@ -227,7 +227,7 @@ const Page = () => {
                     required
                   />
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <label className="form-label text-light">Currency</label>
                   <input
                     type="text"
@@ -242,7 +242,7 @@ const Page = () => {
                     required
                   />
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <label className="form-label text-light">Unit</label>
                   <input
                     type="text"
@@ -269,7 +269,7 @@ const Page = () => {
                     }}
                   />
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="container-fluid mb-4">
                     <label className="form-label text-light">Experiences</label>
                     <div className="row justify-content-center align-items-start">
@@ -305,7 +305,7 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-                <div class="col-md-4">
+                <div className="col-md-4">
                   <div className="mb-1">
                     <label className="form-label">Select Template</label>
                     <select
