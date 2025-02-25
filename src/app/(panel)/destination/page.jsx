@@ -5,6 +5,7 @@ import CommonTable from "../../../component/CommonTable.jsx";
 import { DateFormate } from "../../../component/global";
 import { useState } from "react";
 import { useRouter } from "next/navigation.js";
+import DeleteModal from "../../../component/DeleteModal.jsx";
 
 const Page = () => {
   const router = useRouter();
@@ -14,6 +15,17 @@ const Page = () => {
     currentPageNumber: 1,
     currentPageSize: 0,
   });
+
+  const [showDelete, setIsShowDelete] = useState(false);
+  const [selectToDelete, setSelectToDelete] = useState("");
+
+  const handleShowDeleteModal = (id) => {
+    setIsShowDelete("open");
+    setSelectToDelete(id);
+  };
+  const handleCloseDeleteModal = () => {
+    setIsShowDelete("none");
+  };
 
   const headers = [
     { key: "createdAt", label: "Date" },
@@ -31,7 +43,12 @@ const Page = () => {
   return (
     <div className="container ">
       <SnackbarProvider />
-
+      <DeleteModal
+        title="Destination"
+        isOpen={showDelete}
+        onClose={handleCloseDeleteModal}
+        endpoint={`destination/${selectToDelete}`}
+      />
       <div className="page-inner px-5">
         <div className="d-flex justify-content-between align-items-center">
           <h2 className="fw-bold ">Destination</h2>
@@ -107,15 +124,24 @@ const Page = () => {
                         </div>
                       </td>
                       <td className="text-nowrap">
-                        <button
-                          type="button"
-                          className="btn btn-label-info"
-                          onClick={async () => {
-                            router.push(`/destination/edit/${dest._id}`);
-                          }}
-                        >
-                          <i className="fa-solid fa-pen"></i>{" "}
-                        </button>
+                        <div className="d-flex gap-2">
+                          <button
+                            type="button"
+                            className="btn btn-label-info"
+                            onClick={async () => {
+                              router.push(`/destination/edit/${dest._id}`);
+                            }}
+                          >
+                            <i className="fa-solid fa-pen"></i>{" "}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-label-danger"
+                            onClick={() => handleShowDeleteModal(dest._id)}
+                          >
+                            <i className="fa fa-trash"></i>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );

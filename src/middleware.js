@@ -24,7 +24,7 @@ export async function middleware(request) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  const lockedPaths = [];
+  const lockedPaths = ["/destination"];
 
   // Check if the request is for a protected path and the user is not authenticated
   if (

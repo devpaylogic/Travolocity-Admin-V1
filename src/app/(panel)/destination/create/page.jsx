@@ -23,7 +23,8 @@ const Page = () => {
     pricing: "",
     currency: "₹",
     unit: "per person",
-    rating: "",
+    ratings: "",
+    reviews: "",
     heroSection: [
       {
         image: "",
@@ -42,6 +43,22 @@ const Page = () => {
       subImages: ["", "", "", "", "", "", ""],
       description: "",
     },
+    reviewsSection: [
+      {
+        name: "",
+        avatar: "",
+        title: "",
+        description: "",
+        images: ["", "", ""],
+        ratings: "",
+      },
+    ],
+    tagsSection: [
+      {
+        title: "",
+        tags: "",
+      },
+    ],
   });
 
   const getAllExperiences = async () => {
@@ -74,6 +91,20 @@ const Page = () => {
     destinationData?.aboutSection?.subImages.map((item, index) => {
       if (item && item !== "") {
         formData.append(`aboutSectionImage${index}`, item);
+      }
+    });
+
+    destinationData?.reviewsSection.map((item, index) => {
+      if (item?.avatar && item?.avatar !== "") {
+        formData.append(`reviewsSectionAvatar${index}`, item?.avatar);
+      }
+
+      if (item?.images?.length > 0) {
+        item.map((image, imageIndex) => {
+          if (image && image !== "") {
+            formData.append(`reviewsSectionImage${index}_${imageIndex}`, image);
+          }
+        });
       }
     });
 
@@ -217,6 +248,7 @@ const Page = () => {
                   <input
                     type="text"
                     className="form-control"
+                    placeholder="Enter Pricing"
                     value={destinationData.pricing}
                     onChange={(e) =>
                       setDestinationData({
@@ -232,6 +264,7 @@ const Page = () => {
                   <input
                     type="text"
                     className="form-control"
+                    placeholder="Enter Currency"
                     value={destinationData.currency}
                     onChange={(e) =>
                       setDestinationData({
@@ -247,6 +280,7 @@ const Page = () => {
                   <input
                     type="text"
                     className="form-control"
+                    placeholder="Enter Unit"
                     value={destinationData.unit}
                     onChange={(e) =>
                       setDestinationData({
@@ -257,18 +291,41 @@ const Page = () => {
                     required
                   />
                 </div>
-                <div className="col-md-4">
-                  <FileUpload
-                    label="image"
-                    fieldName={`image`}
-                    setFieldValue={(fieldName, value) => {
+
+                <div className="col-md-2">
+                  <label className="form-label text-light">Ratings</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Ratings"
+                    value={destinationData.ratings}
+                    onChange={(e) =>
                       setDestinationData({
                         ...destinationData,
-                        image: value,
-                      });
-                    }}
+                        ratings: e.target.value,
+                      })
+                    }
+                    required
                   />
                 </div>
+
+                <div className="col-md-2">
+                  <label className="form-label text-light">Reviews</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Reviews"
+                    value={destinationData.reviews}
+                    onChange={(e) =>
+                      setDestinationData({
+                        ...destinationData,
+                        reviews: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+
                 <div className="col-md-4">
                   <div className="container-fluid mb-4">
                     <label className="form-label text-light">Experiences</label>
@@ -280,17 +337,14 @@ const Page = () => {
                             <input
                               type="checkbox"
                               className="form-check-input"
-                              // Make sure you are checking exp._id or exp.id
                               checked={selectedExperiences.includes(exp._id)}
                               onChange={(e) => {
                                 if (e.target.checked) {
-                                  // Add exp._id to selected experiences when checked
                                   setSelectedExperiences((prev) => [
                                     ...prev,
                                     exp._id,
                                   ]);
                                 } else {
-                                  // Remove exp._id from selected experiences when unchecked
                                   setSelectedExperiences((prev) =>
                                     prev.filter((id) => id !== exp._id)
                                   );
@@ -304,6 +358,23 @@ const Page = () => {
                         ))}
                     </div>
                   </div>
+                  {/* <div className="mb-1">
+                    <label className="form-label">Experiences</label>
+                    <select
+                      className="form-select"
+                      onChange={(e) => setSelectedExperiences(e.target.value)}
+                      value={selectedExperiences}
+                    >
+                      <option value={""}>Select Experience</option>
+                      {experiences &&
+                        experiences.length > 0 &&
+                        experiences.map((exp, index) => (
+                          <option key={index} value={exp._id}>
+                            {exp?.title}
+                          </option>
+                        ))}
+                    </select>
+                  </div> */}
                 </div>
                 <div className="col-md-4">
                   <div className="mb-1">
@@ -319,11 +390,24 @@ const Page = () => {
                     </select>
                   </div>
                 </div>
+
+                <div className="col-md-4">
+                  <FileUpload
+                    label="image"
+                    fieldName={`image`}
+                    setFieldValue={(fieldName, value) => {
+                      setDestinationData({
+                        ...destinationData,
+                        image: value,
+                      });
+                    }}
+                  />
+                </div>
               </div>
 
               {/* Hero Section */}
               <div className="my-5">
-                <h4 className="text-light">Hero Section</h4>
+                <h4 className="text-light fw-semibold">Hero Section</h4>
                 {destinationData?.heroSection.map((item, index) => (
                   <div key={index} className="row mb-4">
                     <div className="col-md-4">
@@ -431,8 +515,9 @@ const Page = () => {
                 </button>
               </div>
 
+              {/* About Section */}
               <div className="mb-4">
-                <h4 className="text-light">About Section</h4>
+                <h4 className="text-light fw-semibold">About Section</h4>
                 <div className="mb-3">
                   <label htmlFor="mainImage" className="form-label text-light">
                     Title
@@ -477,23 +562,6 @@ const Page = () => {
                       })
                     }
                   />
-                  {/* <textarea
-                    className="form-control"
-                    name="description"
-                    placeholder="Enter About Description"
-                    rows="3"
-                    required
-                    value={destinationData?.aboutSection?.description}
-                    onChange={(e) => {
-                      setDestinationData({
-                        ...destinationData,
-                        aboutSection: {
-                          ...destinationData.aboutSection,
-                          description: e.target.value,
-                        },
-                      });
-                    }}
-                  ></textarea> */}
                 </div>
                 <div className="mb-3">
                   <h6 className="text-light">Sub Images</h6>
@@ -523,6 +591,334 @@ const Page = () => {
                     )}
                   </div>
                 </div>
+              </div>
+
+              {/* Reviews Section */}
+              <div className="mb-4">
+                {destinationData?.reviewsSection.map((item, index) => (
+                  <div key={index} className="row gy-3 mb-4">
+                    <h4 className="col-md-12 text-light fw-semibold mt-4">
+                      Reviews Section {index + 1}
+                    </h4>
+                    <div className="col-md-4">
+                      <label className="form-label text-light">
+                        {" "}
+                        User Name
+                      </label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        name={`title ${index + 1}`}
+                        placeholder="Enter Username"
+                        required
+                        value={item.name}
+                        onChange={(e) => {
+                          const updatedReviewsSection = [
+                            ...destinationData.reviewsSection,
+                          ];
+                          updatedReviewsSection[index].name = e.target.value;
+
+                          setDestinationData({
+                            ...destinationData,
+                            reviewsSection: updatedReviewsSection,
+                          });
+                        }}
+                      />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label text-light">Title</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        name={`title ${index + 1}`}
+                        placeholder="Enter Title"
+                        required
+                        value={item.title}
+                        onChange={(e) => {
+                          const updatedReviewsSection = [
+                            ...destinationData.reviewsSection,
+                          ];
+                          updatedReviewsSection[index].title = e.target.value;
+
+                          setDestinationData({
+                            ...destinationData,
+                            reviewsSection: updatedReviewsSection,
+                          });
+                        }}
+                      />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label text-light">Rating</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        name={`title ${index + 1}`}
+                        placeholder="Insert Rating"
+                        required
+                        value={item.ratings}
+                        onChange={(e) => {
+                          const updatedReviewsSection = [
+                            ...destinationData.reviewsSection,
+                          ];
+                          updatedReviewsSection[index].ratings = e.target.value;
+
+                          setDestinationData({
+                            ...destinationData,
+                            reviewsSection: updatedReviewsSection,
+                          });
+                        }}
+                      />
+                    </div>
+                    <div className="col-md-8">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+                      <textarea
+                        className="form-control"
+                        name={`description ${index + 1}`}
+                        placeholder="Enter Description"
+                        rows="2"
+                        required
+                        value={item.description}
+                        onChange={(e) => {
+                          const updatedReviewsSection = [
+                            ...destinationData.reviewsSection,
+                          ]; // Copy the current reviewsSection array
+                          updatedReviewsSection[index].description =
+                            e.target.value; // Update the title at the specific index
+
+                          setDestinationData({
+                            ...destinationData,
+                            reviewsSection: updatedReviewsSection, // Update the reviewsSection in the destinationData
+                          });
+                        }}
+                      ></textarea>
+                    </div>{" "}
+                    <div className="col-md-4">
+                      <FileUpload
+                        label="Avatar image"
+                        fieldName={`Avatar image ${index + 1}`}
+                        setFieldValue={(fieldName, value) => {
+                          const updatedReviewsSection = [
+                            ...destinationData.reviewsSection,
+                          ];
+                          updatedReviewsSection[index].avatar = value;
+                          setDestinationData({
+                            ...destinationData,
+                            reviewsSection: updatedReviewsSection,
+                          });
+                        }}
+                      />
+                    </div>
+                    <h6 className="text-light">Review Images</h6>
+                    {item?.images?.length > 0 &&
+                      item?.images.map((image, imageIndex) => (
+                        <div className="col-md-4" key={imageIndex}>
+                          <FileUpload
+                            label={`Review ${imageIndex + 1}`}
+                            fieldName={`Review ${imageIndex + 1}`}
+                            setFieldValue={(fieldName, value) => {
+                              const updatedReviewsSection = [
+                                ...destinationData.reviewsSection,
+                              ];
+                              updatedReviewsSection[index].images[imageIndex] =
+                                value;
+
+                              setDestinationData({
+                                ...destinationData,
+                                reviewsSection: updatedReviewsSection,
+                              });
+                            }}
+                          />
+                        </div>
+                      ))}
+                    <div className="ms-3">
+                      <button
+                        type="button"
+                        className="btn btn-outline-light"
+                        onClick={() =>
+                          setDestinationData((prevState) => {
+                            const updatedReviewsSection = [
+                              ...prevState.reviewsSection,
+                            ];
+                            if (updatedReviewsSection[index]) {
+                              const updatedImages = [
+                                ...updatedReviewsSection[index].images,
+                                "",
+                              ];
+                              updatedReviewsSection[index].images =
+                                updatedImages;
+                            }
+
+                            return {
+                              ...(prevState?.reviewsSection || []),
+                              reviewsSection: updatedReviewsSection,
+                            };
+                          })
+                        }
+                      >
+                        Add one more image
+                      </button>
+                    </div>
+                    {/* <div className="col-md-1">
+                   {index > 0 && (
+                     <button
+                       type="button"
+                       className="btn btn-danger"
+                       onClick={() =>
+                         setDestinationData((prevState) => {
+                           const updatedReviewsSection =
+                             prevState.reviewsSection.filter(
+                               (_, i) => i !== index
+                             );
+                           return {
+                             ...prevState,
+                             reviewsSection: updatedReviewsSection,
+                           };
+                         })
+                       }
+                     >
+                       Remove
+                     </button>
+                   )}
+                 </div> */}
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="btn btn-outline-light"
+                  onClick={() =>
+                    setDestinationData((prevState) => {
+                      const updatedReviewsSection = [
+                        ...prevState.reviewsSection,
+                        {
+                          name: "",
+                          avatar: "",
+                          title: "",
+                          description: "",
+                          images: ["", "", ""],
+                          ratings: "",
+                        },
+                      ];
+                      return {
+                        ...prevState,
+                        reviewsSection: updatedReviewsSection,
+                      };
+                    })
+                  }
+                >
+                  Add Review Section
+                </button>
+              </div>
+
+              {/* Tags Section */}
+              <div className="mb-4 py-4">
+                <h4 className="text-light fw-semibold">Tags Section</h4>
+                {destinationData?.tagsSection?.length > 0 &&
+                  destinationData?.tagsSection.map((item, index) => (
+                    <div
+                      key={index}
+                      className="row align-items-end gy-4 ms-1 mb-3"
+                    >
+                      <div className="col-md-5">
+                        <label
+                          htmlFor="mainImage"
+                          className="form-label text-light"
+                        >
+                          Title
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="title"
+                          name="title"
+                          placeholder="Enter title"
+                          required
+                          value={item?.title}
+                          onChange={(e) => {
+                            const updatedTagsSection = [
+                              ...destinationData.tagsSection,
+                            ];
+                            updatedTagsSection[index].title = e.target.value;
+                            setDestinationData({
+                              ...destinationData,
+                              tagsSection: updatedTagsSection,
+                            });
+                          }}
+                        />
+                      </div>
+                      <div className="col-md-5">
+                        <label
+                          htmlFor="mainImage"
+                          className="form-label text-light"
+                        >
+                          Tags
+                        </label>
+                        <input
+                          className="form-control"
+                          name={`tags ${index + 1}`}
+                          placeholder="Enter tags"
+                          // rows="2"
+                          required
+                          value={item?.tags}
+                          onChange={(e) => {
+                            const updatedTagsSection = [
+                              ...destinationData.tagsSection,
+                            ];
+                            updatedTagsSection[index].tags = e.target.value;
+                            setDestinationData({
+                              ...destinationData,
+                              tagsSection: updatedTagsSection,
+                            });
+                          }}
+                        />
+                      </div>
+                      <div className="col-md-2">
+                        {index > 0 && (
+                          <button
+                            type="button"
+                            className="btn btn-danger"
+                            onClick={() =>
+                              setDestinationData((prevState) => {
+                                const updatedTagsSection =
+                                  prevState.tagsSection.filter(
+                                    (_, i) => i !== index
+                                  );
+                                return {
+                                  ...prevState,
+                                  tagsSection: updatedTagsSection,
+                                };
+                              })
+                            }
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+
+                <button
+                  type="button"
+                  className="btn btn-outline-light mt-4 ms-4"
+                  onClick={() =>
+                    setDestinationData((prevState) => {
+                      const updatedTagsSection = [
+                        ...prevState.tagsSection,
+                        {
+                          title: "",
+                          tags: "",
+                        },
+                      ];
+                      return {
+                        ...prevState,
+                        tagsSection: updatedTagsSection,
+                      };
+                    })
+                  }
+                >
+                  Add Tags Section
+                </button>
               </div>
 
               <div className="d-flex justify-content-end">

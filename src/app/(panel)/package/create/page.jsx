@@ -29,10 +29,10 @@ const Page = () => {
     isFriendly: false,
     isFamily: false,
     image: "",
-    pricing: "25000",
-    unit: "per person",
-    rating: 0,
-    review: "",
+    pricing: "",
+    unit: "",
+    ratings: "",
+    reviews: "",
     availabilityLink: "",
     enquiryLink: "",
     flight: "air India",
@@ -369,7 +369,7 @@ const Page = () => {
                     required
                     onChange={(e) => setRegion(e.target.value)}
                   >
-                    <option value="none">Select Destination</option>
+                    <option value="none">Select Region</option>
 
                     {AllRegions.map((region, index) => (
                       <option key={index} value={region}>
@@ -392,8 +392,7 @@ const Page = () => {
                   >
                     <option value="none">Select Destination</option>
 
-                    {destinations &&
-                      destinations.length > 0 &&
+                    {destinations?.length > 0 &&
                       destinations.map((item, index) => {
                         if (item.region == region) {
                           return (
@@ -401,6 +400,10 @@ const Page = () => {
                               {item.name}
                             </option>
                           );
+                        } else {
+                          return index == 0 ? (
+                            <option>No Destination found</option>
+                          ) : null;
                         }
                       })}
                   </select>
@@ -462,7 +465,48 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div className="col-md-8">
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">
+                      Room Details
+                    </label>
+                    <div className="d-flex gap-2">
+                      <input
+                        type="number"
+                        className="form-control"
+                        value={generalFields?.roomDetails?.totalRooms}
+                        placeholder="Total rooms"
+                        onChange={(e) =>
+                          setGeneralFields((prevState) => ({
+                            ...prevState,
+                            roomDetails: {
+                              ...prevState.roomDetails,
+                              totalRooms: e.target.value,
+                            },
+                          }))
+                        }
+                        required
+                      />
+                      <input
+                        type="number"
+                        className="form-control"
+                        value={generalFields?.roomDetails?.guestLimits}
+                        placeholder="Total guests"
+                        onChange={(e) =>
+                          setGeneralFields((prevState) => ({
+                            ...prevState,
+                            roomDetails: {
+                              ...prevState.roomDetails,
+                              guestLimits: e.target.value,
+                            },
+                          }))
+                        }
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Flight</label>
                     <input
@@ -505,51 +549,35 @@ const Page = () => {
                     />
                   </div>
                 </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">
-                      Room Details
-                    </label>
-                    <div className="d-flex gap-2">
-                      <input
-                        type="number"
-                        className="form-control"
-                        value={generalFields?.roomDetails?.totalRooms}
-                        placeholder="Total rooms"
-                        onChange={(e) =>
-                          setGeneralFields((prevState) => ({
-                            ...prevState,
-                            roomDetails: {
-                              ...prevState.roomDetails,
-                              totalRooms: e.target.value,
-                            },
-                          }))
-                        }
-                        required
-                      />
-                      <input
-                        type="number"
-                        className="form-control"
-                        value={generalFields?.roomDetails?.guestLimits}
-                        placeholder="Total guests"
-                        onChange={(e) =>
-                          setGeneralFields((prevState) => ({
-                            ...prevState,
-                            roomDetails: {
-                              ...prevState.roomDetails,
-                              guestLimits: e.target.value,
-                            },
-                          }))
-                        }
-                        required
-                      />
-                    </div>
-                  </div>
+                <div className="col-md-2">
+                  <label className="form-label text-light">Ratings</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Ratings"
+                    value={generalFields.ratings}
+                    onChange={(e) =>
+                      handlegeneralFieldsChange("ratings", e.target.value)
+                    }
+                    required
+                  />
                 </div>
-
+                <div className="col-md-2">
+                  <label className="form-label text-light">Reviews</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Reviews"
+                    value={generalFields.reviews}
+                    onChange={(e) =>
+                      handlegeneralFieldsChange("reviews", e.target.value)
+                    }
+                    required
+                  />
+                </div>
                 <div className="col-md-4">
                   <div className="container-fluid mb-4">
-                    <label className="form-label text-light">Experience</label>
+                    <label className="form-label text-light">Category</label>
                     <div className="row justify-content-between align-items-center">
                       <div className="col-md-6 d-flex gap-2">
                         <input
@@ -649,7 +677,6 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-
                 <div className="col-md-4">
                   <FileUpload
                     label="Featured image"

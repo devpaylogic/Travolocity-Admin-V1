@@ -32,8 +32,8 @@ const Page = ({ params }) => {
     image: "",
     pricing: "",
     unit: "",
-    rating: 0,
-    review: "",
+    ratings: "",
+    reviews: "",
     availabilityLink: "",
     enquiryLink: "",
     flight: "",
@@ -68,7 +68,7 @@ const Page = ({ params }) => {
       include: false,
       name: "",
       address: "",
-      images: ["", "", "", "", ""],
+      subImages: ["", "", "", "", ""],
       rooms: {
         type: "",
         refundable: false,
@@ -151,8 +151,8 @@ const Page = ({ params }) => {
             image: response?.data?.image,
             pricing: response?.data?.pricing,
             unit: response?.data?.unit,
-            rating: response?.data?.rating,
-            review: response?.data?.review,
+            ratings: response?.data?.ratings,
+            reviews: response?.data?.reviews,
             availabilityLink: response?.data?.availabilityLink,
             enquiryLink: response?.data?.enquiryLink,
             flight: response?.data?.flight,
@@ -295,26 +295,29 @@ const Page = ({ params }) => {
       formData.append("flightImage" + index, item.icon);
     });
 
-    hotels.map((item, index) => {
-      item.images.map((image, imgIndex) => {
-        if (image && image !== "") {
-          formData.append(`hotelsImage${index}_${imgIndex}`, image);
-        }
+    hotels?.length > 0 &&
+      hotels.map((item, index) => {
+        item?.images?.length > 0 &&
+          item.images.map((image, imgIndex) => {
+            if (image && image !== "") {
+              formData.append(`hotelsImage${index}_${imgIndex}`, image);
+            }
+          });
       });
-    });
 
-    daysSection.map((item, index) => {
-      formData.append("daysSectionImage" + index, item.image);
-    });
+    daysSection?.length > 0 &&
+      daysSection.map((item, index) => {
+        formData.append("daysSectionImage" + index, item.image);
+      });
 
     try {
-      const response = await APITemplate("package/create", "POST", formData, {
+      const response = await APITemplate(`package/${id}`, "PUT", formData, {
         "content-type": "multipart/form-data",
       });
       if (response.success == true) {
         setLoading(false);
         enqueueSnackbar(
-          "Package added successfully!",
+          "Package updated successfully!",
           { variant: "success" },
           { autoHideDuration: 500 }
         );
@@ -559,7 +562,12 @@ const Page = ({ params }) => {
                     <input
                       type="date"
                       className="form-control"
-                      value={generalFields.leavingOn}
+                      value={
+                        generalFields?.leavingOn &&
+                        new Date(generalFields?.leavingOn)
+                          .toISOString()
+                          .split("T")[0]
+                      }
                       onChange={(e) =>
                         handlegeneralFieldsChange("leavingOn", e.target.value)
                       }
@@ -710,13 +718,41 @@ const Page = ({ params }) => {
                   </div>
                 </div>
                 <div className="col-md-4">
-                  <FileUpload
-                    label="Featured image"
-                    fieldName="image"
-                    setFieldValue={(fieldName, value) =>
-                      handlegeneralFieldsChange("image", value)
-                    }
-                  />
+                  {!generalFields?.image ? (
+                    <FileUpload
+                      label="Experience Image"
+                      fieldName={`image`}
+                      setFieldValue={(fieldName, value) =>
+                        handlegeneralFieldsChange("image", value)
+                      }
+                    />
+                  ) : (
+                    <div className="d-flex align-items-center gap-3">
+                      <img
+                        src={
+                          typeof generalFields?.image == "string"
+                            ? generalFields?.image
+                            : URL.createObjectURL(generalFields?.image)
+                        }
+                        alt="Document Preview"
+                        style={{
+                          width: "200px",
+                          height: "100px",
+                          objectFit: "contain",
+                          border: "1px solid #ddd",
+                          padding: "5px",
+                        }}
+                      />
+                      <button
+                        className="btn bg-danger py-3 px-1"
+                        onClick={() => {
+                          handlegeneralFieldsChange("image", "");
+                        }}
+                      >
+                        <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -761,13 +797,41 @@ const Page = ({ params }) => {
                         ></textarea>
                       </div>
                       <div className="col-md-4">
-                        <FileUpload
-                          label="Hero Image"
-                          fieldName={`Hero Image ${index + 1}`}
-                          setFieldValue={(fieldName, value) =>
-                            handleHeroSectionChange(index, "image", value)
-                          }
-                        />
+                        {!item?.image ? (
+                          <FileUpload
+                            label="Hero Image"
+                            fieldName={`Hero Image ${index + 1}`}
+                            setFieldValue={(fieldName, value) =>
+                              handleHeroSectionChange(index, "image", value)
+                            }
+                          />
+                        ) : (
+                          <div className="d-flex align-items-center gap-3">
+                            <img
+                              src={
+                                typeof item?.image == "string"
+                                  ? item?.image
+                                  : URL.createObjectURL(item?.image)
+                              }
+                              alt="Document Preview"
+                              style={{
+                                width: "200px",
+                                height: "100px",
+                                objectFit: "contain",
+                                border: "1px solid #ddd",
+                                padding: "5px",
+                              }}
+                            />
+                            <button
+                              className="btn bg-danger py-3 px-1"
+                              onClick={() => {
+                                handleHeroSectionChange(index, "image", "");
+                              }}
+                            >
+                              <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                            </button>
+                          </div>
+                        )}
                       </div>
                       <div className="col-md-1">
                         {index > 0 && (
@@ -891,13 +955,41 @@ const Page = ({ params }) => {
                         />
                       </div>
                       <div className="col-md-4">
-                        <FileUpload
-                          label="Flight icon"
-                          fieldName={`Flight Icon ${index + 1}`}
-                          setFieldValue={(fieldName, value) =>
-                            handleFlightsChange(index, "icon", value)
-                          }
-                        />
+                        {!flight?.icon ? (
+                          <FileUpload
+                            label="Flight icon"
+                            fieldName={`Flight Icon ${index + 1}`}
+                            setFieldValue={(fieldName, value) =>
+                              handleFlightsChange(index, "icon", value)
+                            }
+                          />
+                        ) : (
+                          <div className="d-flex align-items-center gap-3">
+                            <img
+                              src={
+                                typeof flight?.icon == "string"
+                                  ? flight?.icon
+                                  : URL.createObjectURL(flight?.icon)
+                              }
+                              alt="Document Preview"
+                              style={{
+                                width: "200px",
+                                height: "100px",
+                                objectFit: "contain",
+                                border: "1px solid #ddd",
+                                padding: "5px",
+                              }}
+                            />
+                            <button
+                              className="btn bg-danger py-3 px-1"
+                              onClick={() => {
+                                handleFlightsChange(index, "icon", "");
+                              }}
+                            >
+                              <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                            </button>
+                          </div>
+                        )}
                       </div>
                       <div className="col-md-1">
                         {index > 0 && (
@@ -968,16 +1060,47 @@ const Page = ({ params }) => {
                     ></textarea>
                   </div>
                   <div className="col-md-4">
-                    <FileUpload
-                      label="Glance Image"
-                      fieldName={`image`}
-                      setFieldValue={(fieldName, value) =>
-                        setGlance((prev) => ({
-                          ...prev,
-                          image: value,
-                        }))
-                      }
-                    />
+                    {!glance?.image ? (
+                      <FileUpload
+                        label="Glance Image"
+                        fieldName={`image`}
+                        setFieldValue={(fieldName, value) =>
+                          setGlance((prev) => ({
+                            ...prev,
+                            image: value,
+                          }))
+                        }
+                      />
+                    ) : (
+                      <div className="d-flex align-items-center gap-3">
+                        <img
+                          src={
+                            typeof glance?.image == "string"
+                              ? glance?.image
+                              : URL.createObjectURL(glance?.image)
+                          }
+                          alt="Document Preview"
+                          style={{
+                            width: "200px",
+                            height: "100px",
+                            objectFit: "contain",
+                            border: "1px solid #ddd",
+                            padding: "5px",
+                          }}
+                        />
+                        <button
+                          className="btn bg-danger py-3 px-1"
+                          onClick={() => {
+                            setGlance({
+                              ...glance,
+                              image: "",
+                            });
+                          }}
+                        >
+                          <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1079,22 +1202,55 @@ const Page = ({ params }) => {
                       </div>
 
                       {/* Map through the hotel images and render FileUpload */}
-                      {hotel?.images?.length > 0 &&
-                        hotel?.images.map((img, imgIndex) => {
+                      {hotel?.subImages?.length > 0 &&
+                        hotel?.subImages.map((image, imgIndex) => {
                           return (
                             <div key={imgIndex} className="col-md-4">
-                              <FileUpload
-                                label={`Image ${imgIndex + 1}`}
-                                fieldName={`image ${imgIndex + 1}`}
-                                setFieldValue={(fieldName, value) => {
-                                  const updatedImages = [...hotel?.images];
-                                  updatedImages[imgIndex] = value;
-                                  const updatedHotels = [...hotels];
-                                  updatedHotels[hotelIndex].images =
-                                    updatedImages;
-                                  setHotels(updatedHotels);
-                                }}
-                              />
+                              {!image ? (
+                                <FileUpload
+                                  label={`Image ${imgIndex + 1}`}
+                                  fieldName={`image ${imgIndex + 1}`}
+                                  setFieldValue={(fieldName, value) => {
+                                    const updatedImages = [...hotel?.images];
+                                    updatedImages[imgIndex] = value;
+                                    const updatedHotels = [...hotels];
+                                    updatedHotels[hotelIndex].images =
+                                      updatedImages;
+                                    setHotels(updatedHotels);
+                                  }}
+                                />
+                              ) : (
+                                <div className="d-flex align-items-center gap-3">
+                                  <img
+                                    src={
+                                      typeof image == "string"
+                                        ? image
+                                        : URL.createObjectURL(image)
+                                    }
+                                    alt="Document Preview"
+                                    style={{
+                                      width: "200px",
+                                      height: "100px",
+                                      objectFit: "contain",
+                                      border: "1px solid #ddd",
+                                      padding: "5px",
+                                    }}
+                                  />
+                                  <button
+                                    className="btn bg-danger py-3 px-1"
+                                    onClick={() => {
+                                      const updatedImages = [...hotel?.images];
+                                      updatedImages[imgIndex] = "";
+                                      const updatedHotels = [...hotels];
+                                      updatedHotels[hotelIndex].images =
+                                        updatedImages;
+                                      setHotels(updatedHotels);
+                                    }}
+                                  >
+                                    <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                                  </button>
+                                </div>
+                              )}
                             </div>
                           );
                         })}
@@ -1242,13 +1398,41 @@ const Page = ({ params }) => {
                         </div>
                       </div>
                       <div className="col-md-4">
-                        <FileUpload
-                          label="Featured image"
-                          fieldName="image"
-                          setFieldValue={(fieldName, value) =>
-                            handleDaysChange(dayIndex, "image", value)
-                          }
-                        />
+                        {!day?.image ? (
+                          <FileUpload
+                            label="Featured image"
+                            fieldName="image"
+                            setFieldValue={(fieldName, value) =>
+                              handleDaysChange(dayIndex, "image", value)
+                            }
+                          />
+                        ) : (
+                          <div className="d-flex align-items-center gap-3">
+                            <img
+                              src={
+                                typeof day?.image == "string"
+                                  ? day?.image
+                                  : URL.createObjectURL(day?.image)
+                              }
+                              alt="Document Preview"
+                              style={{
+                                width: "200px",
+                                height: "100px",
+                                objectFit: "contain",
+                                border: "1px solid #ddd",
+                                padding: "5px",
+                              }}
+                            />
+                            <button
+                              className="btn bg-danger py-3 px-1"
+                              onClick={() => {
+                                handleDaysChange(dayIndex, "image", "");
+                              }}
+                            >
+                              <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                            </button>
+                          </div>
+                        )}
                       </div>
                       <div className="col-md-12 mt-4 px-5">
                         <div className="d-flex gap-4 align-items-start">
@@ -1581,7 +1765,7 @@ const Page = ({ params }) => {
                     <label className="form-label text-light">Description</label>
 
                     <CustomEditor
-                      value={details}
+                      value={notes?.details}
                       onChange={(e) =>
                         setNotes((prev) => {
                           return { ...prev, details: e };
@@ -1616,72 +1800,27 @@ const Page = ({ params }) => {
                     <label className="form-label text-light">Description</label>
 
                     <CustomEditor
-                      value={details}
+                      value={terms?.details}
                       onChange={(e) =>
                         setTerms((prev) => {
                           return { ...prev, details: e };
                         })
                       }
                     />
-
-                    {/* <textarea
-                        className="form-control"
-                        placeholder="Enter term"
-                        rows="1"
-                        value={detail}
-                        onChange={(e) =>
-                          setTerms((prev) => {
-                            const updatedDetails = [...prev.details];
-                            updatedDetails[index] = e.target.value;
-                            return { ...prev, details: updatedDetails };
-                          })
-                        }
-                        
-                      ></textarea> */}
                   </div>
-                  {/* <div className="col-md-2">
-                      {index > 0 && (
-                        <button
-                          type="button"
-                          className="btn btn-danger w-100"
-                          onClick={() =>
-                            setTerms((prevState) => {
-                              const updatedDetails = prevState.details.filter(
-                                (_, i) => i !== index
-                              );
-                              return { ...prevState, details: updatedDetails };
-                            })
-                          }
-                        >
-                          Remove
-                        </button>
-                      )}
-                    </div> */}
                 </div>
-                {/* <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setTerms((prevState) => ({
-                      ...prevState,
-                      details: [...prevState.details, ""],
-                    }))
-                  }
-                >
-                  Add new term
-                </button> */}
               </div>
 
               {/* Submit Button */}
-              <div className="mb-4 text-end">
+              <div className="mb-4 d-flex justify-content-end">
                 <button
                   type="submit"
-                  className="btn btn-primary"
+                  className="btn btn-primary d-flex align-items-center"
                   disabled={loading}
                 >
                   {loading && (
                     <div
-                      className="spinner-border spinner-border-sm ms-2 "
+                      className="spinner-border spinner-border-sm me-2 "
                       role="status"
                       aria-hidden="true"
                     ></div>
