@@ -93,10 +93,10 @@ const Page = () => {
                     >
                       <td>{serialNumber}</td>
                       <td className="text-nowrap">
-                        {DateFormate(pkg.createdAt)}
+                        {DateFormate(pkg?.createdAt)}
                       </td>
-                      <td>{pkg.title}</td>
-                      <td>{pkg.highlightedTitle}</td>
+                      <td>{pkg?.title}</td>
+                      <td>{pkg?.highlightedTitle}</td>
                       <td className="text-uppercase">{pkg?.location}</td>
                       <td className="text-nowrap">
                         {pkg?.pricing} {" / "}
@@ -105,12 +105,12 @@ const Page = () => {
                       <td>{pkg?.flight}</td>
                       <td>{pkg?.leavingFrom}</td>
                       <td className="text-nowrap">
-                        {DateFormate(pkg.leavingOn)}
+                        {DateFormate(pkg?.leavingOn)}
                       </td>
                       <td>
-                        {pkg?.roomDetails.totalRooms}
+                        {pkg?.roomDetails?.totalRooms}
                         {" / "}
-                        {pkg?.roomDetails.guestLimits}
+                        {pkg?.roomDetails?.guestLimits}
                       </td>
 
                       <td>

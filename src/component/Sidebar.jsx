@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link.js";
-import { usePathname, useRouter } from "next/navigation.js";
+import { usePathname } from "next/navigation.js";
 import { useEffect, useState } from "react";
 import { useUser } from "../context/UserContext";
-import { APITemplate } from "./API/Template.js";
 
 function Sidebar() {
   const { user } = useUser();
@@ -98,6 +97,36 @@ function Sidebar() {
                 <Link href="/experiences">
                   <i className="fas fa-chart-pie"></i>
                   <p>Experiences</p>
+                </Link>
+              </li>
+              <li
+                className={`nav-item ${
+                  isActive("/testimonials") ? "active" : ""
+                }`}
+              >
+                <Link href="/testimonials">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Testimonials</p>
+                </Link>
+              </li>
+              <li
+                className={`nav-item ${
+                  isActive("/privacy-policies") ? "active" : ""
+                }`}
+              >
+                <Link href="/privacy-policies">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Privacy Policies</p>
+                </Link>
+              </li>
+              <li
+                className={`nav-item ${
+                  isActive("/terms-of-use") ? "active" : ""
+                }`}
+              >
+                <Link href="/terms-of-use">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Terms of use</p>
                 </Link>
               </li>
             </>

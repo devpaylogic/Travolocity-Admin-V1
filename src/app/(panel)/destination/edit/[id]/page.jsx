@@ -1021,88 +1021,89 @@ const Page = ({ params }) => {
               {/* Tags Section */}
               <div className="mb-4 py-4">
                 <h4 className="text-light fw-semibold">Tags Section</h4>
-                {destinationData?.tagsSection.map((item, index) => (
-                  <div
-                    key={index}
-                    className="row align-items-end gy-4 ms-1 mb-3"
-                  >
-                    <div className="col-md-5">
-                      <label
-                        htmlFor="mainImage"
-                        className="form-label text-light"
-                      >
-                        Title
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        id="title"
-                        name="title"
-                        placeholder="Enter title"
-                        required
-                        value={item?.title}
-                        onChange={(e) => {
-                          const updatedTagsSection = [
-                            ...destinationData.tagsSection,
-                          ];
-                          updatedTagsSection[index].title = e.target.value;
-                          setDestinationData({
-                            ...destinationData,
-                            tagsSection: updatedTagsSection,
-                          });
-                        }}
-                      />
-                    </div>
-                    <div className="col-md-5">
-                      <label
-                        htmlFor="mainImage"
-                        className="form-label text-light"
-                      >
-                        Tags
-                      </label>
-                      <input
-                        className="form-control"
-                        name={`tags ${index + 1}`}
-                        placeholder="Enter tags"
-                        // rows="2"
-                        required
-                        value={item?.tags}
-                        onChange={(e) => {
-                          const updatedTagsSection = [
-                            ...destinationData.tagsSection,
-                          ];
-                          updatedTagsSection[index].tags = e.target.value;
-                          setDestinationData({
-                            ...destinationData,
-                            tagsSection: updatedTagsSection,
-                          });
-                        }}
-                      />
-                    </div>
-                    <div className="col-md-2">
-                      {index > 0 && (
-                        <button
-                          type="button"
-                          className="btn btn-danger"
-                          onClick={() =>
-                            setDestinationData((prevState) => {
-                              const updatedTagsSection =
-                                prevState.tagsSection.filter(
-                                  (_, i) => i !== index
-                                );
-                              return {
-                                ...prevState,
-                                tagsSection: updatedTagsSection,
-                              };
-                            })
-                          }
+                {destinationData?.tagsSection?.length > 0 &&
+                  destinationData?.tagsSection.map((item, index) => (
+                    <div
+                      key={index}
+                      className="row align-items-end gy-4 ms-1 mb-3"
+                    >
+                      <div className="col-md-5">
+                        <label
+                          htmlFor="mainImage"
+                          className="form-label text-light"
                         >
-                          Remove
-                        </button>
-                      )}
+                          Title
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="title"
+                          name="title"
+                          placeholder="Enter title"
+                          required
+                          value={item?.title}
+                          onChange={(e) => {
+                            const updatedTagsSection = [
+                              ...destinationData.tagsSection,
+                            ];
+                            updatedTagsSection[index].title = e.target.value;
+                            setDestinationData({
+                              ...destinationData,
+                              tagsSection: updatedTagsSection,
+                            });
+                          }}
+                        />
+                      </div>
+                      <div className="col-md-5">
+                        <label
+                          htmlFor="mainImage"
+                          className="form-label text-light"
+                        >
+                          Tags
+                        </label>
+                        <input
+                          className="form-control"
+                          name={`tags ${index + 1}`}
+                          placeholder="Enter tags"
+                          // rows="2"
+                          required
+                          value={item?.tags}
+                          onChange={(e) => {
+                            const updatedTagsSection = [
+                              ...destinationData.tagsSection,
+                            ];
+                            updatedTagsSection[index].tags = e.target.value;
+                            setDestinationData({
+                              ...destinationData,
+                              tagsSection: updatedTagsSection,
+                            });
+                          }}
+                        />
+                      </div>
+                      <div className="col-md-2">
+                        {index > 0 && (
+                          <button
+                            type="button"
+                            className="btn btn-danger"
+                            onClick={() =>
+                              setDestinationData((prevState) => {
+                                const updatedTagsSection =
+                                  prevState.tagsSection.filter(
+                                    (_, i) => i !== index
+                                  );
+                                return {
+                                  ...prevState,
+                                  tagsSection: updatedTagsSection,
+                                };
+                              })
+                            }
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
 
                 <button
                   type="button"

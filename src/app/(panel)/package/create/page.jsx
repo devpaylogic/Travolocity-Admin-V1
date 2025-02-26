@@ -25,6 +25,7 @@ const Page = () => {
     currency: "₹",
     href: "",
     isBest: false,
+    isDeal: false,
     isFeatured: true,
     isFriendly: false,
     isFamily: false,
@@ -67,7 +68,7 @@ const Page = () => {
       include: false,
       name: "Redison blue",
       address: "nashik",
-      images: ["", "", "", "", ""],
+      subImages: ["", "", "", "", ""],
       rooms: {
         type: "",
         refundable: false,
@@ -239,7 +240,7 @@ const Page = () => {
     });
 
     hotels.map((item, index) => {
-      item.images.map((image, imgIndex) => {
+      item.subImages.map((image, imgIndex) => {
         if (image && image !== "") {
           formData.append(`hotelsImage${index}_${imgIndex}`, image);
         }
@@ -636,6 +637,20 @@ const Page = () => {
                           }
                         />
                         <label className="form-label text-light">Family</label>
+                      </div>
+                      <div className="col-md-6 d-flex gap-2">
+                        <input
+                          type="checkbox"
+                          className="form-check-input"
+                          checked={generalFields.isDeal}
+                          onChange={(e) =>
+                            handlegeneralFieldsChange(
+                              "isDeal",
+                              e.target.checked
+                            )
+                          }
+                        />
+                        <label className="form-label text-light">Deal</label>
                       </div>
                     </div>
                   </div>
@@ -1038,17 +1053,18 @@ const Page = () => {
                     </div>
 
                     {/* Map through the hotel images and render FileUpload */}
-                    {hotel?.images.map((img, imgIndex) => {
+                    {hotel?.subImages.map((img, imgIndex) => {
                       return (
                         <div key={imgIndex} className="col-md-4">
                           <FileUpload
                             label={`Image ${imgIndex + 1}`}
                             fieldName={`image ${imgIndex + 1}`}
                             setFieldValue={(fieldName, value) => {
-                              const updatedImages = [...hotel?.images];
+                              const updatedImages = [...hotel?.subImages];
                               updatedImages[imgIndex] = value;
                               const updatedHotels = [...hotels];
-                              updatedHotels[hotelIndex].images = updatedImages;
+                              updatedHotels[hotelIndex].subImages =
+                                updatedImages;
                               setHotels(updatedHotels);
                             }}
                           />

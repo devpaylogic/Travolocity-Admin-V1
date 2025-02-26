@@ -26,6 +26,7 @@ const Page = ({ params }) => {
     currency: "",
     href: "",
     isBest: false,
+    isDeal: false,
     isFeatured: true,
     isFriendly: false,
     isFamily: false,
@@ -145,6 +146,7 @@ const Page = ({ params }) => {
             currency: response?.data?.currency,
             href: response?.data?.href,
             isBest: response?.data?.isBest,
+            isDeal: response?.data?.isDeal,
             isFeatured: response?.data?.isFeatured,
             isFriendly: response?.data?.isFriendly,
             isFamily: response?.data?.isFamily,
@@ -297,8 +299,8 @@ const Page = ({ params }) => {
 
     hotels?.length > 0 &&
       hotels.map((item, index) => {
-        item?.images?.length > 0 &&
-          item.images.map((image, imgIndex) => {
+        item?.subImages?.length > 0 &&
+          item.subImages.map((image, imgIndex) => {
             if (image && image !== "") {
               formData.append(`hotelsImage${index}_${imgIndex}`, image);
             }
@@ -321,9 +323,9 @@ const Page = ({ params }) => {
           { variant: "success" },
           { autoHideDuration: 500 }
         );
-        setTimeout(() => {
-          router.push("/package");
-        }, 500);
+        // setTimeout(() => {
+        //   router.push("/package");
+        // }, 500);
       }
     } catch (error) {
       setLoading(false);
@@ -677,6 +679,20 @@ const Page = ({ params }) => {
                           }
                         />
                         <label className="form-label text-light">Family</label>
+                      </div>
+                      <div className="col-md-6 d-flex gap-2">
+                        <input
+                          type="checkbox"
+                          className="form-check-input"
+                          checked={generalFields.isDeal}
+                          onChange={(e) =>
+                            handlegeneralFieldsChange(
+                              "isDeal",
+                              e.target.checked
+                            )
+                          }
+                        />
+                        <label className="form-label text-light">Deal</label>
                       </div>
                     </div>
                   </div>
@@ -1123,12 +1139,12 @@ const Page = ({ params }) => {
                     }
                   />
                 </div>
-                <div className="row align-items-end mb-4">
+                <div className="row align-items-end  mb-4">
                   <div className="col-md-10">
                     <label className="form-label text-light">Description</label>
 
                     <CustomEditor
-                      value={details}
+                      value={highlights.details}
                       onChange={(e) =>
                         setHighlights((prev) => {
                           return { ...prev, details: e };
@@ -1211,10 +1227,10 @@ const Page = ({ params }) => {
                                   label={`Image ${imgIndex + 1}`}
                                   fieldName={`image ${imgIndex + 1}`}
                                   setFieldValue={(fieldName, value) => {
-                                    const updatedImages = [...hotel?.images];
+                                    const updatedImages = [...hotel?.subImages];
                                     updatedImages[imgIndex] = value;
                                     const updatedHotels = [...hotels];
-                                    updatedHotels[hotelIndex].images =
+                                    updatedHotels[hotelIndex].subImages =
                                       updatedImages;
                                     setHotels(updatedHotels);
                                   }}
@@ -1239,10 +1255,12 @@ const Page = ({ params }) => {
                                   <button
                                     className="btn bg-danger py-3 px-1"
                                     onClick={() => {
-                                      const updatedImages = [...hotel?.images];
+                                      const updatedImages = [
+                                        ...hotel?.subImages,
+                                      ];
                                       updatedImages[imgIndex] = "";
                                       const updatedHotels = [...hotels];
-                                      updatedHotels[hotelIndex].images =
+                                      updatedHotels[hotelIndex].subImages =
                                         updatedImages;
                                       setHotels(updatedHotels);
                                     }}
@@ -1285,7 +1303,7 @@ const Page = ({ params }) => {
                         include: false,
                         name: "",
                         address: "",
-                        images: ["", "", "", "", ""],
+                        subImages: ["", "", "", "", ""],
                         rooms: {
                           type: "",
                           refundable: false,
@@ -1469,7 +1487,7 @@ const Page = ({ params }) => {
                                   <select
                                     className="form-control"
                                     name="type"
-                                    value={generalFields?.region}
+                                    value={detail?.type}
                                     onChange={(e) =>
                                       setDaysSection((prevState) => {
                                         const updatedDaysSection = [
@@ -1765,7 +1783,7 @@ const Page = ({ params }) => {
                     <label className="form-label text-light">Description</label>
 
                     <CustomEditor
-                      value={notes?.details}
+                      value={notes.details}
                       onChange={(e) =>
                         setNotes((prev) => {
                           return { ...prev, details: e };
@@ -1800,7 +1818,7 @@ const Page = ({ params }) => {
                     <label className="form-label text-light">Description</label>
 
                     <CustomEditor
-                      value={terms?.details}
+                      value={terms.details}
                       onChange={(e) =>
                         setTerms((prev) => {
                           return { ...prev, details: e };
