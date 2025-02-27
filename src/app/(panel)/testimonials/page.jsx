@@ -9,8 +9,8 @@ import DeleteModal from "../../../component/DeleteModal.jsx";
 
 const Page = () => {
   const router = useRouter();
-  const [apiUrl, setApiUrl] = useState(`experience/all`);
-  const [experiences, setExperiences] = useState([]);
+  const [apiUrl, setApiUrl] = useState(`testimonial/all`);
+  const [testimonials, setTestimonials] = useState([]);
   const [series, setSeries] = useState({
     currentPageNumber: 1,
     currentPageSize: 0,
@@ -28,16 +28,14 @@ const Page = () => {
   };
 
   const headers = [
+    { key: "avatar", label: "Avatar" },
     { key: "image", label: "Image" },
-    { key: "createdAt", label: "Date" },
     { key: "name", label: "Name" },
-    { key: "destination", label: "Destination" },
-    { key: "gallerySection.title", label: "Gallery Title" },
-    { key: "gallerySection.highlightedTitle", label: "Highlighted title" },
-    { key: "destinationSection.title", label: "Destination Title" },
-    { key: "destinationSection.highlightedTitle", label: "Highlighted title" },
-    { key: "packageSection.title", label: "Package Title" },
-    { key: "packageSection.highlightedTitle", label: "Highlighted title" },
+    { key: "designation", label: "Designation" },
+    { key: "createdAt", label: "Date" },
+    { key: "twitterLink", label: "Twitter Link" },
+    { key: "feedback", label: "Feedback" },
+    { key: "ratings", label: "Ratings" },
     { key: "status", label: "Status" },
     { key: "actions", label: "Actions" },
   ];
@@ -46,10 +44,10 @@ const Page = () => {
     <div className="container ">
       <SnackbarProvider />
       <DeleteModal
-        title="Experience"
+        title="Testimonial"
         isOpen={showDelete}
         onClose={handleCloseDeleteModal}
-        endpoint={`experience/${selectToDelete}`}
+        endpoint={`testimonial/${selectToDelete}`}
       />
       <div className="page-inner px-5">
         <div className="d-flex justify-content-between align-items-center">
@@ -78,12 +76,12 @@ const Page = () => {
             <CommonTable
               apiUrl={apiUrl}
               headers={headers}
-              setData={setExperiences}
+              setData={setTestimonials}
               // customQuery={`type=${type}&typeValue=${typeValue}&client=${client}`}
               setSeries={setSeries}
             >
-              {experiences?.length > 0 ? (
-                experiences.map((exp, index) => {
+              {testimonials?.length > 0 ? (
+                testimonials.map((test, index) => {
                   const serialNumber =
                     (series.currentPageNumber - 1) * series.currentPageSize +
                     index +
@@ -96,36 +94,32 @@ const Page = () => {
                       <td>{serialNumber}</td>
                       <td className="text-nowrap">
                         <img
-                          src={exp.image}
+                          src={test?.avatar}
                           alt=""
                           className=""
                           style={{ maxHeight: "58px", minHeight: "50px" }}
                         />
                       </td>
                       <td className="text-nowrap">
-                        {DateFormate(exp.createdAt)}
+                        <img
+                          src={test?.image}
+                          alt=""
+                          className=""
+                          style={{ maxHeight: "58px", minHeight: "50px" }}
+                        />
                       </td>
-                      <td className="text-nowrap">{exp.title}</td>
-                      <td className="text-nowrap">{exp.slug}</td>
+
+                      <td className="text-nowrap">{test?.name}</td>
+                      <td className="text-nowrap">{test?.designation}</td>
                       <td className="text-nowrap">
-                        {exp.gallerySection.title}
+                        {DateFormate(test?.createdAt)}
                       </td>
-                      <td className="text-nowrap">
-                        {exp.gallerySection.highlightedTitle}
+                      <td className="text-nowrap">{test?.twitterLink}</td>
+                      <td className="" style={{ minWidth: "270px" }}>
+                        {test?.feedback}
                       </td>
-                      <td className="text-nowrap">
-                        {exp.destinationSection.title}
-                      </td>
-                      <td className="text-nowrap">
-                        {exp.destinationSection.highlightedTitle}
-                      </td>
-                      <td className="text-nowrap">
-                        {exp.packageSection.title}
-                      </td>
-                      <td className="text-nowrap">
-                        {exp.packageSection.highlightedTitle}
-                      </td>
-                      <td className="text-nowrap">{exp.status}</td>
+                      <td className="text-nowrap">{test?.ratings}</td>
+                      <td className="text-nowrap">{test?.status}</td>
 
                       <td className="text-nowrap">
                         <div className="d-flex gap-2">
@@ -133,7 +127,7 @@ const Page = () => {
                             type="button"
                             className="btn btn-label-info"
                             onClick={async () => {
-                              router.push(`/experiences/edit/${exp._id}`);
+                              router.push(`/testimonials/edit/${test?._id}`);
                             }}
                           >
                             <i className="fa-solid fa-pen"></i>{" "}
@@ -141,7 +135,7 @@ const Page = () => {
                           <button
                             type="button"
                             className="btn btn-label-danger"
-                            onClick={() => handleShowDeleteModal(exp._id)}
+                            onClick={() => handleShowDeleteModal(test?._id)}
                           >
                             <i className="fa fa-trash"></i>
                           </button>

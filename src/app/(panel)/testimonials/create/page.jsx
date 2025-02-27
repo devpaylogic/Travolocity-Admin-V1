@@ -45,9 +45,9 @@ const Page = () => {
           { variant: "success" },
           { autoHideDuration: 500 }
         );
-        // setTimeout(() => {
-        //   router.push("/testimonial");
-        // }, 500);
+        setTimeout(() => {
+          router.push("/testimonials");
+        }, 500);
       } else {
         enqueueSnackbar(
           response.message,
@@ -77,7 +77,7 @@ const Page = () => {
             Create Testimonial
           </h2>
 
-          <Link href={"/testimonial"} className="btn btn-danger text-nowrap">
+          <Link href={"/testimonials"} className="btn btn-danger text-nowrap">
             <span className="btn-label me-2">
               <i className="fa fa-multiply"></i>
             </span>
