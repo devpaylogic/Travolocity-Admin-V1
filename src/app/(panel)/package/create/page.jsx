@@ -452,6 +452,50 @@ const Page = () => {
                     />
                   </div>
                 </div>
+
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">Flight</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={generalFields.flight}
+                      onChange={(e) =>
+                        handlegeneralFieldsChange("flight", e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">
+                      Leaving From
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={generalFields.leavingFrom}
+                      onChange={(e) =>
+                        handlegeneralFieldsChange("leavingFrom", e.target.value)
+                      }
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">Leaving On</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={generalFields.leavingOn}
+                      onChange={(e) =>
+                        handlegeneralFieldsChange("leavingOn", e.target.value)
+                      }
+                      required
+                    />
+                  </div>
+                </div>
                 <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Location</label>
@@ -505,49 +549,6 @@ const Page = () => {
                         required
                       />
                     </div>
-                  </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">Flight</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.flight}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("flight", e.target.value)
-                      }
-                    />
-                  </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">
-                      Leaving From
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.leavingFrom}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("leavingFrom", e.target.value)
-                      }
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">Leaving On</label>
-                    <input
-                      type="date"
-                      className="form-control"
-                      value={generalFields.leavingOn}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("leavingOn", e.target.value)
-                      }
-                      required
-                    />
                   </div>
                 </div>
                 <div className="col-md-2">

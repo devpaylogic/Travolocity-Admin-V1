@@ -41,8 +41,8 @@ const Page = ({ params }) => {
     leavingFrom: "",
     leavingOn: "",
     roomDetails: {
-      totalRooms: 2,
-      guestLimits: 4,
+      totalRooms: "",
+      guestLimits: "",
     },
   });
 
@@ -161,8 +161,8 @@ const Page = ({ params }) => {
             leavingFrom: response?.data?.leavingFrom,
             leavingOn: response?.data?.leavingOn,
             roomDetails: {
-              totalRooms: response?.data?.totalRooms,
-              guestLimits: response?.data?.guestLimits,
+              totalRooms: response?.data?.roomDetails?.totalRooms,
+              guestLimits: response?.data?.roomDetails?.guestLimits,
             },
           });
           setDetails({
@@ -323,9 +323,9 @@ const Page = ({ params }) => {
           { variant: "success" },
           { autoHideDuration: 500 }
         );
-        // setTimeout(() => {
-        //   router.push("/package");
-        // }, 500);
+        setTimeout(() => {
+          router.push("/package");
+        }, 500);
       }
     } catch (error) {
       setLoading(false);
@@ -356,7 +356,7 @@ const Page = ({ params }) => {
       <SnackbarProvider />
       <div className="page-inner px-5">
         <div className="d-flex justify-content-between align-items-center">
-          <h2 className="fw-semibold text-center text-light">Create Package</h2>
+          <h2 className="fw-semibold text-center text-light">Update Package</h2>
 
           <Link href={"/package"} className="btn btn-danger text-nowrap">
             <span className="btn-label me-2">
@@ -515,21 +515,8 @@ const Page = ({ params }) => {
                     />
                   </div>
                 </div>
+
                 <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">Location</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.location}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("location", e.target.value)
-                      }
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="col-md-8">
                   <div className="mb-4">
                     <label className="form-label text-light">Flight</label>
                     <input
@@ -576,6 +563,47 @@ const Page = ({ params }) => {
                       required
                     />
                   </div>
+                </div>
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">Location</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={generalFields.location}
+                      onChange={(e) =>
+                        handlegeneralFieldsChange("location", e.target.value)
+                      }
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="col-md-2">
+                  <label className="form-label text-light">Ratings</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Ratings"
+                    value={generalFields.ratings}
+                    onChange={(e) =>
+                      handlegeneralFieldsChange("ratings", e.target.value)
+                    }
+                    required
+                  />
+                </div>
+                <div className="col-md-2">
+                  <label className="form-label text-light">Reviews</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Reviews"
+                    value={generalFields.reviews}
+                    onChange={(e) =>
+                      handlegeneralFieldsChange("reviews", e.target.value)
+                    }
+                    required
+                  />
                 </div>
                 <div className="col-md-4">
                   <div className="mb-4">
@@ -1843,7 +1871,7 @@ const Page = ({ params }) => {
                       aria-hidden="true"
                     ></div>
                   )}
-                  Save Package
+                  Update Package
                 </button>
               </div>
             </form>

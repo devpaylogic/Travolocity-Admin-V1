@@ -25,10 +25,13 @@ export async function middleware(request) {
   }
 
   const lockedPaths = [
-    // "/destination",
-    // "/experiences",
-    // "/package",
-    // "/testimonials",
+    "/destination",
+    "/experiences",
+    "/package",
+    "/testimonials",
+    "/privacy-policies",
+    "/terms-of-use",
+    "/site-settings",
   ];
 
   // Check if the request is for a protected path and the user is not authenticated
