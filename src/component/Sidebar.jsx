@@ -129,7 +129,7 @@ function Sidebar() {
                   <p>Terms of use</p>
                 </Link>
               </li>
-              {/* <li
+              <li
                 className={`nav-item ${
                   isActive("/site-settings") ? "active" : ""
                 }`}
@@ -138,7 +138,7 @@ function Sidebar() {
                   <i className="fas fa-chart-pie"></i>
                   <p>Site settings</p>
                 </Link>
-              </li> */}
+              </li>
             </>
           </ul>
         </div>
