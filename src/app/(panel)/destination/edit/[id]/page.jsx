@@ -582,7 +582,7 @@ const Page = ({ params }) => {
                   onClick={() =>
                     setDestinationData((prevState) => {
                       const updatedHeroSection = [
-                        ...prevState.heroSection,
+                        ...prevState?.heroSection,
                         { title: "", description: "", image: "" },
                       ];
                       return { ...prevState, heroSection: updatedHeroSection };

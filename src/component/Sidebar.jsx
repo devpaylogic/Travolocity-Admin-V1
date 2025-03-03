@@ -63,14 +63,14 @@ function Sidebar() {
           <ul className="nav nav-secondary mt-0">
             {/* {checkpermission(adminData?.access, "blog", "list") && ( */}
             <>
-              {/* <li
+              <li
                 className={`nav-item ${isActive("/landing") ? "active" : ""}`}
               >
                 <Link href="/landing">
                   <i className="fas fa-chart-pie"></i>
                   <p>Landing Page</p>
                 </Link>
-              </li> */}
+              </li>
               <li
                 className={`nav-item ${
                   isActive("/destination") ? "active" : ""

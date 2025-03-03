@@ -22663,6 +22663,18 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
+.truncate-title {
+  display: inline-block;
+  max-width: 300px;
+  /* Set your desired width here */
+  white-space: nowrap;
+  /* Prevent the text from wrapping */
+  overflow: hidden;
+  /* Hide the overflow text */
+  text-overflow: ellipsis;
+  /* Show ellipsis when the text overflows */
+}
+
 /* #AddClient .select2-container--default .select2-selection--single {
   background-color: transparent;
   border: none;

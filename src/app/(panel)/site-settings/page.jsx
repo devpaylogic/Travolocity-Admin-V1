@@ -1,10 +1,9 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useState, useEffect } from "react";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
+import React, { useEffect, useState } from "react";
 import { APITemplate } from "../../../component/API/Template.js";
 import FileUpload from "../../../component/FileUpload.jsx";
-import CustomEditor from "../../../component/Editor.jsx";
 
 const Page = () => {
   const router = useRouter();
@@ -18,6 +17,8 @@ const Page = () => {
   const [desktopLogo, setDesktopLogo] = useState("");
   const [mobileLogo, setMobileLogo] = useState("");
   const [footerLogo, setFooterLogo] = useState("");
+  const [partnars, setPartnars] = useState(["", "", "", "", ""]);
+
   const [socialMedia, setSocialMedia] = useState({
     instagram: "",
     linkedin: "",
@@ -61,7 +62,9 @@ const Page = () => {
         setContactNumber(response.data?.contactNumber);
         setFooterDescription(response.data?.footerDescription);
         setSocialMedia(response.data?.socialMedia);
-        // setSiteStats(response.data?.siteStats);
+        setPartnars(
+          response.data?.partnars?.length > 0 && response.data?.partnars
+        );
         console.log(response.data?.siteStats);
 
         setDesktopLogo(response?.data?.desktopLogo);
@@ -98,6 +101,15 @@ const Page = () => {
     formData.append("footerLogo", footerLogo);
     formData.append("siteStats", JSON.stringify(siteStats));
     formData.append("socialMedia", JSON.stringify(socialMedia));
+    formData.append("partnars", JSON.stringify(partnars));
+
+    partnars?.length > 0 &&
+      partnars.map((item, index) => {
+        if (item && item !== "") {
+          formData.append(`partnarsImage${index}`, item);
+        }
+      });
+
     try {
       const response = await APITemplate(`settings/update`, "PUT", formData, {
         "content-type": "multipart/form-data",
@@ -557,6 +569,91 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
+
+                <div className="fs-4 fw-medium text-white mt-5 mb-4 text-nowrap">
+                  Partners{" "}
+                </div>
+                <div className="row gy-4 mb-5">
+                  {partnars?.length > 0 &&
+                    partnars.map((image, index) => {
+                      return (
+                        <div key={index} className="col-md-4">
+                          {!image ? (
+                            <div className="position-relative">
+                              <FileUpload
+                                key={index}
+                                label={`Image ${index + 1}`}
+                                fieldName={`image ${index + 1}`}
+                                setFieldValue={(fieldName, value) => {
+                                  const updatedImages = [...partnars];
+                                  updatedImages[index] = value;
+
+                                  setPartnars(updatedImages); // Directly update the state
+                                }}
+                              />
+                              {index > 4 && (
+                                <div
+                                  type="button"
+                                  className="btn btn-outline-danger position-absolute p-2"
+                                  style={{ top: "38px", right: "15px" }}
+                                  onClick={() => {
+                                    const updatedImages = partnars.filter(
+                                      (_, i) => i !== index
+                                    );
+                                    setPartnars(updatedImages);
+                                  }}
+                                >
+                                  <i className="fa-solid fa-trash text-danger fa-lg text-white"></i>
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div className="d-flex align-items-center gap-3">
+                              <img
+                                src={
+                                  typeof image === "string"
+                                    ? image
+                                    : URL.createObjectURL(image)
+                                }
+                                alt="Partnar Preview"
+                                style={{
+                                  width: "200px",
+                                  height: "100px",
+                                  objectFit: "contain",
+                                  border: "1px solid #ddd",
+                                  padding: "5px",
+                                }}
+                              />
+                              <button
+                                className="btn bg-danger py-3 px-1"
+                                onClick={() => {
+                                  const updatedImages = [...partnars];
+                                  updatedImages[index] = "";
+                                  setPartnars(updatedImages);
+                                }}
+                              >
+                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  <div>
+                    <button
+                      type="button"
+                      className="btn btn-outline-light"
+                      onClick={() =>
+                        setPartnars((prevState) => {
+                          return [...prevState, ""];
+                        })
+                      }
+                    >
+                      Add one more image
+                    </button>
+                  </div>
+                </div>
+
                 <div className="d-flex justify-content-end">
                   <button
                     type="submit"
@@ -583,67 +680,3 @@ const Page = () => {
 };
 
 export default Page;
-
-// <div className="col-md-3">
-// <label htmlFor="partners" className="form-label text-light">
-//   Partners
-// </label>
-// <input
-//   className="form-control"
-//   required
-//   id="partners"
-//   type="text"
-//   name="partners"
-//   placeholder="Enter Partners Total Count"
-//   value={siteStats?.partners}
-//   onChange={(e) =>
-//     setSiteStats({
-//       ...siteStats,
-//       partners: e.target.value,
-//     })
-//   }
-// />
-// </div>
-// <div className="col-md-3">
-// <label htmlFor="security" className="form-label text-light">
-//   Security
-// </label>
-// <input
-//   className="form-control"
-//   required
-//   id="security"
-//   type="text"
-//   name="security"
-//   placeholder="Enter Security in Percentile"
-//   value={siteStats?.security}
-//   onChange={(e) =>
-//     setSiteStats({
-//       ...siteStats,
-//       security: e.target.value,
-//     })
-//   }
-// />
-// </div>
-// <div className="col-md-3">
-// <label
-//   htmlFor="customers"
-//   className="form-label text-light"
-// >
-//   Customers
-// </label>
-// <input
-//   className="form-control"
-//   required
-//   id="customers"
-//   type="text"
-//   name="customers"
-//   placeholder="Enter Customers Total Count"
-//   value={siteStats?.customers}
-//   onChange={(e) =>
-//     setSiteStats({
-//       ...siteStats,
-//       customers: e.target.value,
-//     })
-//   }
-// />
-// </div>
