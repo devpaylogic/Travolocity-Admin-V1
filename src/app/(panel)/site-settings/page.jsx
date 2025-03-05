@@ -17,6 +17,32 @@ const Page = () => {
   const [footerLogo, setFooterLogo] = useState("");
   const [partnars, setPartnars] = useState(["", "", "", "", ""]);
 
+  const [dealsPageHero, setDealsPageHero] = useState([
+    {
+      title: "",
+      description: "",
+      image: "",
+    },
+    {
+      title: "",
+      description: "",
+      image: "",
+    },
+  ]);
+
+  const [searchPageHero, setSearchPageHero] = useState([
+    {
+      title: "",
+      description: "",
+      image: "",
+    },
+    {
+      title: "",
+      description: "",
+      image: "",
+    },
+  ]);
+
   const [socialMedia, setSocialMedia] = useState({
     instagram: "",
     linkedin: "",
@@ -48,6 +74,22 @@ const Page = () => {
     },
   ]);
 
+  const handleDealsHeroSectionChange = (index, field, value) => {
+    setDealsPageHero((prevState) => {
+      const updatedHeroSection = [...prevState];
+      updatedHeroSection[index][field] = value;
+      return updatedHeroSection;
+    });
+  };
+
+  const handleSearchHeroSectionChange = (index, field, value) => {
+    setSearchPageHero((prevState) => {
+      const updatedHeroSection = [...prevState];
+      updatedHeroSection[index][field] = value;
+      return updatedHeroSection;
+    });
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -61,6 +103,17 @@ const Page = () => {
         setSocialMedia(response.data?.socialMedia);
         setPartnars(
           response.data?.partnars?.length > 0 && response.data?.partnars
+        );
+        setDealsPageHero(
+          response.data?.dealsPageHero?.length > 0
+            ? response.data?.dealsPageHero
+            : dealsPageHero
+        );
+
+        setSearchPageHero(
+          response.data?.searchPageHero?.length > 0
+            ? response.data?.searchPageHero
+            : searchPageHero
         );
 
         setDesktopLogo(response?.data?.desktopLogo);
@@ -98,6 +151,16 @@ const Page = () => {
     formData.append("siteStats", JSON.stringify(siteStats));
     formData.append("socialMedia", JSON.stringify(socialMedia));
     formData.append("partnars", JSON.stringify(partnars));
+    formData.append("dealsPageHero", JSON.stringify(dealsPageHero));
+    formData.append("searchPageHero", JSON.stringify(searchPageHero));
+
+    dealsPageHero.map((item, index) => {
+      formData.append("dealsPageHeroImage" + index, item.image);
+    });
+
+    searchPageHero.map((item, index) => {
+      formData.append("searchPageHeroImage" + index, item.image);
+    });
 
     partnars?.length > 0 &&
       partnars.map((item, index) => {
@@ -646,6 +709,252 @@ const Page = () => {
                       }
                     >
                       Add one more image
+                    </button>
+                  </div>
+                </div>
+
+                {/*Deals Hero Section */}
+                <div className="mb-5">
+                  <h4 className="text-light fs-2 fw-semibold mb-2">
+                    Deals Hero Section
+                  </h4>
+                  {dealsPageHero?.length > 0 &&
+                    dealsPageHero.map((item, index) => (
+                      <div key={index} className="row mb-4 ps-3">
+                        <div className="col-md-4">
+                          <label className="form-label text-light">Title</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter Hero Title"
+                            value={item.title}
+                            onChange={(e) =>
+                              handleDealsHeroSectionChange(
+                                index,
+                                "title",
+                                e.target.value
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Description
+                          </label>
+                          <textarea
+                            className="form-control"
+                            placeholder="Enter Hero Description"
+                            rows="2"
+                            value={item.description}
+                            onChange={(e) =>
+                              handleDealsHeroSectionChange(
+                                index,
+                                "description",
+                                e.target.value
+                              )
+                            }
+                          ></textarea>
+                        </div>
+                        <div className="col-md-4">
+                          {!item?.image ? (
+                            <FileUpload
+                              label="Hero Image"
+                              fieldName={`Hero Image ${index + 1}`}
+                              setFieldValue={(fieldName, value) =>
+                                handleDealsHeroSectionChange(
+                                  index,
+                                  "image",
+                                  value
+                                )
+                              }
+                            />
+                          ) : (
+                            <div className="d-flex align-items-center gap-3">
+                              <img
+                                src={
+                                  typeof item?.image == "string"
+                                    ? item?.image
+                                    : URL.createObjectURL(item?.image)
+                                }
+                                alt="Document Preview"
+                                style={{
+                                  width: "200px",
+                                  height: "100px",
+                                  objectFit: "contain",
+                                  border: "1px solid #ddd",
+                                  padding: "5px",
+                                }}
+                              />
+                              <button
+                                className="btn bg-danger py-3 px-1"
+                                onClick={() => {
+                                  handleDealsHeroSectionChange(
+                                    index,
+                                    "image",
+                                    ""
+                                  );
+                                }}
+                              >
+                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="col-md-1">
+                          {index > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              onClick={() => {
+                                setDealsPageHero((prevState) => {
+                                  const updatedHeroSection = prevState.filter(
+                                    (_, i) => i !== index
+                                  );
+                                  return updatedHeroSection;
+                                });
+                              }}
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  <div className="ms-3">
+                    <button
+                      type="button"
+                      className="btn btn-outline-light "
+                      onClick={() => {
+                        setDealsPageHero((prevState) => [
+                          ...prevState,
+                          { title: "", description: "", image: "" },
+                        ]);
+                      }}
+                    >
+                      Add Hero Section
+                    </button>
+                  </div>
+                </div>
+
+                {/*Search Hero Section */}
+                <div className="mb-5">
+                  <h4 className="text-light fs-2 fw-semibold mb-2">
+                    Search Hero Section
+                  </h4>
+                  {searchPageHero?.length > 0 &&
+                    searchPageHero.map((item, index) => (
+                      <div key={index} className="row mb-4 ps-3">
+                        <div className="col-md-4">
+                          <label className="form-label text-light">Title</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter Hero Title"
+                            value={item.title}
+                            onChange={(e) =>
+                              handleSearchHeroSectionChange(
+                                index,
+                                "title",
+                                e.target.value
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Description
+                          </label>
+                          <textarea
+                            className="form-control"
+                            placeholder="Enter Hero Description"
+                            rows="2"
+                            value={item.description}
+                            onChange={(e) =>
+                              handleSearchHeroSectionChange(
+                                index,
+                                "description",
+                                e.target.value
+                              )
+                            }
+                          ></textarea>
+                        </div>
+                        <div className="col-md-4">
+                          {!item?.image ? (
+                            <FileUpload
+                              label="Hero Image"
+                              fieldName={`Hero Image ${index + 1}`}
+                              setFieldValue={(fieldName, value) =>
+                                handleSearchHeroSectionChange(
+                                  index,
+                                  "image",
+                                  value
+                                )
+                              }
+                            />
+                          ) : (
+                            <div className="d-flex align-items-center gap-3">
+                              <img
+                                src={
+                                  typeof item?.image == "string"
+                                    ? item?.image
+                                    : URL.createObjectURL(item?.image)
+                                }
+                                alt="Document Preview"
+                                style={{
+                                  width: "200px",
+                                  height: "100px",
+                                  objectFit: "contain",
+                                  border: "1px solid #ddd",
+                                  padding: "5px",
+                                }}
+                              />
+                              <button
+                                className="btn bg-danger py-3 px-1"
+                                onClick={() => {
+                                  handleSearchHeroSectionChange(
+                                    index,
+                                    "image",
+                                    ""
+                                  );
+                                }}
+                              >
+                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="col-md-1">
+                          {index > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              onClick={() => {
+                                setSearchPageHero((prevState) => {
+                                  const updatedHeroSection = prevState.filter(
+                                    (_, i) => i !== index
+                                  );
+                                  return updatedHeroSection;
+                                });
+                              }}
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  <div className="ms-3">
+                    <button
+                      type="button"
+                      className="btn btn-outline-light "
+                      onClick={() => {
+                        setSearchPageHero((prevState) => [
+                          ...prevState,
+                          { title: "", description: "", image: "" },
+                        ]);
+                      }}
+                    >
+                      Add Hero Section
                     </button>
                   </div>
                 </div>
