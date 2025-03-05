@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import { APITemplate } from "./API/Template";
 
-export default function CustomEditor({ value, onChange }) {
+export default function CustomEditor({ height = 200, value, onChange }) {
   const editorRef = useRef(null);
 
   const log = () => {
@@ -21,7 +21,7 @@ export default function CustomEditor({ value, onChange }) {
         onInit={(_evt, editor) => (editorRef.current = editor)}
         initialValue="<p>This is the initial content of the editor.</p>"
         init={{
-          height: 200,
+          height: height,
           menubar: true,
           plugins: [
             "advlist",

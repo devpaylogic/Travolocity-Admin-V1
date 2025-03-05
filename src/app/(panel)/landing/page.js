@@ -1,12 +1,10 @@
 "use client";
-import { useRouter } from "next/navigation";
-import React, { useState, useEffect, useRef } from "react";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
+import React, { useEffect, useRef, useState } from "react";
 import { APITemplate } from "../../../component/API/Template.js";
 import FileUpload from "../../../component/FileUpload.jsx";
 
 const Page = () => {
-  const router = useRouter();
   const dropdownRefs = [useRef(0), useRef(1), useRef(2)];
   const [loading, setLoading] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -124,7 +122,6 @@ const Page = () => {
     try {
       const response = await APITemplate("destination/all", "POST");
       if (response.success == true) {
-        console.log(response.data);
         setDestinations(response.data);
       }
     } catch (error) {
@@ -136,7 +133,6 @@ const Page = () => {
     try {
       const response = await APITemplate("package/all", "POST");
       if (response.success == true) {
-        console.log(response.data);
         setPackages(response.data);
       }
     } catch (error) {
@@ -148,7 +144,6 @@ const Page = () => {
     const fetchData = async () => {
       try {
         const response = await APITemplate(`landing/all`, "GET");
-        console.log("Fetched LandingData:", response.data);
         setHeroSection(
           response.data?.heroSection?.length > 0
             ? response.data?.heroSection
@@ -220,7 +215,7 @@ const Page = () => {
           { autoHideDuration: 500 }
         );
         setTimeout(() => {
-          router.push("/landing");
+          window.location.reload();
         }, 500);
       } else {
         enqueueSnackbar(

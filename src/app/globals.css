@@ -22675,6 +22675,35 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   /* Show ellipsis when the text overflows */
 }
 
+
+
+.truncate-paragraph-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  /* Limit to 1 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.truncate-paragraph-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  /* Limit to 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.truncate-paragraph-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* Limit to 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* #AddClient .select2-container--default .select2-selection--single {
   background-color: transparent;
   border: none;

@@ -1,13 +1,12 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useState, useEffect } from "react";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
+import React, { useEffect, useState } from "react";
 import { APITemplate } from "../../../component/API/Template.js";
-import FileUpload from "../../../component/FileUpload.jsx";
 import CustomEditor from "../../../component/Editor.jsx";
+import FileUpload from "../../../component/FileUpload.jsx";
 
 const Page = () => {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [name, setName] = useState("");
   const [image, setImage] = useState("");
@@ -17,7 +16,6 @@ const Page = () => {
     const fetchData = async () => {
       try {
         const response = await APITemplate(`privacy/all`, "GET");
-        console.log("Fetched privacies:", response.data);
         setName(response.data?.title);
         setImage(response.data?.bannerImage);
         setDescription(response.data?.description);
@@ -49,7 +47,7 @@ const Page = () => {
           { autoHideDuration: 500 }
         );
         setTimeout(() => {
-          router.push("/privacy-policies");
+          window.location.reload();
         }, 500);
       } else {
         enqueueSnackbar(
@@ -87,7 +85,7 @@ const Page = () => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
-              <div className="row gy-4 mb-4">
+              <div className="row gy-4 mb-5">
                 <div className="col-md-8">
                   <label htmlFor="name" className="form-label text-light">
                     Title
@@ -103,17 +101,6 @@ const Page = () => {
                     onChange={(e) => setName(e.target.value)}
                   />
                 </div>
-
-                <div className="col-md-8">
-                  <label htmlFor="slug" className="form-label text-light">
-                    Description
-                  </label>
-                  <CustomEditor
-                    value={description}
-                    onChange={(e) => setDescription(e)}
-                  />
-                </div>
-
                 <div className="col-md-4">
                   {!image ? (
                     <FileUpload
@@ -155,6 +142,16 @@ const Page = () => {
                       </div>
                     </div>
                   )}
+                </div>
+                <div className="col-md-12">
+                  <label htmlFor="slug" className="form-label text-light">
+                    Description
+                  </label>
+                  <CustomEditor
+                    height={800}
+                    value={description}
+                    onChange={(e) => setDescription(e)}
+                  />
                 </div>
               </div>
 

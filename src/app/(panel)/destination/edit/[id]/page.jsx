@@ -67,7 +67,6 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`destination/${id}`, "GET");
-          console.log("Fetched destination:", response.data);
           setDestinationData({
             name: response?.data?.name,
             slug: response?.data?.slug,
@@ -122,7 +121,7 @@ const Page = ({ params }) => {
         }
       });
 
-    destinationData?.aboutSection?.length > 0 &&
+    destinationData?.aboutSection?.subImages?.length > 0 &&
       destinationData?.aboutSection?.subImages.map((item, index) => {
         if (item && item !== "") {
           formData.append(`aboutSectionImage${index}`, item);
@@ -195,7 +194,7 @@ const Page = ({ params }) => {
       <div className="page-inner px-5">
         <div className="d-flex justify-content-between align-items-center">
           <h2 className="fw-semibold text-center text-light">
-            Create Destination
+            Update Destination
           </h2>
 
           <Link href={"/destination"} className="btn btn-danger text-nowrap">
@@ -366,7 +365,10 @@ const Page = ({ params }) => {
                             <input
                               type="checkbox"
                               className="form-check-input"
-                              checked={selectedExperiences.includes(exp._id)}
+                              checked={
+                                selectedExperiences?.length > 0 &&
+                                selectedExperiences.includes(exp._id)
+                              }
                               onChange={(e) => {
                                 if (e.target.checked) {
                                   setSelectedExperiences((prev) => [
@@ -660,51 +662,19 @@ const Page = ({ params }) => {
                 <div className="mb-3">
                   <h6 className="text-light">Sub Images</h6>
                   <div className="row gy-3">
-                    {destinationData?.aboutSection?.subImages.map(
-                      (image, index) => (
-                        <div key={index} className="col-md-4">
-                          {!image ? (
-                            <FileUpload
-                              label={`SubImage ${index + 1}`}
-                              fieldName={`SubImage ${index + 1}`}
-                              setFieldValue={(fieldName, value) => {
-                                const updatedSubImages = [
-                                  ...destinationData.aboutSection.subImages,
-                                ];
-                                updatedSubImages[index] = value;
-                                setDestinationData({
-                                  ...destinationData,
-                                  aboutSection: {
-                                    ...destinationData.aboutSection,
-                                    subImages: updatedSubImages,
-                                  },
-                                });
-                              }}
-                            />
-                          ) : (
-                            <div className="d-flex align-items-center gap-3">
-                              <img
-                                src={
-                                  typeof image == "string"
-                                    ? image
-                                    : URL.createObjectURL(image)
-                                }
-                                alt="Document Preview"
-                                style={{
-                                  width: "200px",
-                                  height: "100px",
-                                  objectFit: "contain",
-                                  border: "1px solid #ddd",
-                                  padding: "5px",
-                                }}
-                              />
-                              <button
-                                className="btn bg-danger py-3 px-1"
-                                onClick={() => {
+                    {destinationData?.aboutSection?.subImages?.length > 0 &&
+                      destinationData?.aboutSection?.subImages.map(
+                        (image, index) => (
+                          <div key={index} className="col-md-4">
+                            {!image ? (
+                              <FileUpload
+                                label={`SubImage ${index + 1}`}
+                                fieldName={`SubImage ${index + 1}`}
+                                setFieldValue={(fieldName, value) => {
                                   const updatedSubImages = [
                                     ...destinationData.aboutSection.subImages,
                                   ];
-                                  updatedSubImages[index] = "";
+                                  updatedSubImages[index] = value;
                                   setDestinationData({
                                     ...destinationData,
                                     aboutSection: {
@@ -713,14 +683,47 @@ const Page = ({ params }) => {
                                     },
                                   });
                                 }}
-                              >
-                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      )
-                    )}
+                              />
+                            ) : (
+                              <div className="d-flex align-items-center gap-3">
+                                <img
+                                  src={
+                                    typeof image == "string"
+                                      ? image
+                                      : URL.createObjectURL(image)
+                                  }
+                                  alt="Document Preview"
+                                  style={{
+                                    width: "200px",
+                                    height: "100px",
+                                    objectFit: "contain",
+                                    border: "1px solid #ddd",
+                                    padding: "5px",
+                                  }}
+                                />
+                                <button
+                                  className="btn bg-danger py-3 px-1"
+                                  onClick={() => {
+                                    const updatedSubImages = [
+                                      ...destinationData.aboutSection.subImages,
+                                    ];
+                                    updatedSubImages[index] = "";
+                                    setDestinationData({
+                                      ...destinationData,
+                                      aboutSection: {
+                                        ...destinationData.aboutSection,
+                                        subImages: updatedSubImages,
+                                      },
+                                    });
+                                  }}
+                                >
+                                  <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )
+                      )}
                   </div>
                 </div>
               </div>

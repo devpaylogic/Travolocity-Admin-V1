@@ -1,12 +1,10 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
 import React, { useEffect, useState } from "react";
 import { APITemplate } from "../../../component/API/Template.js";
 import FileUpload from "../../../component/FileUpload.jsx";
 
 const Page = () => {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [siteName, setSiteName] = useState("");
   const [email, setEmail] = useState("");
@@ -54,7 +52,6 @@ const Page = () => {
     const fetchData = async () => {
       try {
         const response = await APITemplate(`settings/all`, "GET");
-        console.log("Fetched settings:", response.data);
         setSiteName(response.data?.siteName);
         setEmail(response.data?.email);
         setAddress(response.data?.address);
@@ -65,7 +62,6 @@ const Page = () => {
         setPartnars(
           response.data?.partnars?.length > 0 && response.data?.partnars
         );
-        console.log(response.data?.siteStats);
 
         setDesktopLogo(response?.data?.desktopLogo);
         setMobileLogo(response?.data?.mobileLogo);
@@ -122,7 +118,7 @@ const Page = () => {
           { autoHideDuration: 500 }
         );
         setTimeout(() => {
-          router.push("/site-settings");
+          window.location.reload();
         }, 500);
       } else {
         enqueueSnackbar(

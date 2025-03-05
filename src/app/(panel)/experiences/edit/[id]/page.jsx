@@ -1,14 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
 import { enqueueSnackbar, SnackbarProvider } from "notistack";
-import FileUpload from "../../../../../component/FileUpload";
+import React, { useEffect, useState } from "react";
 import { APITemplate } from "../../../../../component/API/Template";
+import FileUpload from "../../../../../component/FileUpload";
 
 const Page = ({ params }) => {
   const { id } = params;
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
@@ -54,7 +52,6 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`experience/${id}`, "GET");
-          console.log("Fetched experience:", response.data);
           setTitle(response.data?.title);
           setSlug(response.data?.slug);
           setImage(response.data?.image);
@@ -82,8 +79,6 @@ const Page = ({ params }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // console.log(title);
-
     if (
       !slug ||
       !title ||
@@ -137,9 +132,7 @@ const Page = ({ params }) => {
           { variant: "success" },
           { autoHideDuration: 500 }
         );
-        setTimeout(() => {
-          router.push("/experiences");
-        }, 500);
+        window.location.reload();
       } else {
         setLoading(false);
         enqueueSnackbar(
@@ -426,9 +419,7 @@ const Page = ({ params }) => {
                                 const updatedImages = [
                                   ...gallerySection.images,
                                 ];
-
                                 updatedImages[index] = value;
-
                                 setGallerySection((prevState) => {
                                   return {
                                     ...prevState,
@@ -462,6 +453,7 @@ const Page = ({ params }) => {
                                   ];
                                   updatedImages[index] = "";
                                   const updatedGallery = {
+                                    ...gallerySection,
                                     images: [...updatedImages],
                                   };
                                   setGallerySection(updatedGallery);

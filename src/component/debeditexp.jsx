@@ -54,7 +54,6 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`experience/${id}`, "GET");
-          console.log("Fetched experience:", response.data);
           setTitle(response.data?.title);
           setSlug(response.data?.slug);
           setImage(response.data?.image);
@@ -82,7 +81,6 @@ const Page = ({ params }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // console.log(title);
 
     if (
       !slug ||
@@ -430,7 +428,6 @@ const Page = ({ params }) => {
                                 const updatedGallery = {
                                   images: [...updatedImages],
                                 };
-                                console.log(updatedGallery);
 
                                 setGallerySection((prevState) => {
                                   return {

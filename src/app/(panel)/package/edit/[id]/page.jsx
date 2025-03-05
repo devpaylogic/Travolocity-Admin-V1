@@ -135,7 +135,6 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`package/${id}`, "GET");
-          console.log("Fetched package:", response.data);
           setGeneralFields({
             region: response?.data?.region,
             title: response?.data?.title,
@@ -199,7 +198,6 @@ const Page = ({ params }) => {
     try {
       const response = await APITemplate("experience/all", "POST");
       if (response.success == true) {
-        console.log(response.data);
         setExperiences(response.data);
       }
     } catch (error) {
@@ -211,7 +209,6 @@ const Page = ({ params }) => {
     try {
       const response = await APITemplate("destination/all", "POST");
       if (response.success == true) {
-        console.log(response.data);
         setDestinations(response.data);
       }
     } catch (error) {

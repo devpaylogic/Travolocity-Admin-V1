@@ -23,7 +23,6 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`testimonial/${id}`, "GET");
-          console.log("Fetched testimonial:", response.data);
           setName(response.data?.name);
           setRatings(response.data?.ratings);
           setImage(response.data?.image);

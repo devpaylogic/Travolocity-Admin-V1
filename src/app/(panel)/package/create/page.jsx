@@ -141,7 +141,6 @@ const Page = () => {
     try {
       const response = await APITemplate("experience/all", "POST");
       if (response.success == true) {
-        console.log(response.data);
         setExperiences(response.data);
       }
     } catch (error) {
@@ -153,7 +152,6 @@ const Page = () => {
     try {
       const response = await APITemplate("destination/all", "POST");
       if (response.success == true) {
-        console.log(response.data);
         setDestinations(response.data);
       }
     } catch (error) {

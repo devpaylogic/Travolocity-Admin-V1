@@ -59,7 +59,6 @@ const Page = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // console.log(title);
 
     if (
       !slug ||
@@ -111,7 +110,6 @@ const Page = () => {
           "content-type": "multipart/form-data",
         }
       );
-      console.log("===response===", response);
 
       if (response.success) {
         setLoading(false);

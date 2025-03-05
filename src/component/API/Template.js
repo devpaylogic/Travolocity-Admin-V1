@@ -28,6 +28,11 @@ export const APITemplate = async (url, method, data = {}, headers = {}) => {
     return response.data;
   } catch (error) {
     console.error("API Request Failed:", error.response || error.message);
+    if (error.status === 401) {
+      setTimeout(() => {
+        window.location.href = "/login";
+      }, 1000);
+    }
     return {
       success: false,
       message: error.response?.data?.message || error.message,

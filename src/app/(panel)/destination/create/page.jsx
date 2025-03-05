@@ -148,7 +148,9 @@ const Page = () => {
   };
 
   useEffect(() => {
-    const createSlug = destinationData?.name.replace(/\s+/g, "-").toLowerCase();
+    const createSlug = destinationData?.name
+      ?.replace(/\s+/g, "-")
+      .toLowerCase();
     setDestinationData((prev) => ({ ...prev, slug: createSlug }));
     getAllExperiences();
   }, [destinationData.name]);
@@ -408,95 +410,96 @@ const Page = () => {
               {/* Hero Section */}
               <div className="my-5">
                 <h4 className="text-light fw-semibold">Hero Section</h4>
-                {destinationData?.heroSection.map((item, index) => (
-                  <div key={index} className="row mb-4">
-                    <div className="col-md-4">
-                      <label className="form-label text-light">Title</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        name={`title ${index + 1}`}
-                        placeholder="Enter Hero Title"
-                        required
-                        value={item.title}
-                        onChange={(e) => {
-                          const updatedHeroSection = [
-                            ...destinationData.heroSection,
-                          ]; // Copy the current heroSection array
-                          updatedHeroSection[index].title = e.target.value; // Update the title at the specific index
+                {destinationData?.heroSection?.length > 0 &&
+                  destinationData?.heroSection.map((item, index) => (
+                    <div key={index} className="row mb-4">
+                      <div className="col-md-4">
+                        <label className="form-label text-light">Title</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          name={`title ${index + 1}`}
+                          placeholder="Enter Hero Title"
+                          required
+                          value={item.title}
+                          onChange={(e) => {
+                            const updatedHeroSection = [
+                              ...destinationData.heroSection,
+                            ]; // Copy the current heroSection array
+                            updatedHeroSection[index].title = e.target.value; // Update the title at the specific index
 
-                          setDestinationData({
-                            ...destinationData,
-                            heroSection: updatedHeroSection, // Update the heroSection in the destinationData
-                          });
-                        }}
-                      />
-                    </div>
-                    <div className="col-md-4">
-                      <label className="form-label text-light">
-                        Description
-                      </label>
-                      <textarea
-                        className="form-control"
-                        name={`description ${index + 1}`}
-                        placeholder="Enter Hero Description"
-                        rows="2"
-                        required
-                        value={item.description}
-                        onChange={(e) => {
-                          const updatedHeroSection = [
-                            ...destinationData.heroSection,
-                          ]; // Copy the current heroSection array
-                          updatedHeroSection[index].description =
-                            e.target.value; // Update the title at the specific index
+                            setDestinationData({
+                              ...destinationData,
+                              heroSection: updatedHeroSection, // Update the heroSection in the destinationData
+                            });
+                          }}
+                        />
+                      </div>
+                      <div className="col-md-4">
+                        <label className="form-label text-light">
+                          Description
+                        </label>
+                        <textarea
+                          className="form-control"
+                          name={`description ${index + 1}`}
+                          placeholder="Enter Hero Description"
+                          rows="2"
+                          required
+                          value={item.description}
+                          onChange={(e) => {
+                            const updatedHeroSection = [
+                              ...destinationData.heroSection,
+                            ]; // Copy the current heroSection array
+                            updatedHeroSection[index].description =
+                              e.target.value; // Update the title at the specific index
 
-                          setDestinationData({
-                            ...destinationData,
-                            heroSection: updatedHeroSection, // Update the heroSection in the destinationData
-                          });
-                        }}
-                      ></textarea>
-                    </div>{" "}
-                    <div className="col-md-4">
-                      <FileUpload
-                        label="Hero image"
-                        fieldName={`Hero image ${index + 1}`}
-                        setFieldValue={(fieldName, value) => {
-                          const updatedHeroSection = [
-                            ...destinationData.heroSection,
-                          ];
-                          updatedHeroSection[index].image = value;
-                          setDestinationData({
-                            ...destinationData,
-                            heroSection: updatedHeroSection,
-                          });
-                        }}
-                      />
+                            setDestinationData({
+                              ...destinationData,
+                              heroSection: updatedHeroSection, // Update the heroSection in the destinationData
+                            });
+                          }}
+                        ></textarea>
+                      </div>{" "}
+                      <div className="col-md-4">
+                        <FileUpload
+                          label="Hero image"
+                          fieldName={`Hero image ${index + 1}`}
+                          setFieldValue={(fieldName, value) => {
+                            const updatedHeroSection = [
+                              ...destinationData.heroSection,
+                            ];
+                            updatedHeroSection[index].image = value;
+                            setDestinationData({
+                              ...destinationData,
+                              heroSection: updatedHeroSection,
+                            });
+                          }}
+                        />
+                      </div>
+                      <div className="col-md-1">
+                        {index > 0 && (
+                          <button
+                            type="button"
+                            className="btn btn-danger"
+                            onClick={() =>
+                              setDestinationData((prevState) => {
+                                const updatedHeroSection =
+                                  prevState.heroSection.filter(
+                                    (_, i) => i !== index
+                                  );
+                                return {
+                                  ...prevState,
+                                  heroSection: updatedHeroSection,
+                                };
+                              })
+                            }
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    <div className="col-md-1">
-                      {index > 0 && (
-                        <button
-                          type="button"
-                          className="btn btn-danger"
-                          onClick={() =>
-                            setDestinationData((prevState) => {
-                              const updatedHeroSection =
-                                prevState.heroSection.filter(
-                                  (_, i) => i !== index
-                                );
-                              return {
-                                ...prevState,
-                                heroSection: updatedHeroSection,
-                              };
-                            })
-                          }
-                        >
-                          Remove
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                  ))}
 
                 <button
                   type="button"
@@ -504,7 +507,7 @@ const Page = () => {
                   onClick={() =>
                     setDestinationData((prevState) => {
                       const updatedHeroSection = [
-                        ...prevState.heroSection,
+                        ...prevState?.heroSection,
                         { title: "", description: "", image: "" },
                       ];
                       return { ...prevState, heroSection: updatedHeroSection };
@@ -741,17 +744,13 @@ const Page = () => {
                             const updatedReviewsSection = [
                               ...prevState.reviewsSection,
                             ];
+
                             if (updatedReviewsSection[index]) {
-                              const updatedImages = [
-                                ...updatedReviewsSection[index].images,
-                                "",
-                              ];
-                              updatedReviewsSection[index].images =
-                                updatedImages;
+                              updatedReviewsSection[index].images.push(""); // Add one more empty image slot
                             }
 
                             return {
-                              ...(prevState?.reviewsSection || []),
+                              ...prevState,
                               reviewsSection: updatedReviewsSection,
                             };
                           })

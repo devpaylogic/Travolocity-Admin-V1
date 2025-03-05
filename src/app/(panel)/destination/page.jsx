@@ -4,6 +4,7 @@ import { SnackbarProvider } from "notistack";
 import CommonTable from "../../../component/CommonTable.jsx";
 import { DateFormate } from "../../../component/global";
 import { useState } from "react";
+import parse from "html-react-parser";
 import { useRouter } from "next/navigation.js";
 import DeleteModal from "../../../component/DeleteModal.jsx";
 
@@ -105,7 +106,9 @@ const Page = () => {
                         {dest?.heroSection[0].description}
                       </td>
                       <td>{dest?.aboutSection.title}</td>
-                      <td>{dest?.aboutSection.description.slice(0, 40)}</td>
+                      <td className="text-nowrap truncate-title ">
+                        {parse(dest?.aboutSection.description)}
+                      </td>
                       <td>
                         <div
                           className={`badge border-0 text-uppercase ${
