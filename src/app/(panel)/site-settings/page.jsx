@@ -15,6 +15,8 @@ const Page = () => {
   const [desktopLogo, setDesktopLogo] = useState("");
   const [mobileLogo, setMobileLogo] = useState("");
   const [footerLogo, setFooterLogo] = useState("");
+  const [footerBackImage, setFooterBackImage] = useState("");
+  const [funSectionBackImage, setFunSectionBackImage] = useState("");
   const [partnars, setPartnars] = useState(["", "", "", "", ""]);
 
   const [dealsPageHero, setDealsPageHero] = useState([
@@ -119,6 +121,8 @@ const Page = () => {
         setDesktopLogo(response?.data?.desktopLogo);
         setMobileLogo(response?.data?.mobileLogo);
         setFooterLogo(response?.data?.footerLogo);
+        setFooterBackImage(response?.data?.footerBackImage);
+        setFunSectionBackImage(response?.data?.funSectionBackImage);
       } catch (error) {
         console.error("Error fetching settings:", error);
       }
@@ -148,6 +152,8 @@ const Page = () => {
     formData.append("desktopLogo", desktopLogo);
     formData.append("mobileLogo", mobileLogo);
     formData.append("footerLogo", footerLogo);
+    formData.append("footerBackImage", footerBackImage);
+    formData.append("funSectionBackImage", funSectionBackImage);
     formData.append("siteStats", JSON.stringify(siteStats));
     formData.append("socialMedia", JSON.stringify(socialMedia));
     formData.append("partnars", JSON.stringify(partnars));
@@ -435,6 +441,98 @@ const Page = () => {
                             className="btn bg-danger py-3 px-1"
                             onClick={() => {
                               setFooterLogo(null);
+                            }}
+                          >
+                            <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="col-md-4">
+                    {!footerBackImage ? (
+                      <FileUpload
+                        label="Footer Back Image"
+                        fieldName={`footerBackImage`}
+                        setFieldValue={(fieldName, value) => {
+                          setFooterBackImage(value);
+                        }}
+                      />
+                    ) : (
+                      <div className="">
+                        <label
+                          htmlFor="footerBackImage"
+                          className="form-label text-light"
+                        >
+                          Footer Back Image
+                        </label>
+                        <div className="d-flex align-items-center gap-3 mt-1">
+                          <img
+                            src={
+                              typeof footerBackImage == "string"
+                                ? footerBackImage
+                                : URL.createObjectURL(footerBackImage)
+                            }
+                            alt="Footer Back Preview"
+                            style={{
+                              width: "200px",
+                              height: "100px",
+                              objectFit: "contain",
+                              border: "1px solid #ddd",
+                              padding: "5px",
+                            }}
+                          />
+                          <button
+                            className="btn bg-danger py-3 px-1"
+                            onClick={() => {
+                              setFooterBackImage(null);
+                            }}
+                          >
+                            <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="col-md-4">
+                    {!funSectionBackImage ? (
+                      <FileUpload
+                        label="Fun Section Back Image"
+                        fieldName={`funSectionBackImage`}
+                        setFieldValue={(fieldName, value) => {
+                          setFunSectionBackImage(value);
+                        }}
+                      />
+                    ) : (
+                      <div className="">
+                        <label
+                          htmlFor="funSectionBackImage"
+                          className="form-label text-light"
+                        >
+                          Fun Back Image
+                        </label>
+                        <div className="d-flex align-items-center gap-3 mt-1">
+                          <img
+                            src={
+                              typeof funSectionBackImage == "string"
+                                ? funSectionBackImage
+                                : URL.createObjectURL(funSectionBackImage)
+                            }
+                            alt="Fun Section Back Preview"
+                            style={{
+                              width: "200px",
+                              height: "100px",
+                              objectFit: "contain",
+                              border: "1px solid #ddd",
+                              padding: "5px",
+                            }}
+                          />
+                          <button
+                            className="btn bg-danger py-3 px-1"
+                            onClick={() => {
+                              setFunSectionBackImage(null);
                             }}
                           >
                             <i className="fa-solid fa-trash fa-lg text-white p-2"></i>

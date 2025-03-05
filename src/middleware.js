@@ -18,10 +18,10 @@ export async function middleware(request) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
   if (request.nextUrl.pathname === "/" && session) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/landing", request.url));
   }
   if (request.nextUrl.pathname === "/login" && session) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/landing", request.url));
   }
 
   const lockedPaths = [
