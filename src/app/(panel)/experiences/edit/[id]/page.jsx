@@ -11,6 +11,13 @@ const Page = ({ params }) => {
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [image, setImage] = useState("");
+  const [seo, setSeo] = useState({
+    seoTitle: "",
+    pageTitle: "",
+    seoKeywords: "",
+    canonicalUrl: "",
+    seoDescription: "",
+  });
 
   const [heroSection, setHeroSection] = useState([
     {
@@ -52,6 +59,7 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`experience/${id}`, "GET");
+          setSeo(response.data?.seo);
           setTitle(response.data?.title);
           setSlug(response.data?.slug);
           setImage(response.data?.image);
@@ -83,6 +91,9 @@ const Page = ({ params }) => {
       !slug ||
       !title ||
       !image ||
+      !seo?.pageTitle ||
+      !seo?.seoTitle ||
+      !seo?.canonicalUrl ||
       !heroSection ||
       !gallerySection?.title ||
       !gallerySection?.highlightedTitle ||
@@ -103,6 +114,7 @@ const Page = ({ params }) => {
     const formData = new FormData();
     formData.append("title", title);
     formData.append("slug", slug);
+    formData.append("seo", JSON.stringify(seo));
     formData.append("heroSection", JSON.stringify(heroSection));
     formData.append("gallerySection", JSON.stringify(gallerySection));
     formData.append("destinationSection", JSON.stringify(destinationSection));
@@ -176,6 +188,82 @@ const Page = ({ params }) => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
+              <div className="row gy-3 mb-5 justify-content-center">
+                <div className="fs-4 fw-medium text-white text-nowrap">
+                  SEO Details
+                </div>
+                <div className="col-md-6">
+                  <div className="d-flex flex-column gap-2 w-100">
+                    <div className="fs-5 w-250 text-nowrap">Page Title</div>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter Page Title"
+                      value={seo?.pageTitle}
+                      onChange={(e) =>
+                        setSeo({ ...seo, pageTitle: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="d-flex flex-column gap-2 w-100">
+                    <div className="fs-5 w-250 text-nowrap">Seo Title</div>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter SEO Title"
+                      value={seo?.seoTitle}
+                      onChange={(e) =>
+                        setSeo({ ...seo, seoTitle: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-12">
+                  <div className="d-flex flex-column gap-2 w-100">
+                    <div className="fs-5 w-250 text-nowrap">Canonical Url</div>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter Canonical URL"
+                      value={seo?.canonicalUrl}
+                      onChange={(e) =>
+                        setSeo({ ...seo, canonicalUrl: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="d-flex flex-column gap-2 w-100">
+                    <div className="fs-5 w-250 text-nowrap">Seo Keywords</div>
+                    <textarea
+                      className="form-control"
+                      placeholder="Enter SEO Keywords"
+                      value={seo?.seoKeywords}
+                      onChange={(e) =>
+                        setSeo({ ...seo, seoKeywords: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="d-flex flex-column gap-2 w-100">
+                    <div className="fs-5 w-250 text-nowrap">
+                      Seo Description
+                    </div>
+                    <textarea
+                      className="form-control"
+                      placeholder="Enter SEO Description"
+                      value={seo?.seoDescription}
+                      onChange={(e) =>
+                        setSeo({ ...seo, seoDescription: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="row gy-3 align-items-center mb-4">
                 <div className="col-md-4">
                   <label className="form-label text-light">Title</label>
