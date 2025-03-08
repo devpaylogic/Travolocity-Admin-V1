@@ -69,9 +69,9 @@ const Page = () => {
     setLoading(true);
 
     if (
-      !seo?.pageTitle ||
-      !seo?.seoTitle ||
-      !seo?.canonicalUrl ||
+      // !seo?.pageTitle ||
+      // !seo?.seoTitle ||
+      // !seo?.canonicalUrl ||
       !slug ||
       !title ||
       !image ||

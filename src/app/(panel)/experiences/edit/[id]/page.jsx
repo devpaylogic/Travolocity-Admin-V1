@@ -93,9 +93,9 @@ const Page = ({ params }) => {
       !slug ||
       !title ||
       !image ||
-      !seo?.pageTitle ||
-      !seo?.seoTitle ||
-      !seo?.canonicalUrl ||
+      // !seo?.pageTitle ||
+      // !seo?.seoTitle ||
+      // !seo?.canonicalUrl ||
       !heroSection ||
       !gallerySection?.title ||
       !gallerySection?.highlightedTitle ||

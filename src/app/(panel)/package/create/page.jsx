@@ -202,9 +202,9 @@ const Page = () => {
     setLoading(true);
 
     if (
-      !seo?.pageTitle ||
-      !seo?.seoTitle ||
-      !seo?.canonicalUrl ||
+      // !seo?.pageTitle ||
+      // !seo?.seoTitle ||
+      // !seo?.canonicalUrl ||
       !generalFields?.title ||
       !generalFields?.highlightedTitle ||
       !generalFields?.location ||
