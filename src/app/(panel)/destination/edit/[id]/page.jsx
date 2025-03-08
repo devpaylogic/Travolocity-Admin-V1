@@ -75,7 +75,9 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`destination/${id}`, "GET");
-          setSeo(response?.data?.seo);
+          if (response.data?.seo) {
+            setSeo(response.data?.seo);
+          }
           setDestinationData({
             name: response?.data?.name,
             slug: response?.data?.slug,

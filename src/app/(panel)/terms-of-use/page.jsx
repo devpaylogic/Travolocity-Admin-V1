@@ -22,7 +22,11 @@ const Page = () => {
     const fetchData = async () => {
       try {
         const response = await APITemplate(`terms/all`, "GET");
-        setSeo(response.data?.seo);
+        if (response.data?.seo) {
+          if (response.data?.seo) {
+            setSeo(response.data?.seo);
+          }
+        }
         setName(response.data?.title);
         setImage(response.data?.bannerImage);
         setDescription(response.data?.description);

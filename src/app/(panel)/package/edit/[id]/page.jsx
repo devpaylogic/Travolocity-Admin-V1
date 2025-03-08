@@ -142,7 +142,9 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`package/${id}`, "GET");
-          setSeo(response.data?.seo);
+          if (response.data?.seo) {
+            setSeo(response.data?.seo);
+          }
           setGeneralFields({
             region: response?.data?.region,
             title: response?.data?.title,

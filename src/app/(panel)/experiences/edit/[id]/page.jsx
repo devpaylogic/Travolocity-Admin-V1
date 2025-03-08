@@ -59,7 +59,9 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`experience/${id}`, "GET");
-          setSeo(response.data?.seo);
+          if (response.data?.seo) {
+            setSeo(response.data?.seo);
+          }
           setTitle(response.data?.title);
           setSlug(response.data?.slug);
           setImage(response.data?.image);

@@ -130,7 +130,9 @@ const Page = () => {
         setFooterLogo(response?.data?.footerLogo);
         setFooterBackImage(response?.data?.footerBackImage);
         setFunSectionBackImage(response?.data?.funSectionBackImage);
-        setSeo(response?.data?.seo);
+        if (response.data?.seo) {
+          setSeo(response.data?.seo);
+        }
       } catch (error) {
         console.error("Error fetching settings:", error);
       }

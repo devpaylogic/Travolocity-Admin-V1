@@ -166,7 +166,9 @@ const Page = () => {
         setExploreDestinationsSection(
           response.data?.exploreDestinationsSection
         );
-        setSeo(response.data?.seo);
+        if (response.data?.seo) {
+          setSeo(response.data?.seo);
+        }
         setPackagesSection(response.data?.packagesSection);
       } catch (error) {
         console.error("Error fetching Landing Data:", error);
