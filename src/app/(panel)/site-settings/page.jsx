@@ -16,7 +16,6 @@ const Page = () => {
   const [mobileLogo, setMobileLogo] = useState("");
   const [footerLogo, setFooterLogo] = useState("");
   const [footerBackImage, setFooterBackImage] = useState("");
-  const [funSectionBackImage, setFunSectionBackImage] = useState("");
   const [partnars, setPartnars] = useState(["", "", "", "", ""]);
   const [seo, setSeo] = useState({
     seoTitle: "",
@@ -129,7 +128,6 @@ const Page = () => {
         setMobileLogo(response?.data?.mobileLogo);
         setFooterLogo(response?.data?.footerLogo);
         setFooterBackImage(response?.data?.footerBackImage);
-        setFunSectionBackImage(response?.data?.funSectionBackImage);
         if (response.data?.seo) {
           setSeo(response.data?.seo);
         }
@@ -164,7 +162,6 @@ const Page = () => {
     formData.append("mobileLogo", mobileLogo);
     formData.append("footerLogo", footerLogo);
     formData.append("footerBackImage", footerBackImage);
-    formData.append("funSectionBackImage", funSectionBackImage);
     formData.append("siteStats", JSON.stringify(siteStats));
     formData.append("socialMedia", JSON.stringify(socialMedia));
     formData.append("partnars", JSON.stringify(partnars));
@@ -582,56 +579,16 @@ const Page = () => {
                   )}
                 </div>
 
-                <div className="col-md-4">
-                  {!funSectionBackImage ? (
-                    <FileUpload
-                      label="Fun Section Back Image"
-                      fieldName={`funSectionBackImage`}
-                      setFieldValue={(fieldName, value) => {
-                        setFunSectionBackImage(value);
-                      }}
-                    />
-                  ) : (
-                    <div className="">
-                      <label
-                        htmlFor="funSectionBackImage"
-                        className="form-label text-light"
-                      >
-                        Fun Back Image
-                      </label>
-                      <div className="d-flex align-items-center gap-3 mt-1">
-                        <img
-                          src={
-                            typeof funSectionBackImage == "string"
-                              ? funSectionBackImage
-                              : URL.createObjectURL(funSectionBackImage)
-                          }
-                          alt="Fun Section Back Preview"
-                          style={{
-                            width: "200px",
-                            height: "100px",
-                            objectFit: "contain",
-                            border: "1px solid #ddd",
-                            padding: "5px",
-                          }}
-                        />
-                        <button
-                          className="btn bg-danger py-3 px-1"
-                          onClick={() => {
-                            setFunSectionBackImage(null);
-                          }}
-                        >
-                          <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                <div className="col-md-8"></div>
+                <div className="col-md-12 mt-5">
+                  <div className="fs-5 w-250 text-nowrap">
+                    Statistics Section
+                  </div>
                 </div>
-
                 {siteStats?.length > 0 &&
                   siteStats.map((stat, index) => {
                     return (
-                      <div key={index} className="col-md-3">
+                      <div key={index} className="col-md-3 mt-2">
                         <label
                           htmlFor={`title-${index}`}
                           className="form-label text-light"
@@ -670,7 +627,7 @@ const Page = () => {
                     );
                   })}
 
-                <div className="col-md-8">
+                <div className="col-md-8 mt-5">
                   <label
                     htmlFor="footerDescription"
                     className="form-label text-light"

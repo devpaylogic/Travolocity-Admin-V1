@@ -15,6 +15,14 @@ const Page = () => {
   const [selectedExperiences, setSelectedExperiences] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState("");
 
+  const [discountSection, setDiscountSection] = useState({
+    title: "",
+    description: "",
+    hrefTitle: "",
+    hrefLink: "",
+    backImage: "",
+  });
+
   const [seo, setSeo] = useState({
     seoTitle: "",
     pageTitle: "",
@@ -33,6 +41,7 @@ const Page = () => {
     unit: "per person",
     ratings: "",
     reviews: "",
+    funSectionBackImage: "",
     heroSection: [
       {
         image: "",
@@ -88,9 +97,15 @@ const Page = () => {
 
     formData.append("seo", JSON.stringify(seo));
     formData.append("template", selectedTemplate);
+    formData.append("destinationImage", destinationData.image);
+    formData.append(
+      "funSectionBackImage",
+      destinationData?.funSectionBackImage
+    );
+    formData.append("discountSectionBackImage", discountSection.backImage);
+    formData.append("discountSection", JSON.stringify(discountSection));
     formData.append("destinationData", JSON.stringify(destinationData));
     formData.append("selectedExperiences", JSON.stringify(selectedExperiences));
-    formData.append("destinationImage", destinationData.image);
 
     destinationData?.heroSection.map((item, index) => {
       if (item.image) {
@@ -489,6 +504,19 @@ const Page = () => {
                         image: value,
                       });
                     }}
+                  />
+                </div>
+
+                <div className="col-md-4">
+                  <FileUpload
+                    label="Fun Section Image"
+                    fieldName={`funSectionBackImage`}
+                    setFieldValue={(fieldName, value) =>
+                      setDestinationData({
+                        ...destinationData,
+                        funSectionBackImage: value,
+                      })
+                    }
                   />
                 </div>
               </div>
@@ -894,6 +922,95 @@ const Page = () => {
                 >
                   Add Review Section
                 </button>
+              </div>
+
+              {/* Discount Section */}
+              <div className="mb-4 py-4">
+                <h4 className="col-md-12 text-light fw-semibold mt-4">
+                  Discount Section
+                </h4>
+                <div className="row align-items-start gy-4 ms-1 mb-3">
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      name={`title`}
+                      placeholder="Enter Discount Title"
+                      required
+                      value={discountSection.title}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          title: e.target.value,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Href Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      name={`hrefTitle`}
+                      placeholder="Enter Discount HrefTitle"
+                      required
+                      value={discountSection.hrefTitle}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          hrefTitle: e.target.value,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Href Link</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      name={`hrefLink`}
+                      placeholder="Enter Discount HrefLink"
+                      required
+                      value={discountSection.hrefLink}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          hrefLink: e.target.value,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Description</label>
+                    <textarea
+                      className="form-control"
+                      name={`description`}
+                      placeholder="Enter Discount Description"
+                      rows="2"
+                      required
+                      value={discountSection.description}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          description: e.target.value,
+                        });
+                      }}
+                    ></textarea>
+                  </div>{" "}
+                  <div className="col-md-4">
+                    <FileUpload
+                      label="Discount back image"
+                      fieldName={`backImage`}
+                      setFieldValue={(fieldName, value) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          backImage: value,
+                        });
+                      }}
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Tags Section */}

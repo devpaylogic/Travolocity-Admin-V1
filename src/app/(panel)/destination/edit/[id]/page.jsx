@@ -16,6 +16,14 @@ const Page = ({ params }) => {
   const [selectedExperiences, setSelectedExperiences] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState("");
 
+  const [discountSection, setDiscountSection] = useState({
+    title: "",
+    description: "",
+    hrefTitle: "",
+    hrefLink: "",
+    backImage: "",
+  });
+
   const [seo, setSeo] = useState({
     seoTitle: "",
     pageTitle: "",
@@ -34,6 +42,7 @@ const Page = ({ params }) => {
     unit: "per person",
     ratings: "",
     reviews: "",
+    funSectionBackImage: "",
     heroSection: [
       {
         image: "",
@@ -75,8 +84,12 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`destination/${id}`, "GET");
+
           if (response.data?.seo) {
             setSeo(response.data?.seo);
+          }
+          if (response.data?.discountSection) {
+            setDiscountSection(response.data?.discountSection);
           }
           setDestinationData({
             name: response?.data?.name,
@@ -91,7 +104,13 @@ const Page = ({ params }) => {
             heroSection: response?.data?.heroSection,
             aboutSection: response?.data?.aboutSection,
             reviewsSection: response?.data?.reviewsSection,
-            tagsSection: response?.data?.tagsSection,
+            funSectionBackImage: response?.data?.funSectionBackImage,
+            tagsSection: response?.data?.tagsSection.map((item) => {
+              return {
+                title: item.title,
+                tags: item.tags.join(", "),
+              };
+            }),
           });
           setSelectedExperiences(response?.data?.experiences);
           setSelectedTemplate(response?.data?.template);
@@ -123,8 +142,14 @@ const Page = ({ params }) => {
     formData.append("seo", JSON.stringify(seo));
     formData.append("template", selectedTemplate);
     formData.append("destinationData", JSON.stringify(destinationData));
+    formData.append("discountSection", JSON.stringify(discountSection));
     formData.append("selectedExperiences", JSON.stringify(selectedExperiences));
     formData.append("destinationImage", destinationData.image);
+    formData.append(
+      "funSectionBackImage",
+      destinationData?.funSectionBackImage
+    );
+    formData.append("discountSectionBackImage", discountSection.backImage);
 
     destinationData?.heroSection?.length > 0 &&
       destinationData?.heroSection.map((item, index) => {
@@ -495,7 +520,7 @@ const Page = ({ params }) => {
                 <div className="col-md-4">
                   {!destinationData?.image ? (
                     <FileUpload
-                      label="Experience Image"
+                      label="Destination Image"
                       fieldName={`image`}
                       setFieldValue={(fieldName, value) =>
                         setDestinationData({
@@ -505,33 +530,86 @@ const Page = ({ params }) => {
                       }
                     />
                   ) : (
-                    <div className="d-flex align-items-center gap-3">
-                      <img
-                        src={
-                          typeof destinationData?.image == "string"
-                            ? destinationData?.image
-                            : URL.createObjectURL(destinationData?.image)
-                        }
-                        alt="Document Preview"
-                        style={{
-                          width: "200px",
-                          height: "100px",
-                          objectFit: "contain",
-                          border: "1px solid #ddd",
-                          padding: "5px",
-                        }}
-                      />
-                      <button
-                        className="btn bg-danger py-3 px-1"
-                        onClick={() => {
-                          setDestinationData({
-                            ...destinationData,
-                            image: "",
-                          });
-                        }}
-                      >
-                        <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                      </button>
+                    <div className="d-flex flex-column gap-2">
+                      <label htmlFor="image">Destination Image</label>
+                      <div className="d-flex align-items-center gap-3">
+                        <img
+                          src={
+                            typeof destinationData?.image == "string"
+                              ? destinationData?.image
+                              : URL.createObjectURL(destinationData?.image)
+                          }
+                          alt="Document Preview"
+                          style={{
+                            width: "200px",
+                            height: "100px",
+                            objectFit: "contain",
+                            border: "1px solid #ddd",
+                            padding: "5px",
+                          }}
+                        />
+                        <button
+                          className="btn bg-danger py-3 px-1"
+                          onClick={() => {
+                            setDestinationData({
+                              ...destinationData,
+                              image: "",
+                            });
+                          }}
+                        >
+                          <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-md-4">
+                  {!destinationData?.funSectionBackImage ? (
+                    <FileUpload
+                      label="Fun Section Image"
+                      fieldName={`funSectionBackImage`}
+                      setFieldValue={(fieldName, value) =>
+                        setDestinationData({
+                          ...destinationData,
+                          funSectionBackImage: value,
+                        })
+                      }
+                    />
+                  ) : (
+                    <div className="d-flex flex-column gap-2">
+                      <label htmlFor="image">Fun Section Image</label>
+                      <div className="d-flex align-items-center gap-3">
+                        <img
+                          src={
+                            typeof destinationData?.funSectionBackImage ==
+                            "string"
+                              ? destinationData?.funSectionBackImage
+                              : URL.createObjectURL(
+                                  destinationData?.funSectionBackImage
+                                )
+                          }
+                          alt="funSectionBackImage Preview"
+                          style={{
+                            width: "200px",
+                            height: "100px",
+                            objectFit: "contain",
+                            border: "1px solid #ddd",
+                            padding: "5px",
+                          }}
+                        />
+                        <button
+                          className="btn bg-danger py-3 px-1"
+                          onClick={() => {
+                            setDestinationData({
+                              ...destinationData,
+                              funSectionBackImage: "",
+                            });
+                          }}
+                        >
+                          <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1109,6 +1187,133 @@ const Page = ({ params }) => {
                 </button>
               </div>
 
+              {/* Discount Section */}
+              <div className="mb-4 py-4">
+                <h4 className="col-md-12 text-light fw-semibold mt-4">
+                  Discount Section
+                </h4>
+                <div className="row align-items-start gy-4 ms-1 mb-3">
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      name={`title`}
+                      placeholder="Enter Discount Title"
+                      required
+                      value={discountSection.title}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          title: e.target.value,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Href Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      name={`hrefTitle`}
+                      placeholder="Enter Discount HrefTitle"
+                      required
+                      value={discountSection.hrefTitle}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          hrefTitle: e.target.value,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Href Link</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      name={`hrefLink`}
+                      placeholder="Enter Discount HrefLink"
+                      required
+                      value={discountSection.hrefLink}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          hrefLink: e.target.value,
+                        });
+                      }}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-light">Description</label>
+                    <textarea
+                      className="form-control"
+                      name={`description`}
+                      placeholder="Enter Discount Description"
+                      rows="2"
+                      required
+                      value={discountSection.description}
+                      onChange={(e) => {
+                        setDiscountSection({
+                          ...discountSection,
+                          description: e.target.value,
+                        });
+                      }}
+                    ></textarea>
+                  </div>{" "}
+                  <div className="col-md-4">
+                    {!discountSection?.backImage ? (
+                      <FileUpload
+                        label="Discount back image"
+                        fieldName={`backImage`}
+                        setFieldValue={(fieldName, value) => {
+                          setDiscountSection({
+                            ...discountSection,
+                            backImage: value,
+                          });
+                        }}
+                      />
+                    ) : (
+                      <div className="d-flex align-items-center gap-3">
+                        <img
+                          src={
+                            typeof discountSection?.backImage == "string"
+                              ? discountSection?.backImage
+                              : URL.createObjectURL(discountSection?.backImage)
+                          }
+                          alt="backImage Preview"
+                          style={{
+                            width: "200px",
+                            height: "100px",
+                            objectFit: "contain",
+                            border: "1px solid #ddd",
+                            padding: "5px",
+                          }}
+                        />
+                        {/* <button
+                          className="btn bg-danger py-3 px-1"
+                          onClick={() => {
+                            const updatedSubImages = [
+                              ...destinationData.aboutSection.subImages,
+                            ];
+                            updatedSubImages[index] = "";
+                            setDestinationData({
+                              ...destinationData,
+                              aboutSection: {
+                                ...destinationData.aboutSection,
+                                subImages: updatedSubImages,
+                              },
+                            });
+                          }}
+                        >
+                          <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                        </button> */}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
               {/* Tags Section */}
               <div className="mb-4 py-4">
                 <h4 className="text-light fw-semibold">Tags Section</h4>
@@ -1158,6 +1363,11 @@ const Page = ({ params }) => {
                           placeholder="Enter tags"
                           // rows="2"
                           required
+                          // value={
+                          //   item?.tags?.length > 0
+                          //     ? item?.tags.join(", ")
+                          //     : item?.tags
+                          // }
                           value={item?.tags}
                           onChange={(e) => {
                             const updatedTagsSection = [
