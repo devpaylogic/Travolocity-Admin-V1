@@ -951,7 +951,7 @@ const Page = ({ params }) => {
                       <div className="col-md-4">
                         <label className="form-label text-light">Rating</label>
                         <input
-                          type="text"
+                          type="number"
                           className="form-control"
                           name={`title ${index + 1}`}
                           placeholder="Insert Rating"
