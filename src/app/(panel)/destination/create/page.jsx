@@ -125,7 +125,7 @@ const Page = () => {
       }
 
       if (item?.images?.length > 0) {
-        item.map((image, imageIndex) => {
+        item?.images.map((image, imageIndex) => {
           if (image && image !== "") {
             formData.append(`reviewsSectionImage${index}_${imageIndex}`, image);
           }
@@ -767,7 +767,7 @@ const Page = () => {
                     <div className="col-md-4">
                       <label className="form-label text-light">Rating</label>
                       <input
-                        type="text"
+                        type="number"
                         className="form-control"
                         name={`title ${index + 1}`}
                         placeholder="Insert Rating"
@@ -778,7 +778,6 @@ const Page = () => {
                             ...destinationData.reviewsSection,
                           ];
                           updatedReviewsSection[index].ratings = e.target.value;
-
                           setDestinationData({
                             ...destinationData,
                             reviewsSection: updatedReviewsSection,

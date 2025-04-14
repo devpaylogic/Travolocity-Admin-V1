@@ -1290,24 +1290,17 @@ const Page = ({ params }) => {
                             padding: "5px",
                           }}
                         />
-                        {/* <button
+                        <button
                           className="btn bg-danger py-3 px-1"
                           onClick={() => {
-                            const updatedSubImages = [
-                              ...destinationData.aboutSection.subImages,
-                            ];
-                            updatedSubImages[index] = "";
-                            setDestinationData({
-                              ...destinationData,
-                              aboutSection: {
-                                ...destinationData.aboutSection,
-                                subImages: updatedSubImages,
-                              },
+                            setDiscountSection({
+                              ...discountSection,
+                              backImage: "",
                             });
                           }}
                         >
                           <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                        </button> */}
+                        </button>
                       </div>
                     )}
                   </div>
