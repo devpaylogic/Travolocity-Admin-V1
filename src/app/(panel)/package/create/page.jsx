@@ -25,6 +25,8 @@ const Page = () => {
   const [generalFields, setGeneralFields] = useState({
     title: "Andaman",
     slug: "andaman",
+    link: "",
+    pdfFile: "",
     highlightedTitle: "Tour",
     destination: "",
     location: "India",
@@ -232,11 +234,13 @@ const Page = () => {
     formData.append("flights", JSON.stringify(flights));
     formData.append("daysSection", JSON.stringify(daysSection));
     formData.append("inclusion", JSON.stringify(inclusionSection));
+    formData.append("region", region);
     formData.append("highlights", JSON.stringify(highlights));
     formData.append("glance", JSON.stringify(glance));
     formData.append("notes", JSON.stringify(notes));
     formData.append("terms", JSON.stringify(terms));
     formData.append("generalFieldsImage", generalFields.image);
+    formData.append("pdfFile", generalFields.pdfFile);
     formData.append("glanceImage", glance.image);
 
     heroSection.map((item, index) => {
@@ -317,6 +321,36 @@ const Page = () => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
+              <div className="row gy-3 mb-5">
+                <div className="fs-4 fw-medium text-white text-nowrap">
+                  Links
+                </div>
+                <div className="col-md-6">
+                  <div className="mb-4">
+                    <label className="form-label text-light">
+                      Package Link
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={generalFields.link}
+                      onChange={(e) =>
+                        handlegeneralFieldsChange("link", e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-4">
+                  <FileUpload
+                    label="Upload PDF File"
+                    fieldName="pdfFile"
+                    setFieldValue={(fieldName, value) =>
+                      handlegeneralFieldsChange("pdfFile", value)
+                    }
+                  />
+                </div>
+              </div>
+
               <div className="row gy-3 mb-5 justify-content-center">
                 <div className="fs-4 fw-medium text-white text-nowrap">
                   SEO Details
@@ -479,17 +513,17 @@ const Page = () => {
 
                     {destinations?.length > 0 &&
                       destinations.map((item, index) => {
-                        if (item.region == region) {
-                          return (
-                            <option key={index} value={item._id}>
-                              {item.name}
-                            </option>
-                          );
-                        } else {
-                          return index == 0 ? (
-                            <option>No Destination found</option>
-                          ) : null;
-                        }
+                        // if (item.region == region) {
+                        return (
+                          <option key={index} value={item._id}>
+                            {item.name}
+                          </option>
+                        );
+                        // } else {
+                        //   return index == 0 ? (
+                        //     <option>No Destination found</option>
+                        //   ) : null;
+                        // }
                       })}
                   </select>
                 </div>

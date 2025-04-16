@@ -13,6 +13,7 @@ const Page = ({ params }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [experiences, setExperiences] = useState([]);
+  const [region, setRegion] = useState();
   const [destinations, setDestinations] = useState([]);
   const [selectedExperiences, setSelectedExperiences] = useState([]);
   const [seo, setSeo] = useState({
@@ -27,6 +28,8 @@ const Page = ({ params }) => {
     region: "",
     title: "",
     slug: "",
+    link: "",
+    pdfFile: "",
     highlightedTitle: "",
     destination: "",
     location: "",
@@ -149,6 +152,8 @@ const Page = ({ params }) => {
             region: response?.data?.region,
             title: response?.data?.title,
             slug: response?.data?.slug,
+            link: response?.data?.link,
+            pdfFile: response?.data?.pdfFile,
             highlightedTitle: response?.data?.highlightedTitle,
             destination: response?.data?.destination,
             location: response?.data?.location,
@@ -293,11 +298,13 @@ const Page = ({ params }) => {
     formData.append("flights", JSON.stringify(flights));
     formData.append("daysSection", JSON.stringify(daysSection));
     formData.append("inclusion", JSON.stringify(inclusionSection));
+    formData.append("region", region);
     formData.append("highlights", JSON.stringify(highlights));
     formData.append("glance", JSON.stringify(glance));
     formData.append("notes", JSON.stringify(notes));
     formData.append("terms", JSON.stringify(terms));
     formData.append("generalFieldsImage", generalFields.image);
+    formData.append("pdfFile", generalFields.pdfFile);
     formData.append("glanceImage", glance.image);
 
     heroSection.map((item, index) => {
@@ -383,6 +390,63 @@ const Page = ({ params }) => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
+              <div className="row gy-3 mb-5">
+                <div className="fs-4 fw-medium text-white text-nowrap">
+                  Links
+                </div>
+                <div className="col-md-6">
+                  <div className="mb-4">
+                    <label className="form-label text-light">
+                      Package Link
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={generalFields.link}
+                      onChange={(e) =>
+                        handlegeneralFieldsChange("link", e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-md-4">
+                  {!generalFields?.pdfFile ? (
+                    <FileUpload
+                      label="Upload PDF File"
+                      fieldName="pdfFile"
+                      setFieldValue={(fieldName, value) =>
+                        handlegeneralFieldsChange("pdfFile", value)
+                      }
+                    />
+                  ) : (
+                    <div className="d-flex align-items-center gap-3">
+                      <img
+                        src={
+                          typeof generalFields?.pdfFile == "string"
+                            ? generalFields?.pdfFile
+                            : URL.createObjectURL(generalFields?.pdfFile)
+                        }
+                        alt="Document Preview"
+                        style={{
+                          width: "200px",
+                          height: "100px",
+                          objectFit: "contain",
+                          border: "1px solid #ddd",
+                          padding: "5px",
+                        }}
+                      />
+                      <button
+                        className="btn bg-danger py-3 px-1"
+                        onClick={() => {
+                          handlegeneralFieldsChange("image", "");
+                        }}
+                      >
+                        <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
               <div className="row gy-3 mb-5 justify-content-center">
                 <div className="fs-4 fw-medium text-white text-nowrap">
                   SEO Details
@@ -516,13 +580,8 @@ const Page = ({ params }) => {
                     className="form-control"
                     name="region"
                     required
-                    value={generalFields?.region}
-                    onChange={(e) =>
-                      setGeneralFields({
-                        ...generalFields,
-                        region: e.target.value,
-                      })
-                    }
+                    value={region}
+                    onChange={(e) => setRegion(e.target.value)}
                   >
                     <option value="none">Select Destination</option>
                     {AllRegions.map((region, index) => (
@@ -550,13 +609,11 @@ const Page = ({ params }) => {
                     {destinations &&
                       destinations.length > 0 &&
                       destinations.map((item, index) => {
-                        if (item.region == generalFields?.region) {
-                          return (
-                            <option key={index} value={item._id}>
-                              {item.name}
-                            </option>
-                          );
-                        }
+                        return (
+                          <option key={index} value={item._id}>
+                            {item.name}
+                          </option>
+                        );
                       })}
                   </select>
                 </div>
