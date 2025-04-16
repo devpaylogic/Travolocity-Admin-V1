@@ -27,6 +27,7 @@ const Page = ({ params }) => {
   const [generalFields, setGeneralFields] = useState({
     region: "",
     title: "",
+    type: "",
     slug: "",
     link: "",
     pdfFile: "",
@@ -151,6 +152,7 @@ const Page = ({ params }) => {
           setGeneralFields({
             region: response?.data?.region,
             title: response?.data?.title,
+            type: response?.data?.type,
             slug: response?.data?.slug,
             link: response?.data?.link,
             pdfFile: response?.data?.pdfFile,
@@ -445,6 +447,27 @@ const Page = ({ params }) => {
                       </button>
                     </div>
                   )}
+                </div>
+                <div className="col-md-3">
+                  <label
+                    htmlFor="region"
+                    className="fs-4 fw-medium text-white text-nowrap"
+                  >
+                    Type
+                  </label>
+                  <select
+                    className="form-control"
+                    name="type"
+                    required
+                    value={generalFields?.type}
+                    onChange={(e) => {
+                      console.log(e.target.value);
+                      handlegeneralFieldsChange("type", e.target.value);
+                    }}
+                  >
+                    <option value="iframe">IFRAME</option>
+                    <option value="self">SELF</option>
+                  </select>
                 </div>
               </div>
               <div className="row gy-3 mb-5 justify-content-center">
