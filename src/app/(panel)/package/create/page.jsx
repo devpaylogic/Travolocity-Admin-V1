@@ -1172,24 +1172,25 @@ const Page = () => {
                     </div>
 
                     {/* Map through the hotel images and render FileUpload */}
-                    {hotel?.subImages.map((img, imgIndex) => {
-                      return (
-                        <div key={imgIndex} className="col-md-4">
-                          <FileUpload
-                            label={`Image ${imgIndex + 1}`}
-                            fieldName={`image ${imgIndex + 1}`}
-                            setFieldValue={(fieldName, value) => {
-                              const updatedImages = [...hotel?.subImages];
-                              updatedImages[imgIndex] = value;
-                              const updatedHotels = [...hotels];
-                              updatedHotels[hotelIndex].subImages =
-                                updatedImages;
-                              setHotels(updatedHotels);
-                            }}
-                          />
-                        </div>
-                      );
-                    })}
+                    {hotel?.subImages?.length > 0 &&
+                      hotel?.subImages.map((img, imgIndex) => {
+                        return (
+                          <div key={imgIndex} className="col-md-4">
+                            <FileUpload
+                              label={`Image ${imgIndex + 1}`}
+                              fieldName={`image ${imgIndex + 1}`}
+                              setFieldValue={(fieldName, value) => {
+                                const updatedImages = [...hotel?.subImages];
+                                updatedImages[imgIndex] = value;
+                                const updatedHotels = [...hotels];
+                                updatedHotels[hotelIndex].subImages =
+                                  updatedImages;
+                                setHotels(updatedHotels);
+                              }}
+                            />
+                          </div>
+                        );
+                      })}
 
                     <div className="col-md-4 text-center">
                       {hotelIndex > 0 && (
@@ -1221,7 +1222,7 @@ const Page = () => {
                         include: false,
                         name: "",
                         address: "",
-                        images: ["", "", "", "", ""],
+                        subImages: ["", "", "", "", ""],
                         rooms: {
                           type: "",
                           refundable: false,

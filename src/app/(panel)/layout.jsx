@@ -1,7 +1,6 @@
 import { Rubik } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.css";
 import "../globals.css";
-// import Header from "../../component/Header";
 import Sidebar from "../../component/Sidebar";
 import { UserProvider } from "../../context/UserContext";
 import { LoaderProvider } from "../../context/LoaderProvider";
@@ -22,10 +21,6 @@ export default function RootLayout({ children }) {
           <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-          />
-          <link
-            rel="stylesheet"
-            href="https://cdn.datatables.net/2.1.6/css/dataTables.dataTables.css"
           />
           <link rel="icon" href="/favicon.ico" sizes="any" />
         </head>

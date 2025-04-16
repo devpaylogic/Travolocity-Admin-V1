@@ -951,7 +951,7 @@ const Page = ({ params }) => {
                       <div className="col-md-4">
                         <label className="form-label text-light">Rating</label>
                         <input
-                          type="text"
+                          type="number"
                           className="form-control"
                           name={`title ${index + 1}`}
                           placeholder="Insert Rating"
@@ -1290,24 +1290,17 @@ const Page = ({ params }) => {
                             padding: "5px",
                           }}
                         />
-                        {/* <button
+                        <button
                           className="btn bg-danger py-3 px-1"
                           onClick={() => {
-                            const updatedSubImages = [
-                              ...destinationData.aboutSection.subImages,
-                            ];
-                            updatedSubImages[index] = "";
-                            setDestinationData({
-                              ...destinationData,
-                              aboutSection: {
-                                ...destinationData.aboutSection,
-                                subImages: updatedSubImages,
-                              },
+                            setDiscountSection({
+                              ...discountSection,
+                              backImage: "",
                             });
                           }}
                         >
                           <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                        </button> */}
+                        </button>
                       </div>
                     )}
                   </div>
