@@ -24,6 +24,7 @@ const Page = () => {
   });
   const [generalFields, setGeneralFields] = useState({
     title: "Andaman",
+    type: "iframe",
     slug: "andaman",
     link: "",
     pdfFile: "",
@@ -321,7 +322,7 @@ const Page = () => {
             style={{ backgroundColor: "#2c2c2c", color: "#fff" }}
           >
             <form onSubmit={handleSubmit}>
-              <div className="row gy-3 mb-5">
+              <div className="row gy-3 mb-3">
                 <div className="fs-4 fw-medium text-white text-nowrap">
                   Links
                 </div>
@@ -349,10 +350,28 @@ const Page = () => {
                     }
                   />
                 </div>
+                <div className="col-md-3">
+                  <label
+                    htmlFor="region"
+                    className="fs-4 fw-medium text-white text-nowrap"
+                  >
+                    Type
+                  </label>
+                  <select
+                    className="form-control"
+                    name="type"
+                    required
+                    onChange={(e) =>
+                      handlegeneralFieldsChange("type", e.target.value)
+                    }
+                  >
+                    <option value="iframe">IFRAME</option>
+                    <option value="self">SELF</option>
+                  </select>
+                </div>
               </div>
-
               <div className="row gy-3 mb-5 justify-content-center">
-                <div className="fs-4 fw-medium text-white text-nowrap">
+                <div className="fs-4 fw-medium text-white text-nowrap gy-5">
                   SEO Details
                 </div>
                 <div className="col-md-6">
