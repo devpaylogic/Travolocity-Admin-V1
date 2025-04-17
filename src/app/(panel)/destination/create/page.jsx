@@ -485,7 +485,7 @@ const Page = () => {
                     <select
                       className="form-select "
                       onChange={(e) => setSelectedTemplate(e.target.value)}
-                      value={setSelectedTemplate}
+                      value={selectedTemplate}
                     >
                       <option value={""}>Select Template</option>
                       <option value={"template_1"}>Template 1</option>
