@@ -333,9 +333,16 @@ const Page = ({ params }) => {
       });
 
     try {
-      const response = await APITemplate(`package/${id}`, "PUT", formData, {
-        "content-type": "multipart/form-data",
-      });
+      const response = await APITemplate(
+        generalFields.type == "iframe"
+          ? `package/updatePackageIframe/${id}`
+          : `package/${id}`,
+        "PUT",
+        formData,
+        {
+          "content-type": "multipart/form-data",
+        }
+      );
       if (response.success == true) {
         setLoading(false);
         enqueueSnackbar(
@@ -576,25 +583,27 @@ const Page = ({ params }) => {
                     value={generalFields?.slug}
                   />
                 </div>
-                <div className="col-md-6">
-                  <div className="mb-4">
-                    <label className="form-label text-light">
-                      Highlighted Title
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.highlightedTitle}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange(
-                          "highlightedTitle",
-                          e.target.value
-                        )
-                      }
-                      required
-                    />
+                {generalFields.type == "self" && (
+                  <div className="col-md-6">
+                    <div className="mb-4">
+                      <label className="form-label text-light">
+                        Highlighted Title
+                      </label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={generalFields.highlightedTitle}
+                        onChange={(e) =>
+                          handlegeneralFieldsChange(
+                            "highlightedTitle",
+                            e.target.value
+                          )
+                        }
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="col-md-3">
                   <label htmlFor="region" className="form-label text-light">
                     Region
@@ -668,69 +677,82 @@ const Page = ({ params }) => {
                     />
                   </div>
                 </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">Unit</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.unit}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("unit", e.target.value)
-                      }
-                      required
-                    />
+                {generalFields.type == "self" && (
+                  <div className="col-md-4">
+                    <div className="mb-4">
+                      <label className="form-label text-light">Unit</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={generalFields.unit}
+                        onChange={(e) =>
+                          handlegeneralFieldsChange("unit", e.target.value)
+                        }
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
 
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">Flight</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.flight}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("flight", e.target.value)
-                      }
-                    />
+                {generalFields.type == "self" && (
+                  <div className="col-md-4">
+                    <div className="mb-4">
+                      <label className="form-label text-light">Flight</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={generalFields.flight}
+                        onChange={(e) =>
+                          handlegeneralFieldsChange("flight", e.target.value)
+                        }
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">
-                      Leaving From
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={generalFields.leavingFrom}
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("leavingFrom", e.target.value)
-                      }
-                      required
-                    />
+                )}
+                {generalFields.type == "self" && (
+                  <div className="col-md-4">
+                    <div className="mb-4">
+                      <label className="form-label text-light">
+                        Leaving From
+                      </label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={generalFields.leavingFrom}
+                        onChange={(e) =>
+                          handlegeneralFieldsChange(
+                            "leavingFrom",
+                            e.target.value
+                          )
+                        }
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">Leaving On</label>
-                    <input
-                      type="date"
-                      className="form-control"
-                      value={
-                        generalFields?.leavingOn &&
-                        new Date(generalFields?.leavingOn)
-                          .toISOString()
-                          .split("T")[0]
-                      }
-                      onChange={(e) =>
-                        handlegeneralFieldsChange("leavingOn", e.target.value)
-                      }
-                      required
-                    />
+                )}
+                {generalFields.type == "self" && (
+                  <div className="col-md-4">
+                    <div className="mb-4">
+                      <label className="form-label text-light">
+                        Leaving On
+                      </label>
+                      <input
+                        type="date"
+                        className="form-control"
+                        value={
+                          generalFields?.leavingOn &&
+                          new Date(generalFields?.leavingOn)
+                            .toISOString()
+                            .split("T")[0]
+                        }
+                        onChange={(e) =>
+                          handlegeneralFieldsChange("leavingOn", e.target.value)
+                        }
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="col-md-4">
                   <div className="mb-4">
                     <label className="form-label text-light">Location</label>
@@ -772,47 +794,49 @@ const Page = ({ params }) => {
                     required
                   />
                 </div>
-                <div className="col-md-4">
-                  <div className="mb-4">
-                    <label className="form-label text-light">
-                      Room Details
-                    </label>
-                    <div className="d-flex gap-2">
-                      <input
-                        type="number"
-                        className="form-control"
-                        value={generalFields?.roomDetails?.totalRooms}
-                        placeholder="Total rooms"
-                        onChange={(e) =>
-                          setGeneralFields((prevState) => ({
-                            ...prevState,
-                            roomDetails: {
-                              ...prevState.roomDetails,
-                              totalRooms: e.target.value,
-                            },
-                          }))
-                        }
-                        required
-                      />
-                      <input
-                        type="number"
-                        className="form-control"
-                        value={generalFields?.roomDetails?.guestLimits}
-                        placeholder="Total guests"
-                        onChange={(e) =>
-                          setGeneralFields((prevState) => ({
-                            ...prevState,
-                            roomDetails: {
-                              ...prevState.roomDetails,
-                              guestLimits: e.target.value,
-                            },
-                          }))
-                        }
-                        required
-                      />
+                {generalFields.type == "self" && (
+                  <div className="col-md-4">
+                    <div className="mb-4">
+                      <label className="form-label text-light">
+                        Room Details
+                      </label>
+                      <div className="d-flex gap-2">
+                        <input
+                          type="number"
+                          className="form-control"
+                          value={generalFields?.roomDetails?.totalRooms}
+                          placeholder="Total rooms"
+                          onChange={(e) =>
+                            setGeneralFields((prevState) => ({
+                              ...prevState,
+                              roomDetails: {
+                                ...prevState.roomDetails,
+                                totalRooms: e.target.value,
+                              },
+                            }))
+                          }
+                          required
+                        />
+                        <input
+                          type="number"
+                          className="form-control"
+                          value={generalFields?.roomDetails?.guestLimits}
+                          placeholder="Total guests"
+                          onChange={(e) =>
+                            setGeneralFields((prevState) => ({
+                              ...prevState,
+                              roomDetails: {
+                                ...prevState.roomDetails,
+                                guestLimits: e.target.value,
+                              },
+                            }))
+                          }
+                          required
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 <div className="col-md-4">
                   <div className="container-fluid mb-4">
                     <label className="form-label text-light">Experience</label>
@@ -968,709 +992,921 @@ const Page = ({ params }) => {
               </div>
 
               {/* Hero Section */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Hero Section</h4>
-                {heroSection?.length > 0 &&
-                  heroSection.map((item, index) => (
-                    <div key={index} className="row mb-4">
-                      <div className="col-md-4">
-                        <label className="form-label text-light">Title</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          placeholder="Enter Hero Title"
-                          value={item.title}
-                          onChange={(e) =>
-                            handleHeroSectionChange(
-                              index,
-                              "title",
-                              e.target.value
-                            )
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Description
-                        </label>
-                        <textarea
-                          className="form-control"
-                          placeholder="Enter Hero Description"
-                          rows="2"
-                          value={item.description}
-                          onChange={(e) =>
-                            handleHeroSectionChange(
-                              index,
-                              "description",
-                              e.target.value
-                            )
-                          }
-                        ></textarea>
-                      </div>
-                      <div className="col-md-4">
-                        {!item?.image ? (
-                          <FileUpload
-                            label="Hero Image"
-                            fieldName={`Hero Image ${index + 1}`}
-                            setFieldValue={(fieldName, value) =>
-                              handleHeroSectionChange(index, "image", value)
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">Hero Section</h4>
+                  {heroSection?.length > 0 &&
+                    heroSection.map((item, index) => (
+                      <div key={index} className="row mb-4">
+                        <div className="col-md-4">
+                          <label className="form-label text-light">Title</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Enter Hero Title"
+                            value={item.title}
+                            onChange={(e) =>
+                              handleHeroSectionChange(
+                                index,
+                                "title",
+                                e.target.value
+                              )
                             }
                           />
-                        ) : (
-                          <div className="d-flex align-items-center gap-3">
-                            <img
-                              src={
-                                typeof item?.image == "string"
-                                  ? item?.image
-                                  : URL.createObjectURL(item?.image)
-                              }
-                              alt="Document Preview"
-                              style={{
-                                width: "200px",
-                                height: "100px",
-                                objectFit: "contain",
-                                border: "1px solid #ddd",
-                                padding: "5px",
-                              }}
-                            />
-                            <button
-                              className="btn bg-danger py-3 px-1"
-                              onClick={() => {
-                                handleHeroSectionChange(index, "image", "");
-                              }}
-                            >
-                              <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                      <div className="col-md-1">
-                        {index > 0 && (
-                          <button
-                            type="button"
-                            className="btn btn-danger"
-                            onClick={() =>
-                              setHeroSection((prevState) => {
-                                const updatedHeroSection = prevState.filter(
-                                  (_, i) => i !== index
-                                );
-                                return updatedHeroSection;
-                              })
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Description
+                          </label>
+                          <textarea
+                            className="form-control"
+                            placeholder="Enter Hero Description"
+                            rows="2"
+                            value={item.description}
+                            onChange={(e) =>
+                              handleHeroSectionChange(
+                                index,
+                                "description",
+                                e.target.value
+                              )
                             }
-                          >
-                            Remove
-                          </button>
-                        )}
+                          ></textarea>
+                        </div>
+                        <div className="col-md-4">
+                          {!item?.image ? (
+                            <FileUpload
+                              label="Hero Image"
+                              fieldName={`Hero Image ${index + 1}`}
+                              setFieldValue={(fieldName, value) =>
+                                handleHeroSectionChange(index, "image", value)
+                              }
+                            />
+                          ) : (
+                            <div className="d-flex align-items-center gap-3">
+                              <img
+                                src={
+                                  typeof item?.image == "string"
+                                    ? item?.image
+                                    : URL.createObjectURL(item?.image)
+                                }
+                                alt="Document Preview"
+                                style={{
+                                  width: "200px",
+                                  height: "100px",
+                                  objectFit: "contain",
+                                  border: "1px solid #ddd",
+                                  padding: "5px",
+                                }}
+                              />
+                              <button
+                                className="btn bg-danger py-3 px-1"
+                                onClick={() => {
+                                  handleHeroSectionChange(index, "image", "");
+                                }}
+                              >
+                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="col-md-1">
+                          {index > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              onClick={() =>
+                                setHeroSection((prevState) => {
+                                  const updatedHeroSection = prevState.filter(
+                                    (_, i) => i !== index
+                                  );
+                                  return updatedHeroSection;
+                                })
+                              }
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setHeroSection((prevState) => [
-                      ...prevState,
-                      { title: "", description: "", image: "" },
-                    ])
-                  }
-                >
-                  Add Hero Section
-                </button>
-              </div>
-
-              {/* Details Section */}
-              <div className="my-5">
-                <hr />
-                <h4 className="text-light fs-3 fw-semibold">Package Details</h4>
-                <div className="row mb-4">
-                  <div className="col-md-4">
-                    <label className="form-label text-light">Title</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="Enter Hero Title"
-                      value={details?.title}
-                      onChange={(e) =>
-                        setDetails((prev) => ({
-                          ...prev,
-                          title: e.target.value,
-                        }))
-                      }
-                    />
-                  </div>
-                  <div className="col-md-8">
-                    <label className="form-label text-light">Description</label>
-                    <CustomEditor
-                      value={details?.description}
-                      onChange={(e) =>
-                        setDetails((prev) => ({
-                          ...prev,
-                          description: e,
-                        }))
-                      }
-                    />
-                  </div>
+                    ))}
+                  <button
+                    type="button"
+                    className="btn btn-outline-light"
+                    onClick={() =>
+                      setHeroSection((prevState) => [
+                        ...prevState,
+                        { title: "", description: "", image: "" },
+                      ])
+                    }
+                  >
+                    Add Hero Section
+                  </button>
                 </div>
-
-                <h4 className="text-light">Flights</h4>
-                {flights?.length > 0 &&
-                  flights.map((flight, index) => (
-                    <div
-                      key={index}
-                      className="row gy-3 align-items-end mb-4 pe-3"
-                    >
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Flight Name
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={flight.name}
-                          onChange={(e) =>
-                            handleFlightsChange(index, "name", e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        <label className="form-label text-light">From</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={flight.from}
-                          onChange={(e) =>
-                            handleFlightsChange(index, "from", e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        <label className="form-label text-light">To</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={flight.to}
-                          onChange={(e) =>
-                            handleFlightsChange(index, "to", e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        <label className="form-label text-light">Route</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={flight.route}
-                          onChange={(e) =>
-                            handleFlightsChange(index, "route", e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        {!flight?.icon ? (
-                          <FileUpload
-                            label="Flight icon"
-                            fieldName={`Flight Icon ${index + 1}`}
-                            setFieldValue={(fieldName, value) =>
-                              handleFlightsChange(index, "icon", value)
-                            }
-                          />
-                        ) : (
-                          <div className="d-flex align-items-center gap-3">
-                            <img
-                              src={
-                                typeof flight?.icon == "string"
-                                  ? flight?.icon
-                                  : URL.createObjectURL(flight?.icon)
-                              }
-                              alt="Document Preview"
-                              style={{
-                                width: "200px",
-                                height: "100px",
-                                objectFit: "contain",
-                                border: "1px solid #ddd",
-                                padding: "5px",
-                              }}
-                            />
-                            <button
-                              className="btn bg-danger py-3 px-1"
-                              onClick={() => {
-                                handleFlightsChange(index, "icon", "");
-                              }}
-                            >
-                              <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                      <div className="col-md-1">
-                        {index > 0 && (
-                          <button
-                            type="button"
-                            className="btn btn-danger"
-                            onClick={() =>
-                              setFlights((prevState) => {
-                                const updatedFlights = prevState.filter(
-                                  (_, i) => i !== index
-                                );
-                                return updatedFlights;
-                              })
-                            }
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setFlights((prevState) => [
-                      ...prevState,
-                      { name: "", from: "", to: "", route: "", icon: "" },
-                    ])
-                  }
-                >
-                  Add Flight
-                </button>
-              </div>
-
-              {/* Glance */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Glance Section</h4>
-                <div className="row mb-4">
-                  <div className="col-md-4">
-                    <label className="form-label text-light">Title</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="Enter Glance Title"
-                      value={glance?.title}
-                      onChange={(e) =>
-                        setGlance((prev) => ({
-                          ...prev,
-                          title: e.target.value,
-                        }))
-                      }
-                    />
-                  </div>
-                  <div className="col-md-4">
-                    <label className="form-label text-light">Description</label>
-                    <textarea
-                      className="form-control"
-                      placeholder="Enter Glance Description"
-                      rows="2"
-                      value={glance?.description}
-                      onChange={(e) =>
-                        setGlance((prev) => ({
-                          ...prev,
-                          description: e.target.value,
-                        }))
-                      }
-                    ></textarea>
-                  </div>
-                  <div className="col-md-4">
-                    {!glance?.image ? (
-                      <FileUpload
-                        label="Glance Image"
-                        fieldName={`image`}
-                        setFieldValue={(fieldName, value) =>
-                          setGlance((prev) => ({
+              )}
+              {/* Details Section */}
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <hr />
+                  <h4 className="text-light fs-3 fw-semibold">
+                    Package Details
+                  </h4>
+                  <div className="row mb-4">
+                    <div className="col-md-4">
+                      <label className="form-label text-light">Title</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Enter Hero Title"
+                        value={details?.title}
+                        onChange={(e) =>
+                          setDetails((prev) => ({
                             ...prev,
-                            image: value,
+                            title: e.target.value,
                           }))
                         }
                       />
-                    ) : (
-                      <div className="d-flex align-items-center gap-3">
-                        <img
-                          src={
-                            typeof glance?.image == "string"
-                              ? glance?.image
-                              : URL.createObjectURL(glance?.image)
-                          }
-                          alt="Document Preview"
-                          style={{
-                            width: "200px",
-                            height: "100px",
-                            objectFit: "contain",
-                            border: "1px solid #ddd",
-                            padding: "5px",
-                          }}
-                        />
-                        <button
-                          className="btn bg-danger py-3 px-1"
-                          onClick={() => {
-                            setGlance({
-                              ...glance,
-                              image: "",
-                            });
-                          }}
-                        >
-                          <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                        </button>
+                    </div>
+                    <div className="col-md-8">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+                      <CustomEditor
+                        value={details?.description}
+                        onChange={(e) =>
+                          setDetails((prev) => ({
+                            ...prev,
+                            description: e,
+                          }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <h4 className="text-light">Flights</h4>
+                  {flights?.length > 0 &&
+                    flights.map((flight, index) => (
+                      <div
+                        key={index}
+                        className="row gy-3 align-items-end mb-4 pe-3"
+                      >
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Flight Name
+                          </label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={flight.name}
+                            onChange={(e) =>
+                              handleFlightsChange(index, "name", e.target.value)
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">From</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={flight.from}
+                            onChange={(e) =>
+                              handleFlightsChange(index, "from", e.target.value)
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">To</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={flight.to}
+                            onChange={(e) =>
+                              handleFlightsChange(index, "to", e.target.value)
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">Route</label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={flight.route}
+                            onChange={(e) =>
+                              handleFlightsChange(
+                                index,
+                                "route",
+                                e.target.value
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          {!flight?.icon ? (
+                            <FileUpload
+                              label="Flight icon"
+                              fieldName={`Flight Icon ${index + 1}`}
+                              setFieldValue={(fieldName, value) =>
+                                handleFlightsChange(index, "icon", value)
+                              }
+                            />
+                          ) : (
+                            <div className="d-flex align-items-center gap-3">
+                              <img
+                                src={
+                                  typeof flight?.icon == "string"
+                                    ? flight?.icon
+                                    : URL.createObjectURL(flight?.icon)
+                                }
+                                alt="Document Preview"
+                                style={{
+                                  width: "200px",
+                                  height: "100px",
+                                  objectFit: "contain",
+                                  border: "1px solid #ddd",
+                                  padding: "5px",
+                                }}
+                              />
+                              <button
+                                className="btn bg-danger py-3 px-1"
+                                onClick={() => {
+                                  handleFlightsChange(index, "icon", "");
+                                }}
+                              >
+                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="col-md-1">
+                          {index > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              onClick={() =>
+                                setFlights((prevState) => {
+                                  const updatedFlights = prevState.filter(
+                                    (_, i) => i !== index
+                                  );
+                                  return updatedFlights;
+                                })
+                              }
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    )}
+                    ))}
+                  <button
+                    type="button"
+                    className="btn btn-outline-light"
+                    onClick={() =>
+                      setFlights((prevState) => [
+                        ...prevState,
+                        { name: "", from: "", to: "", route: "", icon: "" },
+                      ])
+                    }
+                  >
+                    Add Flight
+                  </button>
+                </div>
+              )}
+
+              {/* Glance */}
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">
+                    Glance Section
+                  </h4>
+                  <div className="row mb-4">
+                    <div className="col-md-4">
+                      <label className="form-label text-light">Title</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Enter Glance Title"
+                        value={glance?.title}
+                        onChange={(e) =>
+                          setGlance((prev) => ({
+                            ...prev,
+                            title: e.target.value,
+                          }))
+                        }
+                      />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+                      <textarea
+                        className="form-control"
+                        placeholder="Enter Glance Description"
+                        rows="2"
+                        value={glance?.description}
+                        onChange={(e) =>
+                          setGlance((prev) => ({
+                            ...prev,
+                            description: e.target.value,
+                          }))
+                        }
+                      ></textarea>
+                    </div>
+                    <div className="col-md-4">
+                      {!glance?.image ? (
+                        <FileUpload
+                          label="Glance Image"
+                          fieldName={`image`}
+                          setFieldValue={(fieldName, value) =>
+                            setGlance((prev) => ({
+                              ...prev,
+                              image: value,
+                            }))
+                          }
+                        />
+                      ) : (
+                        <div className="d-flex align-items-center gap-3">
+                          <img
+                            src={
+                              typeof glance?.image == "string"
+                                ? glance?.image
+                                : URL.createObjectURL(glance?.image)
+                            }
+                            alt="Document Preview"
+                            style={{
+                              width: "200px",
+                              height: "100px",
+                              objectFit: "contain",
+                              border: "1px solid #ddd",
+                              padding: "5px",
+                            }}
+                          />
+                          <button
+                            className="btn bg-danger py-3 px-1"
+                            onClick={() => {
+                              setGlance({
+                                ...glance,
+                                image: "",
+                              });
+                            }}
+                          >
+                            <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Highlights */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Add Highlights</h4>
-                <div className="mb-4">
-                  <label className="form-label text-light">Title</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter highlight title"
-                    value={highlights?.title}
-                    onChange={(e) =>
-                      setHighlights((prev) => ({
-                        ...prev,
-                        title: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                <div className="row align-items-end  mb-4">
-                  <div className="col-md-10">
-                    <label className="form-label text-light">Description</label>
-
-                    <CustomEditor
-                      value={highlights.details}
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">
+                    Add Highlights
+                  </h4>
+                  <div className="mb-4">
+                    <label className="form-label text-light">Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter highlight title"
+                      value={highlights?.title}
                       onChange={(e) =>
-                        setHighlights((prev) => {
-                          return { ...prev, details: e };
-                        })
+                        setHighlights((prev) => ({
+                          ...prev,
+                          title: e.target.value,
+                        }))
                       }
                     />
                   </div>
+                  <div className="row align-items-end  mb-4">
+                    <div className="col-md-10">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+
+                      <CustomEditor
+                        value={highlights.details}
+                        onChange={(e) =>
+                          setHighlights((prev) => {
+                            return { ...prev, details: e };
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Hotel Section */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Hotel Section</h4>
-                {hotels?.length > 0 &&
-                  hotels.map((hotel, hotelIndex) => (
-                    <div
-                      key={hotelIndex}
-                      className="row gy-3 align-items-center mb-4"
-                    >
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Hotel Name
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={hotel?.name}
-                          onChange={(e) =>
-                            handleHotelsChange(
-                              hotelIndex,
-                              "name",
-                              e.target.value
-                            )
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Hotel Address
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={hotel?.address}
-                          onChange={(e) =>
-                            handleHotelsChange(
-                              hotelIndex,
-                              "address",
-                              e.target.value
-                            )
-                          }
-                        />
-                      </div>
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Room Type
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={hotel?.rooms?.type}
-                          onChange={(e) => {
-                            setHotels((prevState) => {
-                              const updatedHotels = [...prevState];
-                              updatedHotels[hotelIndex].rooms.type =
-                                e.target.value;
-                              return updatedHotels;
-                            });
-                          }}
-                        />
-                      </div>
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">Hotel Section</h4>
+                  {hotels?.length > 0 &&
+                    hotels.map((hotel, hotelIndex) => (
+                      <div
+                        key={hotelIndex}
+                        className="row gy-3 align-items-center mb-4"
+                      >
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Hotel Name
+                          </label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={hotel?.name}
+                            onChange={(e) =>
+                              handleHotelsChange(
+                                hotelIndex,
+                                "name",
+                                e.target.value
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Hotel Address
+                          </label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={hotel?.address}
+                            onChange={(e) =>
+                              handleHotelsChange(
+                                hotelIndex,
+                                "address",
+                                e.target.value
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Room Type
+                          </label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={hotel?.rooms?.type}
+                            onChange={(e) => {
+                              setHotels((prevState) => {
+                                const updatedHotels = [...prevState];
+                                updatedHotels[hotelIndex].rooms.type =
+                                  e.target.value;
+                                return updatedHotels;
+                              });
+                            }}
+                          />
+                        </div>
 
-                      {/* Map through the hotel images and render FileUpload */}
-                      {hotel?.subImages?.length > 0 &&
-                        hotel?.subImages.map((image, imgIndex) => {
-                          return (
-                            <div key={imgIndex} className="col-md-4">
-                              {!image ? (
-                                <FileUpload
-                                  label={`Image ${imgIndex + 1}`}
-                                  fieldName={`image ${imgIndex + 1}`}
-                                  setFieldValue={(fieldName, value) => {
-                                    const updatedImages = [...hotel?.subImages];
-                                    updatedImages[imgIndex] = value;
-                                    const updatedHotels = [...hotels];
-                                    updatedHotels[hotelIndex].subImages =
-                                      updatedImages;
-                                    setHotels(updatedHotels);
-                                  }}
-                                />
-                              ) : (
-                                <div className="d-flex align-items-center gap-3">
-                                  <img
-                                    src={
-                                      typeof image == "string"
-                                        ? image
-                                        : URL.createObjectURL(image)
-                                    }
-                                    alt="Document Preview"
-                                    style={{
-                                      width: "200px",
-                                      height: "100px",
-                                      objectFit: "contain",
-                                      border: "1px solid #ddd",
-                                      padding: "5px",
-                                    }}
-                                  />
-                                  <button
-                                    className="btn bg-danger py-3 px-1"
-                                    onClick={() => {
+                        {/* Map through the hotel images and render FileUpload */}
+                        {hotel?.subImages?.length > 0 &&
+                          hotel?.subImages.map((image, imgIndex) => {
+                            return (
+                              <div key={imgIndex} className="col-md-4">
+                                {!image ? (
+                                  <FileUpload
+                                    label={`Image ${imgIndex + 1}`}
+                                    fieldName={`image ${imgIndex + 1}`}
+                                    setFieldValue={(fieldName, value) => {
                                       const updatedImages = [
                                         ...hotel?.subImages,
                                       ];
-                                      updatedImages[imgIndex] = "";
+                                      updatedImages[imgIndex] = value;
                                       const updatedHotels = [...hotels];
                                       updatedHotels[hotelIndex].subImages =
                                         updatedImages;
                                       setHotels(updatedHotels);
                                     }}
-                                  >
-                                    <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                                  />
+                                ) : (
+                                  <div className="d-flex align-items-center gap-3">
+                                    <img
+                                      src={
+                                        typeof image == "string"
+                                          ? image
+                                          : URL.createObjectURL(image)
+                                      }
+                                      alt="Document Preview"
+                                      style={{
+                                        width: "200px",
+                                        height: "100px",
+                                        objectFit: "contain",
+                                        border: "1px solid #ddd",
+                                        padding: "5px",
+                                      }}
+                                    />
+                                    <button
+                                      className="btn bg-danger py-3 px-1"
+                                      onClick={() => {
+                                        const updatedImages = [
+                                          ...hotel?.subImages,
+                                        ];
+                                        updatedImages[imgIndex] = "";
+                                        const updatedHotels = [...hotels];
+                                        updatedHotels[hotelIndex].subImages =
+                                          updatedImages;
+                                        setHotels(updatedHotels);
+                                      }}
+                                    >
+                                      <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
 
-                      <div className="col-md-4 text-center">
-                        {hotelIndex > 0 && (
-                          <button
-                            type="button"
-                            className="btn btn-lg mt-4 btn-danger w-100 px-4"
-                            onClick={() =>
-                              setHotels((prevState) => {
-                                const updatedHotels = prevState.filter(
-                                  (_, i) => i !== hotelIndex
-                                );
-                                return updatedHotels;
-                              })
-                            }
-                          >
-                            Remove
-                          </button>
-                        )}
+                        <div className="col-md-4 text-center">
+                          {hotelIndex > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-lg mt-4 btn-danger w-100 px-4"
+                              onClick={() =>
+                                setHotels((prevState) => {
+                                  const updatedHotels = prevState.filter(
+                                    (_, i) => i !== hotelIndex
+                                  );
+                                  return updatedHotels;
+                                })
+                              }
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setHotels((prevState) => [
-                      ...prevState,
-                      {
-                        include: false,
-                        name: "",
-                        address: "",
-                        subImages: ["", "", "", "", ""],
-                        rooms: {
-                          type: "",
-                          refundable: false,
-                          breakfast: false,
-                          lunch: false,
-                          dinner: false,
+                    ))}
+                  <button
+                    type="button"
+                    className="btn btn-outline-light"
+                    onClick={() =>
+                      setHotels((prevState) => [
+                        ...prevState,
+                        {
+                          include: false,
+                          name: "",
+                          address: "",
+                          subImages: ["", "", "", "", ""],
+                          rooms: {
+                            type: "",
+                            refundable: false,
+                            breakfast: false,
+                            lunch: false,
+                            dinner: false,
+                          },
                         },
-                      },
-                    ])
-                  }
-                >
-                  Add Hotel
-                </button>
-              </div>
+                      ])
+                    }
+                  >
+                    Add Hotel
+                  </button>
+                </div>
+              )}
 
               {/* Days Section */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Days Section</h4>
-                {daysSection?.length > 0 &&
-                  daysSection.map((day, dayIndex) => (
-                    <div key={dayIndex} className="row gy-4 mb-4">
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Day Title
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={day?.title}
-                          onChange={(e) =>
-                            handleDaysChange(dayIndex, "title", e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="col-md-8">
-                        <label className="form-label text-light">
-                          Day Description
-                        </label>
-                        <textarea
-                          className="form-control"
-                          rows="1"
-                          value={day?.description}
-                          onChange={(e) =>
-                            handleDaysChange(
-                              dayIndex,
-                              "description",
-                              e.target.value
-                            )
-                          }
-                        ></textarea>
-                      </div>
-                      <div className="col-md-4">
-                        <div className="container-fluid mb-4">
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">Days Section</h4>
+                  {daysSection?.length > 0 &&
+                    daysSection.map((day, dayIndex) => (
+                      <div key={dayIndex} className="row gy-4 mb-4">
+                        <div className="col-md-4">
                           <label className="form-label text-light">
-                            Availbale Meals
+                            Day Title
                           </label>
-                          <div className="row justify-content-between align-items-center">
-                            <div className="col-md-6 d-flex gap-2">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                                checked={day?.breakfast}
-                                onChange={(e) =>
-                                  handleDaysChange(
-                                    dayIndex,
-                                    "breakfast",
-                                    e.target.checked
-                                  )
-                                }
-                              />
-                              <label className="form-label text-light">
-                                Breakfast
-                              </label>
-                            </div>
-                            <div className="col-md-6 d-flex gap-2">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                                checked={day?.lunch}
-                                onChange={(e) =>
-                                  handleDaysChange(
-                                    dayIndex,
-                                    "lunch",
-                                    e.target.checked
-                                  )
-                                }
-                              />
-                              <label className="form-label text-light">
-                                Lunch
-                              </label>
-                            </div>
-                            <div className="col-md-6 d-flex gap-2">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                                checked={day?.dinner}
-                                onChange={(e) =>
-                                  handleDaysChange(
-                                    dayIndex,
-                                    "dinner",
-                                    e.target.checked
-                                  )
-                                }
-                              />
-                              <label className="form-label text-light">
-                                Dinner
-                              </label>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="col-md-4">
-                        {!day?.image ? (
-                          <FileUpload
-                            label="Featured image"
-                            fieldName="image"
-                            setFieldValue={(fieldName, value) =>
-                              handleDaysChange(dayIndex, "image", value)
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={day?.title}
+                            onChange={(e) =>
+                              handleDaysChange(
+                                dayIndex,
+                                "title",
+                                e.target.value
+                              )
                             }
                           />
-                        ) : (
-                          <div className="d-flex align-items-center gap-3">
-                            <img
-                              src={
-                                typeof day?.image == "string"
-                                  ? day?.image
-                                  : URL.createObjectURL(day?.image)
+                        </div>
+                        <div className="col-md-8">
+                          <label className="form-label text-light">
+                            Day Description
+                          </label>
+                          <textarea
+                            className="form-control"
+                            rows="1"
+                            value={day?.description}
+                            onChange={(e) =>
+                              handleDaysChange(
+                                dayIndex,
+                                "description",
+                                e.target.value
+                              )
+                            }
+                          ></textarea>
+                        </div>
+                        <div className="col-md-4">
+                          <div className="container-fluid mb-4">
+                            <label className="form-label text-light">
+                              Availbale Meals
+                            </label>
+                            <div className="row justify-content-between align-items-center">
+                              <div className="col-md-6 d-flex gap-2">
+                                <input
+                                  type="checkbox"
+                                  className="form-check-input"
+                                  checked={day?.breakfast}
+                                  onChange={(e) =>
+                                    handleDaysChange(
+                                      dayIndex,
+                                      "breakfast",
+                                      e.target.checked
+                                    )
+                                  }
+                                />
+                                <label className="form-label text-light">
+                                  Breakfast
+                                </label>
+                              </div>
+                              <div className="col-md-6 d-flex gap-2">
+                                <input
+                                  type="checkbox"
+                                  className="form-check-input"
+                                  checked={day?.lunch}
+                                  onChange={(e) =>
+                                    handleDaysChange(
+                                      dayIndex,
+                                      "lunch",
+                                      e.target.checked
+                                    )
+                                  }
+                                />
+                                <label className="form-label text-light">
+                                  Lunch
+                                </label>
+                              </div>
+                              <div className="col-md-6 d-flex gap-2">
+                                <input
+                                  type="checkbox"
+                                  className="form-check-input"
+                                  checked={day?.dinner}
+                                  onChange={(e) =>
+                                    handleDaysChange(
+                                      dayIndex,
+                                      "dinner",
+                                      e.target.checked
+                                    )
+                                  }
+                                />
+                                <label className="form-label text-light">
+                                  Dinner
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col-md-4">
+                          {!day?.image ? (
+                            <FileUpload
+                              label="Featured image"
+                              fieldName="image"
+                              setFieldValue={(fieldName, value) =>
+                                handleDaysChange(dayIndex, "image", value)
                               }
-                              alt="Document Preview"
-                              style={{
-                                width: "200px",
-                                height: "100px",
-                                objectFit: "contain",
-                                border: "1px solid #ddd",
-                                padding: "5px",
-                              }}
                             />
+                          ) : (
+                            <div className="d-flex align-items-center gap-3">
+                              <img
+                                src={
+                                  typeof day?.image == "string"
+                                    ? day?.image
+                                    : URL.createObjectURL(day?.image)
+                                }
+                                alt="Document Preview"
+                                style={{
+                                  width: "200px",
+                                  height: "100px",
+                                  objectFit: "contain",
+                                  border: "1px solid #ddd",
+                                  padding: "5px",
+                                }}
+                              />
+                              <button
+                                className="btn bg-danger py-3 px-1"
+                                onClick={() => {
+                                  handleDaysChange(dayIndex, "image", "");
+                                }}
+                              >
+                                <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="col-md-12 mt-4 px-5">
+                          <div className="d-flex gap-4 align-items-start">
+                            <h5>Sections</h5>
                             <button
-                              className="btn bg-danger py-3 px-1"
-                              onClick={() => {
-                                handleDaysChange(dayIndex, "image", "");
-                              }}
+                              type="button"
+                              className="btn btn-sm btn-outline-light"
+                              onClick={() =>
+                                setDaysSection((prevState) => {
+                                  const updatedDaysSection = [...prevState];
+                                  updatedDaysSection[dayIndex].details = [
+                                    ...updatedDaysSection[dayIndex].details,
+                                    { type: "", description: "" },
+                                  ];
+
+                                  return updatedDaysSection;
+                                })
+                              }
                             >
-                              <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
+                              Add section
                             </button>
                           </div>
-                        )}
-                      </div>
-                      <div className="col-md-12 mt-4 px-5">
-                        <div className="d-flex gap-4 align-items-start">
-                          <h5>Sections</h5>
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-light"
-                            onClick={() =>
-                              setDaysSection((prevState) => {
-                                const updatedDaysSection = [...prevState];
-                                updatedDaysSection[dayIndex].details = [
-                                  ...updatedDaysSection[dayIndex].details,
-                                  { type: "", description: "" },
-                                ];
+                          {day.details.length > 0 &&
+                            day.details.map((detail, detailIndex) => (
+                              <div className=" " key={detailIndex}>
+                                <div className="row">
+                                  <div className="col-md-3">
+                                    <label
+                                      htmlFor="region"
+                                      className="form-label text-light"
+                                    >
+                                      Type
+                                    </label>
+                                    <select
+                                      className="form-control"
+                                      name="type"
+                                      value={detail?.type}
+                                      onChange={(e) =>
+                                        setDaysSection((prevState) => {
+                                          const updatedDaysSection = [
+                                            ...prevState,
+                                          ];
+                                          updatedDaysSection[dayIndex].details[
+                                            detailIndex
+                                          ].type = e.target.value;
+                                          return updatedDaysSection;
+                                        })
+                                      }
+                                    >
+                                      <option value="none">Select Type</option>
+                                      <option value="transport">
+                                        Transport
+                                      </option>
+                                      <option value="stay">Stay</option>
+                                      <option value="daySpent">
+                                        Day spent
+                                      </option>
+                                    </select>
+                                  </div>
+                                  <div className="col-md-6">
+                                    <label className="form-label text-light">
+                                      Description
+                                    </label>
+                                    <textarea
+                                      className="form-control"
+                                      rows="1"
+                                      value={detail.description}
+                                      onChange={(e) =>
+                                        setDaysSection((prevState) => {
+                                          const updatedDaysSection = [
+                                            ...prevState,
+                                          ];
+                                          updatedDaysSection[dayIndex].details[
+                                            detailIndex
+                                          ].description = e.target.value;
+                                          return updatedDaysSection;
+                                        })
+                                      }
+                                    ></textarea>
+                                  </div>
+                                  <div className="col-md-3 text-center">
+                                    {detailIndex > 0 && (
+                                      <button
+                                        type="button"
+                                        className="btn btn-lg mt-4 btn-danger w-100 px-4"
+                                        onClick={() =>
+                                          setDaysSection((prevState) => {
+                                            const updatedDaysSection = [
+                                              ...prevState,
+                                            ];
+                                            updatedDaysSection[
+                                              dayIndex
+                                            ].details.splice(detailIndex, 1);
 
-                                return updatedDaysSection;
-                              })
-                            }
-                          >
-                            Add section
-                          </button>
+                                            return updatedDaysSection;
+                                          })
+                                        }
+                                      >
+                                        Remove
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
                         </div>
-                        {day.details.length > 0 &&
-                          day.details.map((detail, detailIndex) => (
-                            <div className=" " key={detailIndex}>
+                        <div className="col-md-1">
+                          {dayIndex > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              onClick={() =>
+                                setDaysSection((prevState) => {
+                                  const updatedDays = prevState.filter(
+                                    (_, i) => i !== dayIndex
+                                  );
+                                  return updatedDays;
+                                })
+                              }
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  <button
+                    type="button"
+                    className="btn btn-outline-light"
+                    onClick={() =>
+                      setDaysSection((prevState) => [
+                        ...prevState,
+                        {
+                          image: "",
+                          title: "",
+                          description: "",
+                          details: [{ type: "", description: "" }],
+                          lunch: false,
+                          dinner: false,
+                          breakfast: false,
+                        },
+                      ])
+                    }
+                  >
+                    Add Day
+                  </button>
+                </div>
+              )}
+
+              {/* Inclusion */}
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">
+                    Inclusion Section
+                  </h4>
+                  {inclusionSection?.length > 0 &&
+                    inclusionSection.map((inc, incIndex) => (
+                      <div key={incIndex} className="row gy-4 mb-4">
+                        <div className="col-md-4">
+                          <label className="form-label text-light">
+                            Inclusion Title
+                          </label>
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={inc.title}
+                            onChange={(e) =>
+                              setInclusionSection((prevState) =>
+                                prevState.map((item, index) =>
+                                  index === incIndex
+                                    ? { ...item, title: e.target.value } // Update the title of the current section
+                                    : item
+                                )
+                              )
+                            }
+                          />
+                        </div>
+
+                        <div className="col-md-12 mt-4 px-5">
+                          <div className="d-flex gap-4 align-items-start">
+                            <h5>Sections</h5>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-light"
+                              onClick={() =>
+                                setInclusionSection((prevState) => {
+                                  const updatedInclusionSection = [
+                                    ...prevState,
+                                  ];
+                                  updatedInclusionSection[
+                                    incIndex
+                                  ].details.push({
+                                    type: "",
+                                    description: "",
+                                  });
+                                  return updatedInclusionSection;
+                                })
+                              }
+                            >
+                              Add section
+                            </button>
+                          </div>
+
+                          {inc.details.map((detail, detailIndex) => (
+                            <div key={detailIndex}>
                               <div className="row">
                                 <div className="col-md-3">
                                   <label
@@ -1682,16 +1918,17 @@ const Page = ({ params }) => {
                                   <select
                                     className="form-control"
                                     name="type"
-                                    value={detail?.type}
+                                    value={detail.type}
                                     onChange={(e) =>
-                                      setDaysSection((prevState) => {
-                                        const updatedDaysSection = [
+                                      setInclusionSection((prevState) => {
+                                        const updatedInclusionSection = [
                                           ...prevState,
                                         ];
-                                        updatedDaysSection[dayIndex].details[
-                                          detailIndex
-                                        ].type = e.target.value;
-                                        return updatedDaysSection;
+                                        updatedInclusionSection[
+                                          incIndex
+                                        ].details[detailIndex].type =
+                                          e.target.value;
+                                        return updatedInclusionSection;
                                       })
                                     }
                                   >
@@ -1710,14 +1947,15 @@ const Page = ({ params }) => {
                                     rows="1"
                                     value={detail.description}
                                     onChange={(e) =>
-                                      setDaysSection((prevState) => {
-                                        const updatedDaysSection = [
+                                      setInclusionSection((prevState) => {
+                                        const updatedInclusionSection = [
                                           ...prevState,
                                         ];
-                                        updatedDaysSection[dayIndex].details[
-                                          detailIndex
-                                        ].description = e.target.value;
-                                        return updatedDaysSection;
+                                        updatedInclusionSection[
+                                          incIndex
+                                        ].details[detailIndex].description =
+                                          e.target.value;
+                                        return updatedInclusionSection;
                                       })
                                     }
                                   ></textarea>
@@ -1728,15 +1966,14 @@ const Page = ({ params }) => {
                                       type="button"
                                       className="btn btn-lg mt-4 btn-danger w-100 px-4"
                                       onClick={() =>
-                                        setDaysSection((prevState) => {
-                                          const updatedDaysSection = [
+                                        setInclusionSection((prevState) => {
+                                          const updatedInclusionSection = [
                                             ...prevState,
                                           ];
-                                          updatedDaysSection[
-                                            dayIndex
+                                          updatedInclusionSection[
+                                            incIndex
                                           ].details.splice(detailIndex, 1);
-
-                                          return updatedDaysSection;
+                                          return updatedInclusionSection;
                                         })
                                       }
                                     >
@@ -1747,282 +1984,122 @@ const Page = ({ params }) => {
                               </div>
                             </div>
                           ))}
-                      </div>
-                      <div className="col-md-1">
-                        {dayIndex > 0 && (
-                          <button
-                            type="button"
-                            className="btn btn-danger"
-                            onClick={() =>
-                              setDaysSection((prevState) => {
-                                const updatedDays = prevState.filter(
-                                  (_, i) => i !== dayIndex
-                                );
-                                return updatedDays;
-                              })
-                            }
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setDaysSection((prevState) => [
-                      ...prevState,
-                      {
-                        image: "",
-                        title: "",
-                        description: "",
-                        details: [{ type: "", description: "" }],
-                        lunch: false,
-                        dinner: false,
-                        breakfast: false,
-                      },
-                    ])
-                  }
-                >
-                  Add Day
-                </button>
-              </div>
-
-              {/* Inclusion */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">
-                  Inclusion Section
-                </h4>
-                {inclusionSection?.length > 0 &&
-                  inclusionSection.map((inc, incIndex) => (
-                    <div key={incIndex} className="row gy-4 mb-4">
-                      <div className="col-md-4">
-                        <label className="form-label text-light">
-                          Inclusion Title
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={inc.title}
-                          onChange={(e) =>
-                            setInclusionSection((prevState) =>
-                              prevState.map((item, index) =>
-                                index === incIndex
-                                  ? { ...item, title: e.target.value } // Update the title of the current section
-                                  : item
-                              )
-                            )
-                          }
-                        />
-                      </div>
-
-                      <div className="col-md-12 mt-4 px-5">
-                        <div className="d-flex gap-4 align-items-start">
-                          <h5>Sections</h5>
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-light"
-                            onClick={() =>
-                              setInclusionSection((prevState) => {
-                                const updatedInclusionSection = [...prevState];
-                                updatedInclusionSection[incIndex].details.push({
-                                  type: "",
-                                  description: "",
-                                });
-                                return updatedInclusionSection;
-                              })
-                            }
-                          >
-                            Add section
-                          </button>
                         </div>
 
-                        {inc.details.map((detail, detailIndex) => (
-                          <div key={detailIndex}>
-                            <div className="row">
-                              <div className="col-md-3">
-                                <label
-                                  htmlFor="region"
-                                  className="form-label text-light"
-                                >
-                                  Type
-                                </label>
-                                <select
-                                  className="form-control"
-                                  name="type"
-                                  value={detail.type}
-                                  onChange={(e) =>
-                                    setInclusionSection((prevState) => {
-                                      const updatedInclusionSection = [
-                                        ...prevState,
-                                      ];
-                                      updatedInclusionSection[incIndex].details[
-                                        detailIndex
-                                      ].type = e.target.value;
-                                      return updatedInclusionSection;
-                                    })
-                                  }
-                                >
-                                  <option value="none">Select Type</option>
-                                  <option value="transport">Transport</option>
-                                  <option value="stay">Stay</option>
-                                  <option value="daySpent">Day spent</option>
-                                </select>
-                              </div>
-                              <div className="col-md-6">
-                                <label className="form-label text-light">
-                                  Description
-                                </label>
-                                <textarea
-                                  className="form-control"
-                                  rows="1"
-                                  value={detail.description}
-                                  onChange={(e) =>
-                                    setInclusionSection((prevState) => {
-                                      const updatedInclusionSection = [
-                                        ...prevState,
-                                      ];
-                                      updatedInclusionSection[incIndex].details[
-                                        detailIndex
-                                      ].description = e.target.value;
-                                      return updatedInclusionSection;
-                                    })
-                                  }
-                                ></textarea>
-                              </div>
-                              <div className="col-md-3 text-center">
-                                {detailIndex > 0 && (
-                                  <button
-                                    type="button"
-                                    className="btn btn-lg mt-4 btn-danger w-100 px-4"
-                                    onClick={() =>
-                                      setInclusionSection((prevState) => {
-                                        const updatedInclusionSection = [
-                                          ...prevState,
-                                        ];
-                                        updatedInclusionSection[
-                                          incIndex
-                                        ].details.splice(detailIndex, 1);
-                                        return updatedInclusionSection;
-                                      })
-                                    }
-                                  >
-                                    Remove
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="col-md-1">
-                        {inclusionSection.length > 1 && (
-                          <button
-                            type="button"
-                            className="btn btn-danger"
-                            onClick={() =>
-                              setInclusionSection((prevState) =>
-                                prevState.filter(
-                                  (_, index) => index !== incIndex
+                        <div className="col-md-1">
+                          {inclusionSection.length > 1 && (
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              onClick={() =>
+                                setInclusionSection((prevState) =>
+                                  prevState.filter(
+                                    (_, index) => index !== incIndex
+                                  )
                                 )
-                              )
-                            }
-                          >
-                            Remove
-                          </button>
-                        )}
+                              }
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
 
-                <button
-                  type="button"
-                  className="btn btn-outline-light"
-                  onClick={() =>
-                    setInclusionSection((prevState) => [
-                      ...prevState,
-                      {
-                        title: "",
-                        details: [{ type: "", description: "" }],
-                      },
-                    ])
-                  }
-                >
-                  Add Inclusion
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline-light"
+                    onClick={() =>
+                      setInclusionSection((prevState) => [
+                        ...prevState,
+                        {
+                          title: "",
+                          details: [{ type: "", description: "" }],
+                        },
+                      ])
+                    }
+                  >
+                    Add Inclusion
+                  </button>
+                </div>
+              )}
 
               {/* Notes */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Add Notes</h4>
-                <div className="mb-4">
-                  <label className="form-label text-light">Title</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter Notes Title"
-                    value={notes?.title}
-                    onChange={(e) =>
-                      setNotes((prev) => ({
-                        ...prev,
-                        title: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                <div className="row align-items-end mb-4">
-                  <div className="col-md-10">
-                    <label className="form-label text-light">Description</label>
-
-                    <CustomEditor
-                      value={notes.details}
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">Add Notes</h4>
+                  <div className="mb-4">
+                    <label className="form-label text-light">Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter Notes Title"
+                      value={notes?.title}
                       onChange={(e) =>
-                        setNotes((prev) => {
-                          return { ...prev, details: e };
-                        })
+                        setNotes((prev) => ({
+                          ...prev,
+                          title: e.target.value,
+                        }))
                       }
                     />
                   </div>
+                  <div className="row align-items-end mb-4">
+                    <div className="col-md-10">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+
+                      <CustomEditor
+                        value={notes.details}
+                        onChange={(e) =>
+                          setNotes((prev) => {
+                            return { ...prev, details: e };
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* terms */}
-              <div className="my-5">
-                <h4 className="text-light fs-3 fw-semibold">Add Terms</h4>
-                <div className="mb-4">
-                  <label className="form-label text-light">Title</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter Term title"
-                    value={terms?.title}
-                    onChange={(e) =>
-                      setTerms((prev) => ({
-                        ...prev,
-                        title: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                {/* {terms?.details.map((detail, index) => ( */}
-                <div className="row align-items-end mb-4">
-                  <div className="col-md-10">
-                    <label className="form-label text-light">Description</label>
-
-                    <CustomEditor
-                      value={terms.details}
+              {generalFields.type == "self" && (
+                <div className="my-5">
+                  <h4 className="text-light fs-3 fw-semibold">Add Terms</h4>
+                  <div className="mb-4">
+                    <label className="form-label text-light">Title</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Enter Term title"
+                      value={terms?.title}
                       onChange={(e) =>
-                        setTerms((prev) => {
-                          return { ...prev, details: e };
-                        })
+                        setTerms((prev) => ({
+                          ...prev,
+                          title: e.target.value,
+                        }))
                       }
                     />
                   </div>
+                  {/* {terms?.details.map((detail, index) => ( */}
+                  <div className="row align-items-end mb-4">
+                    <div className="col-md-10">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+
+                      <CustomEditor
+                        value={terms.details}
+                        onChange={(e) =>
+                          setTerms((prev) => {
+                            return { ...prev, details: e };
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Submit Button */}
               <div className="mb-4 d-flex justify-content-end">
