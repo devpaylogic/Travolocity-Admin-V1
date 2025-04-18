@@ -305,9 +305,11 @@ const Page = ({ params }) => {
     formData.append("glance", JSON.stringify(glance));
     formData.append("notes", JSON.stringify(notes));
     formData.append("terms", JSON.stringify(terms));
-    formData.append("generalFieldsImage", generalFields.image);
-    formData.append("pdfFile", generalFields.pdfFile);
-    formData.append("glanceImage", glance.image);
+    if (generalFields.image) {
+      formData.append("generalFieldsImage", generalFields?.image);
+    }
+    formData.append("pdfFile", generalFields?.pdfFile);
+    formData.append("glanceImage", glance?.image);
 
     heroSection.map((item, index) => {
       formData.append("heroSectionImage" + index, item.image);
