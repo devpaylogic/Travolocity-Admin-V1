@@ -6,6 +6,7 @@ import CommonTable from "../../../component/CommonTable.jsx";
 import { DateFormate } from "../../../component/global";
 import { useRouter } from "next/navigation.js";
 import DeleteModal from "../../../component/DeleteModal.jsx";
+import { APITemplate } from "../../../component/API/Template.js";
 
 const Page = () => {
   const router = useRouter();
@@ -112,8 +113,29 @@ const Page = () => {
                         {" / "}
                         {pkg?.roomDetails?.guestLimits}
                       </td>
-
                       <td>
+                        <div className="form-check form-switch">
+                          <input
+                            className="form-check-input"
+                            type="checkbox"
+                            checked={pkg.status && pkg.status == "active"}
+                            onChange={async (e) => {
+                              await APITemplate(
+                                "package/changeStatus",
+                                "POST",
+                                {
+                                  id: pkg._id,
+                                  status: e.target.checked
+                                    ? "active"
+                                    : "inactive",
+                                }
+                              );
+                              window.location.reload();
+                            }}
+                            role="switch"
+                            id="flexSwitchCheckDefault"
+                          />
+                        </div>
                         <div
                           className={`badge border-0 text-uppercase ${
                             pkg.status === "completed"
