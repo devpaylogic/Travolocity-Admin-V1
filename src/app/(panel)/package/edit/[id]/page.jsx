@@ -444,7 +444,7 @@ const Page = ({ params }) => {
                       <button
                         className="btn bg-danger py-3 px-1"
                         onClick={() => {
-                          handlegeneralFieldsChange("image", "");
+                          handlegeneralFieldsChange("pdfFile", "");
                         }}
                       >
                         <i className="fa-solid fa-trash fa-lg text-white p-2"></i>
