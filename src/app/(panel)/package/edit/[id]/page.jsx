@@ -274,14 +274,9 @@ const Page = ({ params }) => {
       // !seo?.seoTitle ||
       // !seo?.canonicalUrl ||
       !generalFields?.title ||
-      !generalFields?.highlightedTitle ||
       !generalFields?.location ||
       !generalFields?.currency ||
-      !generalFields?.pricing ||
-      !generalFields?.leavingFrom ||
-      !generalFields?.leavingOn ||
-      !details?.title ||
-      !details?.description
+      !generalFields?.pricing
     ) {
       enqueueSnackbar(
         "Fill all fields.",
