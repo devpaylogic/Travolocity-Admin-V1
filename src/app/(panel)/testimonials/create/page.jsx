@@ -15,7 +15,23 @@ const Page = () => {
   const [ratings, setRatings] = useState("");
   const [feedback, setFeedback] = useState("");
   const [designation, setDesignation] = useState("");
+  const [packages, setPackages] = useState([]);
+  const [selectedPackage, setselectedPackage] = useState("");
   const [twitterLink, setTwitterLink] = useState("https://x.com/");
+
+  useEffect(() => {
+    getAllPackages();
+  }, []);
+  const getAllPackages = async (req, res) => {
+    try {
+      const response = await APITemplate("package/all", "POST");
+      if (response.success == true) {
+        setPackages(response.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -152,6 +168,36 @@ const Page = () => {
                     value={ratings}
                     onChange={(e) => setRatings(e.target.value)}
                   />
+                </div>
+
+                <div className="col-md-3">
+                  <label htmlFor="region" className="form-label text-light">
+                    Package
+                  </label>
+                  <select
+                    className="form-control"
+                    name="package"
+                    required
+                    value={selectedPackage}
+                    onChange={(e) => setselectedPackage(e.target.value)}
+                  >
+                    <option value="none">Select Package</option>
+
+                    {packages?.length > 0 &&
+                      packages.map((item, index) => {
+                        // if (item.region == region) {
+                        return (
+                          <option key={index} value={item._id}>
+                            {item.title}
+                          </option>
+                        );
+                        // } else {
+                        //   return index == 0 ? (
+                        //     <option>No Destination found</option>
+                        //   ) : null;
+                        // }
+                      })}
+                  </select>
                 </div>
 
                 <div className="col-md-12">
