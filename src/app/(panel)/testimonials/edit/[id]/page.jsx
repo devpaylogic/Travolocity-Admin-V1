@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import FileUpload from "../../../../../component/FileUpload";
 import Link from "next/link";
 import { APITemplate } from "../../../../../component/API/Template";
+import { DateFormate } from "../../../../../component/global";
 
 const Page = ({ params }) => {
   const { id } = params;
@@ -19,6 +20,7 @@ const Page = ({ params }) => {
   const [twitterLink, setTwitterLink] = useState("https://x.com/");
   const [packages, setPackages] = useState([]);
   const [selectedPackage, setselectedPackage] = useState("");
+  const [date, setDate] = useState(new Date());
 
   useEffect(() => {
     getAllPackages();
@@ -39,6 +41,7 @@ const Page = ({ params }) => {
       if (id) {
         try {
           const response = await APITemplate(`testimonial/${id}`, "GET");
+
           setName(response.data?.name);
           setRatings(response.data?.ratings);
           setImage(response.data?.image);
@@ -46,6 +49,8 @@ const Page = ({ params }) => {
           setFeedback(response.data?.feedback);
           setDesignation(response.data?.designation);
           setTwitterLink(response.data?.twitterLink);
+          setselectedPackage(response.data?.packageId);
+          setDate(new Date(response.data?.ratedOn).toISOString().split("T")[0]);
         } catch (error) {
           console.error("Error fetching p2p:", error);
         }
@@ -66,6 +71,8 @@ const Page = ({ params }) => {
     formData.append("feedback", feedback);
     formData.append("twitterLink", twitterLink);
     formData.append("designation", designation);
+    formData.append("packageId", selectedPackage);
+    formData.append("ratedOn", date);
 
     try {
       const response = await APITemplate(`testimonial/${id}`, "PUT", formData, {
@@ -215,6 +222,19 @@ const Page = ({ params }) => {
                         // }
                       })}
                   </select>
+                </div>
+
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">Select Date</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={date}
+                      onChange={(e) => setDate(e.target.value)}
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="col-md-12">

@@ -113,6 +113,7 @@ const Page = ({ params }) => {
             }),
           });
           setSelectedExperiences(response?.data?.experiences);
+          console.log(response?.data?.experiences);
           setSelectedTemplate(response?.data?.template);
         } catch (error) {
           console.error("Error fetching packages:", error);
