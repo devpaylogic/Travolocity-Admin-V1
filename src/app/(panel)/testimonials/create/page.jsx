@@ -18,6 +18,7 @@ const Page = () => {
   const [packages, setPackages] = useState([]);
   const [selectedPackage, setselectedPackage] = useState("");
   const [twitterLink, setTwitterLink] = useState("https://x.com/");
+  const [date, setDate] = useState(new Date());
 
   useEffect(() => {
     getAllPackages();
@@ -44,6 +45,8 @@ const Page = () => {
     formData.append("feedback", feedback);
     formData.append("twitterLink", twitterLink);
     formData.append("designation", designation);
+    formData.append("packageId", selectedPackage);
+    formData.append("ratedOn", date);
 
     try {
       const response = await APITemplate(
@@ -198,6 +201,19 @@ const Page = () => {
                         // }
                       })}
                   </select>
+                </div>
+
+                <div className="col-md-4">
+                  <div className="mb-4">
+                    <label className="form-label text-light">Select Date</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={date}
+                      onChange={(e) => setDate(e.target.value)}
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="col-md-12">
