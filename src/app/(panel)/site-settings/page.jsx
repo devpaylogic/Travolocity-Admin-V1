@@ -102,6 +102,7 @@ const Page = () => {
     const fetchData = async () => {
       try {
         const response = await APITemplate(`settings/all`, "GET");
+        setSiteStats(response.data?.siteStats);
         setSiteName(response.data?.siteName);
         setEmail(response.data?.email);
         setAddress(response.data?.address);
