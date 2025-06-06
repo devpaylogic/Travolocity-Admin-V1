@@ -30,6 +30,7 @@ export async function middleware(request) {
     "/package",
     "/testimonials",
     "/privacy-policies",
+    "/refund-policies",
     "/terms-of-use",
     "/site-settings",
   ];

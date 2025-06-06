@@ -121,6 +121,16 @@ function Sidebar() {
               </li>
               <li
                 className={`nav-item ${
+                  isActive("/refund-policies") ? "active" : ""
+                }`}
+              >
+                <Link href="/refund-policies">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Refund Policies</p>
+                </Link>
+              </li>
+              <li
+                className={`nav-item ${
                   isActive("/terms-of-use") ? "active" : ""
                 }`}
               >
