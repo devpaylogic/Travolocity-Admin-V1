@@ -110,11 +110,9 @@ function Sidebar() {
                 </Link>
               </li>
               <li
-                className={`nav-item ${
-                  isActive("/privacy-policies") ? "active" : ""
-                }`}
+                className={`nav-item ${isActive("/privacy") ? "active" : ""}`}
               >
-                <Link href="/privacy-policies">
+                <Link href="/privacy">
                   <i className="fas fa-chart-pie"></i>
                   <p>Privacy Policies</p>
                 </Link>

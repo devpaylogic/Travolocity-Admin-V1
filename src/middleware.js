@@ -29,9 +29,8 @@ export async function middleware(request) {
     "/experiences",
     "/package",
     "/testimonials",
-    "/privacy-policies",
-    "/refund-policies",
-    "/terms-of-use",
+    "/privacy",
+    "/terms",
     "/site-settings",
   ];
 

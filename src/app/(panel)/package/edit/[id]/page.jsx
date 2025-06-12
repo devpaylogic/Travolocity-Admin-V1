@@ -375,6 +375,10 @@ const Page = ({ params }) => {
     getAllExperiences();
   }, []);
 
+  useEffect(() => {
+    console.log(selectedExperiences);
+  }, [selectedExperiences]);
+
   return (
     <div className="container">
       <SnackbarProvider />
