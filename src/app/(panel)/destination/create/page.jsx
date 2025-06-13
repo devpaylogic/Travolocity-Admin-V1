@@ -685,7 +685,7 @@ const Page = () => {
                   <div className="row gy-3">
                     {destinationData?.aboutSection?.subImages.map(
                       (item, index) => (
-                        <div className="col-md-4">
+                        <div key={index} className="col-md-4">
                           <FileUpload
                             label={`SubImage ${index + 1}`}
                             fieldName={`SubImage ${index + 1}`}
