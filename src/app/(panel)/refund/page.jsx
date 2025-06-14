@@ -88,7 +88,7 @@ const Page = () => {
       <div className="page-inner px-5">
         <div className="d-flex justify-content-between align-items-center">
           <h2 className="fw-semibold text-center text-light">
-            Update Privacy Policies
+            Update Refund Policies
           </h2>
         </div>
 

@@ -110,19 +110,17 @@ function Sidebar() {
                 </Link>
               </li>
               <li
-                className={`nav-item ${isActive("/privacy") ? "active" : ""}`}
+                className={`nav-item ${
+                  isActive("/privacy-policies") ? "active" : ""
+                }`}
               >
-                <Link href="/privacy">
+                <Link href="/privacy-policies">
                   <i className="fas fa-chart-pie"></i>
                   <p>Privacy Policies</p>
                 </Link>
               </li>
-              <li
-                className={`nav-item ${
-                  isActive("/refund-policies") ? "active" : ""
-                }`}
-              >
-                <Link href="/refund-policies">
+              <li className={`nav-item ${isActive("/refund") ? "active" : ""}`}>
+                <Link href="/refund">
                   <i className="fas fa-chart-pie"></i>
                   <p>Refund Policies</p>
                 </Link>
