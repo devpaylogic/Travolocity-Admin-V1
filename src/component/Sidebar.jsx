@@ -145,6 +145,12 @@ function Sidebar() {
                   <p>Site settings</p>
                 </Link>
               </li>
+              <li className={`nav-item ${isActive("/refund") ? "active" : ""}`}>
+                <Link href="/contact">
+                  <i className="fas fa-chart-pie"></i>
+                  <p>Contacts</p>
+                </Link>
+              </li>
             </>
           </ul>
         </div>
