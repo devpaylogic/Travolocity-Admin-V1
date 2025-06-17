@@ -184,6 +184,8 @@ const Page = ({ params }) => {
           setDetails({
             title: response?.data?.details?.title,
             description: response?.data?.details?.description,
+            IncludedTitle: response?.data?.details?.IncludedTitle,
+            IncludedDescription: response?.data?.details?.IncludedDescription,
           });
           setHeroSection(response?.data?.details?.heroSection);
           setHotels(response?.data?.details?.hotels);
@@ -1108,7 +1110,42 @@ const Page = ({ params }) => {
               {generalFields.type == "self" && (
                 <div className="my-5">
                   <hr />
-                  <h4 className="text-light fs-3 fw-semibold">
+                  <h4 className="text-light fs-3 mt-5 fw-semibold">
+                    Included in the price
+                  </h4>
+                  <div className="row mb-4">
+                    <div className="col-md-4">
+                      <label className="form-label text-light">Title</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Enter Hero Title"
+                        value={details?.IncludedTitle}
+                        onChange={(e) =>
+                          setDetails((prev) => ({
+                            ...prev,
+                            IncludedTitle: e.target.value,
+                          }))
+                        }
+                      />
+                    </div>
+                    <div className="col-md-8">
+                      <label className="form-label text-light">
+                        Description
+                      </label>
+                      <CustomEditor
+                        value={details?.IncludedDescription}
+                        onChange={(e) =>
+                          setDetails((prev) => ({
+                            ...prev,
+                            IncludedDescription: e,
+                          }))
+                        }
+                      />
+                    </div>
+                  </div>
+                  <hr className="mt-5" />
+                  <h4 className="text-light mt-5 fs-3 fw-semibold">
                     Package Details
                   </h4>
                   <div className="row mb-4">
