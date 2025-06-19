@@ -17,7 +17,7 @@ export default function CustomEditor({ height = 200, value, onChange }) {
       <Editor
         value={value}
         onEditorChange={onChange}
-        apiKey="m04lu9bs9xqqa0sp7sziblw7hcv21y5214w2lfedm2uoaaql"
+        apiKey="ygj79f0wmvt21nlf5s2mbozjr2n3s3wxdnvf5ze2o2u9o3dt"
         onInit={(_evt, editor) => (editorRef.current = editor)}
         initialValue="<p>This is the initial content of the editor.</p>"
         init={{
